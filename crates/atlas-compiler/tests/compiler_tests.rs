@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::io::{Cursor, ErrorKind, Write};
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 
 use atlas_compiler::bench_churn::{BenchChurnConfig, BenchChurnReport, run_bench_churn};
@@ -82,27 +82,21 @@ use flate2::Compression;
 use flate2::write::GzEncoder;
 use serde_json::json;
 
-/// Write a tiny mock `psql` executable that matches SQL substrings against
-/// `(needle, stdout_rows)` rules for fast, deterministic end-to-end tests.
+/// Puts a stand-in for `psql` in `dir`, which answers with the rows of the first rule whose
+/// text is in the query. It is a link, since Linux does not run a file that is open for writing,
+/// and another test may start a process while this one writes.
 fn write_mock_psql(dir: &Path, rules: &[(&str, &str)]) -> PathBuf {
-    let script_path = dir.join("mock_psql.py");
-    let rules_json = serde_json::to_string(rules).unwrap_or_else(|_| "[]".to_owned());
-    let script = [
-        "#!/usr/bin/env python3",
-        "import json, sys",
-        "sql = sys.argv[-1]",
-        &format!("rules = json.loads({rules_json:?})"),
-        "for needle, out in rules:",
-        "    if needle in sql:",
-        "        sys.stdout.write(out)",
-        "        sys.exit(0)",
-        "sys.exit(0)",
-        "",
-    ]
-    .join("\n");
-    assert!(fs::write(&script_path, script).is_ok());
-    assert!(fs::set_permissions(&script_path, fs::Permissions::from_mode(0o755)).is_ok());
-    script_path
+    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/mock_psql.py");
+    let psql = dir.join("psql");
+    let linked = symlink(script, &psql);
+    assert!(linked.is_ok(), "{linked:?}");
+    write_rules(&dir.join("psql.json"), rules);
+    psql
+}
+
+fn write_rules(path: &Path, rules: &[(&str, &str)]) {
+    let rules = serde_json::to_vec(rules).unwrap_or_default();
+    assert!(fs::write(path, rules).is_ok());
 }
 
 fn write_gz(path: &Path, content: &[u8]) {
@@ -3620,10 +3614,10 @@ impl World {
             mb_rel_to_rg_id: true,
             ..LookupNeeds::default()
         };
-        let Ok(l) = SharedLookups::load(&pg, needs, None, &verdicts.unwrap_or_default()) else {
-            unreachable!("lookups failed");
-        };
-        Seen(l)
+        match SharedLookups::load(&pg, needs, None, &verdicts.unwrap_or_default()) {
+            Ok(lookups) => Seen(lookups),
+            Err(e) => unreachable!("lookups failed: {e}"),
+        }
     }
 }
 
@@ -4367,8 +4361,8 @@ fn test_code_links_command_leaves_other_files_alone() {
     assert!(done.is_ok(), "{done:?}");
     assert!(keep.exists());
     let files = fs::read_dir(tmp.path()).map(|d| d.count()).ok();
-    // The folder, the mock, the three lists and the two files of verdicts.
-    assert_eq!(files, Some(7));
+    // The folder, the mock and its rules, the three lists and the two files of verdicts.
+    assert_eq!(files, Some(8));
     // It does not write over what it reads.
     let own = tmp.path().join("verdicts.tsv");
     let done = run_code_links(&empty_mirror.to_string_lossy(), Some(&own), tmp.path());
@@ -5472,10 +5466,11 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
 
     // These queries are the album build's own, so they go before the mock's.
     let psql = w.mock(tmp.path());
-    let script = fs::read_to_string(&psql).unwrap_or_default();
-    let more = serde_json::to_string(&more).unwrap_or_default();
-    let more = format!("rules = json.loads({more:?}) + rules\nfor needle");
-    assert!(fs::write(&psql, script.replace("for needle", &more)).is_ok());
+    let path = tmp.path().join("psql.json");
+    let theirs = fs::read(&path).unwrap_or_default();
+    let theirs: Vec<(String, String)> = serde_json::from_slice(&theirs).unwrap_or_default();
+    let theirs = theirs.iter().map(|(text, rows)| (&text[..], &rows[..]));
+    write_rules(&path, &more.into_iter().chain(theirs).collect::<Vec<_>>());
     let pg = PgClient::new(psql.to_string_lossy().as_ref());
     let needs = LookupNeeds::for_namespaces(&[NamespaceId::Albums]);
     let lookups = SharedLookups::load(&pg, needs, None, &verdicts.unwrap_or_default());
