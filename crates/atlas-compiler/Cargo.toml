@@ -1,0 +1,34 @@
+[package]
+name = "atlas-compiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+atlas-credits.workspace = true
+atlas-format.workspace = true
+blake3.workspace = true
+bzip2.workspace = true
+clap.workspace = true
+flate2.workspace = true
+hex.workspace = true
+icu_normalizer.workspace = true
+icu_properties.workspace = true
+parquet.workspace = true
+quick-xml.workspace = true
+rayon.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+atlas-reader.workspace = true

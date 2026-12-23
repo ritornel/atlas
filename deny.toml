@@ -1,0 +1,43 @@
+# Which dependencies this may have: `mise run lint` checks licences, bans and sources, and
+# `mise run advisories` RustSec's advisories.
+[graph]
+all-features = true
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "CC0-1.0",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+# What reads an atlas inherits the dependencies of these two crates, so they have no
+# network, database or command line.
+deny = [
+    { crate = "clap", wrappers = ["atlas-compiler", "atlas-reader"] },
+    { crate = "reqwest" },
+    { crate = "rusqlite" },
+    { crate = "tokio" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+ignore = [
+    # Unmaintained, not vulnerable. parquet uses it, and every release does.
+    "RUSTSEC-2026-0543",
+]

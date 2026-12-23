@@ -1,0 +1,182 @@
+[
+ {
+  "name": "a valid Discogs part (acts not in p)",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": true
+ },
+ {
+  "name": "a valid MusicBrainz part (a repeated title, a unit in no list, an act not in p)",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwiZm9ybWF0X3ZlcnNpb24iOjEsImwiOltbWyJwYXBlcmtpdGUiLDVdLFsicGFwZXJraXRlIiw2XV1dLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjExMTExMTExLTAwMDAtNDAwMC04MDAwLTExMTExMTExMTExMSIsIk5hbWUgMCIsW11dXSwiciI6W1swLHsidyI6W1swXV19XV19",
+  "valid": true
+ },
+ {
+  "name": "an empty sheet",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbe30seyJwIjpbWzEsbnVsbF1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": true
+ },
+ {
+  "name": "an unused sheet with a bad person index",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfSx7InAiOltbNSxudWxsXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "an ignored class with a bad shape",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dLCJ6IjpbWzBdXX0seyJwIjpbWzEsWzAsMV1dXX1dLCJ0IjpbWyJoYXJib3VybGlnaHRzIiwicGFwZXJraXRlIiwic2xvd3RpZGUiLCJub3J0aGVybmxpbmUiXV19",
+  "valid": false
+ },
+ {
+  "name": "an unknown field",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJub3RlIjoiYW55dGhpbmciLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": true
+ },
+ {
+  "name": "duplicate member names",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImEiOlsiNzciXSwiZSI6W1swLDAsMl0sWzAsMSwxXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "malformed JSON",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXQ==",
+  "valid": false
+ },
+ {
+  "name": "invalid UTF-8",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlT/biIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": false
+ },
+ {
+  "name": "a lone surrogate escape",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRcdWQ4MDBuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "a fraction",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDIuMF0sWzAsMSwxXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "an exponent",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJlMF0sWzAsMSwxXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "negative zero",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbLTAsMCwyXSxbMCwxLDFdXSwiZm9ybWF0X3ZlcnNpb24iOjEsIm5vcm1fdmVyc2lvbiI6MSwicCI6W1siMTAiLCJUZW4iLFtdXSxbIjExIiwiRWxldmVuIixbIkUuIl1dXSwicyI6W3sicCI6W1swLG51bGxdXX0seyJwIjpbWzEsWzAsMV1dXX1dLCJ0IjpbWyJoYXJib3VybGlnaHRzIiwicGFwZXJraXRlIiwic2xvd3RpZGUiLCJub3J0aGVybmxpbmUiXV19",
+  "valid": false
+ },
+ {
+  "name": "an integer past signed 64 bits",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDkyMjMzNzIwMzY4NTQ3NzU4MDhdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": false
+ },
+ {
+  "name": "a count of zero",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDBdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": false
+ },
+ {
+  "name": "counts summing past 2^64 - 1",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDkyMjMzNzIwMzY4NTQ3NzU4MDddLFswLDEsOTIyMzM3MjAzNjg1NDc3NTgwN10sWzAsMCwyXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "the largest counts that sum to 2^64 - 1",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDkyMjMzNzIwMzY4NTQ3NzU4MDddLFswLDEsOTIyMzM3MjAzNjg1NDc3NTgwN10sWzAsMCwxXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": true
+ },
+ {
+  "name": "a repeated title in a Discogs list",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSIsImhhcmJvdXJsaWdodHMiXV19",
+  "valid": false
+ },
+ {
+  "name": "a person row of two elements",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiJdLFsiMTEiLCJFbGV2ZW4iLFtdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "an entry of one element",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzBdXX0seyJwIjpbWzEsWzAsMV1dXX1dLCJ0IjpbWyJoYXJib3VybGlnaHRzIiwicGFwZXJraXRlIiwic2xvd3RpZGUiLCJub3J0aGVybmxpbmUiXV19",
+  "valid": false
+ },
+ {
+  "name": "a repeated key",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTAiLCJBZ2FpbiIsW11dXSwicyI6W3sicCI6W1swLG51bGxdXX0seyJwIjpbWzEsWzAsMV1dXX1dLCJ0IjpbWyJoYXJib3VybGlnaHRzIiwicGFwZXJraXRlIiwic2xvd3RpZGUiLCJub3J0aGVybmxpbmUiXV19",
+  "valid": false
+ },
+ {
+  "name": "no format_version",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwibCI6W1tbInBhcGVya2l0ZSIsNV0sWyJwYXBlcmtpdGUiLDZdXV0sIm5vcm1fdmVyc2lvbiI6MSwicCI6W1siMTExMTExMTEtMDAwMC00MDAwLTgwMDAtMTExMTExMTExMTExIiwiTmFtZSAwIixbXV1dLCJyIjpbWzAseyJ3IjpbWzBdXX1dXX0=",
+  "valid": false
+ },
+ {
+  "name": "norm_version 2",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwiZm9ybWF0X3ZlcnNpb24iOjEsImwiOltbWyJwYXBlcmtpdGUiLDVdLFsicGFwZXJraXRlIiw2XV1dLCJub3JtX3ZlcnNpb24iOjIsInAiOltbIjExMTExMTExLTAwMDAtNDAwMC04MDAwLTExMTExMTExMTExMSIsIk5hbWUgMCIsW11dXSwiciI6W1swLHsidyI6W1swXV19XV19",
+  "valid": false
+ },
+ {
+  "name": "a version that is a string",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwiZm9ybWF0X3ZlcnNpb24iOjEsImwiOltbWyJwYXBlcmtpdGUiLDVdLFsicGFwZXJraXRlIiw2XV1dLCJub3JtX3ZlcnNpb24iOiIxIiwicCI6W1siMTExMTExMTEtMDAwMC00MDAwLTgwMDAtMTExMTExMTExMTExIiwiTmFtZSAwIixbXV1dLCJyIjpbWzAseyJ3IjpbWzBdXX1dXX0=",
+  "valid": false
+ },
+ {
+  "name": "an r row naming a list out of range",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwiZm9ybWF0X3ZlcnNpb24iOjEsImwiOltbWyJwYXBlcmtpdGUiLDVdLFsicGFwZXJraXRlIiw2XV1dLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjExMTExMTExLTAwMDAtNDAwMC04MDAwLTExMTExMTExMTExMSIsIk5hbWUgMCIsW11dXSwiciI6W1szLHsidyI6W1swXV19XV19",
+  "valid": false
+ },
+ {
+  "name": "a boolean where a unit belongs",
+  "kind": "musicbrainz",
+  "base64": "eyJhIjpbIjIyMjIyMjIyLTAwMDAtNDAwMC04MDAwLTIyMjIyMjIyMjIyMiJdLCJjIjp7InAiOltbMCxbNSw5XV1dfSwiZm9ybWF0X3ZlcnNpb24iOjEsImwiOltbWyJwYXBlcmtpdGUiLHRydWVdXV0sIm5vcm1fdmVyc2lvbiI6MSwicCI6W1siMTExMTExMTEtMDAwMC00MDAwLTgwMDAtMTExMTExMTExMTExIiwiTmFtZSAwIixbXV1dLCJyIjpbWzAseyJ3IjpbWzBdXX1dXX0=",
+  "valid": false
+ },
+ {
+  "name": "a byte-order mark",
+  "kind": "discogs",
+  "base64": "77u/eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJwIjpbWyIxMCIsIlRlbiIsW11dLFsiMTEiLCJFbGV2ZW4iLFsiRS4iXV1dLCJzIjpbeyJwIjpbWzAsbnVsbF1dfSx7InAiOltbMSxbMCwxXV1dfV0sInQiOltbImhhcmJvdXJsaWdodHMiLCJwYXBlcmtpdGUiLCJzbG93dGlkZSIsIm5vcnRoZXJubGluZSJdXX0=",
+  "valid": false
+ },
+ {
+  "name": "an unknown field holding a fraction",
+  "kind": "discogs",
+  "base64": "eyJhIjpbIjc3Il0sImUiOltbMCwwLDJdLFswLDEsMV1dLCJmb3JtYXRfdmVyc2lvbiI6MSwibm9ybV92ZXJzaW9uIjoxLCJub3RlIjoxLjUsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQ==",
+  "valid": false
+ },
+ {
+  "name": "an array, not an object",
+  "kind": "discogs",
+  "base64": "W3siYSI6WyI3NyJdLCJlIjpbWzAsMCwyXSxbMCwxLDFdXSwiZm9ybWF0X3ZlcnNpb24iOjEsIm5vcm1fdmVyc2lvbiI6MSwicCI6W1siMTAiLCJUZW4iLFtdXSxbIjExIiwiRWxldmVuIixbIkUuIl1dXSwicyI6W3sicCI6W1swLG51bGxdXX0seyJwIjpbWzEsWzAsMV1dXX1dLCJ0IjpbWyJoYXJib3VybGlnaHRzIiwicGFwZXJraXRlIiwic2xvd3RpZGUiLCJub3J0aGVybmxpbmUiXV19XQ==",
+  "valid": false
+ },
+ {
+  "name": "whitespace around the value",
+  "kind": "discogs",
+  "base64": "IAp7ImEiOlsiNzciXSwiZSI6W1swLDAsMl0sWzAsMSwxXV0sImZvcm1hdF92ZXJzaW9uIjoxLCJub3JtX3ZlcnNpb24iOjEsInAiOltbIjEwIiwiVGVuIixbXV0sWyIxMSIsIkVsZXZlbiIsWyJFLiJdXV0sInMiOlt7InAiOltbMCxudWxsXV19LHsicCI6W1sxLFswLDFdXV19XSwidCI6W1siaGFyYm91cmxpZ2h0cyIsInBhcGVya2l0ZSIsInNsb3d0aWRlIiwibm9ydGhlcm5saW5lIl1dfQo=",
+  "valid": true
+ }
+]

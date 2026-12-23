@@ -1,0 +1,4363 @@
+[
+ {
+  "name": "track voting",
+  "note": "Person 10 is in 3 of the 4 editions filling the class and passes; on tracks in 2 of them, so a title needs 1: both Harbour Lights and Paper Kite pass. The album-wide edition abstains from the track vote.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "11",
+     "11",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       null
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     3,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     [
+      "harbourlights",
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "track voting, a title short of half",
+  "note": "Harbour Lights is in 3 of 3 scoped editions, Paper Kite in 1 of 3: only Harbour Lights passes.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "empty scope",
+  "note": "The person passes (3 of 3), but no title is in half of the 3 scoped editions: kept with no titles.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "p": [
+      [
+       0,
+       [
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "p": [
+      [
+       0,
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     []
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "album-wide wins within an edition",
+  "note": "One edition has the person album-wide and on a track in the same class: album-wide.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "m": [
+      [
+       0,
+       null
+      ],
+      [
+       0,
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "m": [
+    [
+     "10",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "counts and multiplicity",
+  "note": "Three identical editions name 10 and two name 11: 10 has 3 of 5 and passes, 11 has 2 of 5 and doesn't.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "11",
+     "11",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    },
+    {
+     "p": [
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "two entries for one person",
+  "note": "Two entries for one person in one class combine: the union of their titles.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "l": [
+      [
+       0,
+       [
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "l": [
+    [
+     "10",
+     [
+      "harbourlights",
+      "slowtide"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "unusable places",
+  "note": "A place of -1 or past the list's end is ignored; 11 has no usable title, so isn't in the sheet.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "11",
+     "11",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "l": [
+      [
+       0,
+       [
+        -1,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        7
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "l": [
+    [
+     "10",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "near spelling, place and version",
+  "note": "The first list matches Harbour Lights by spelling but its live take is no match for Slow Tide; the second has a remix where the hub has the song. Neither is compatible, so nothing outside the fill shows.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "11",
+     "11",
+     []
+    ],
+    [
+     "12",
+     "12",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harborlights",
+     "paperkite",
+     "slowtide|live",
+     "northernline"
+    ],
+    [
+     "harbourlights",
+     "paperkite|remix",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "r": [
+      [
+       0,
+       [
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "r": [
+      [
+       2,
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line",
+   null
+  ],
+  "expected": {},
+  "names": {},
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "positions when counts agree",
+  "note": "Intro and Overture differ, but the lists are the same length, so they match by place.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "intro",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Overture",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     [
+      "overture"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "fill from every edition",
+  "note": "Both editions have a remix the hub lacks, so none is compatible. Producers fill from every edition (10, on 2); mastering never fills.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "11",
+     "11",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline",
+     "paperkite|remix"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ],
+     "M": [
+      [
+       1,
+       null
+      ]
+     ]
+    },
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ],
+     "M": [
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "fill needs two editions",
+  "note": "One incompatible edition can't fill (it needs 2), so MusicBrainz's producer comes last, on its track.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline",
+     "paperkite|remix"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: the act goes when MusicBrainz names writers",
+  "note": "Discogs names 10 and the act 77; MusicBrainz names M1. The act goes, 10 stays, M1 joins.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0,
+       1,
+       2,
+       3
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights",
+      "northernline",
+      "paperkite",
+      "slowtide"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: an act keeps the titles MusicBrainz doesn't cover",
+  "note": "The act 77 is a writer on three titles; MusicBrainz names M1 on Paper Kite only. 77 gives up Paper Kite and keeps Harbour Lights and Slow Tide.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        0,
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ],
+    [
+     "77",
+     [
+      "harbourlights",
+      "slowtide"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "77": "77"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: an album-wide MusicBrainz writer covers every title",
+  "note": "M1 is credited as writer on the release, so album-wide: the act 77 gives up every title and goes.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {},
+   "r": [
+    [
+     0,
+     {
+      "w": [
+       [
+        0
+       ]
+      ]
+     }
+    ]
+   ],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: the act stays without MusicBrainz writers",
+  "note": "MusicBrainz has a producer but no writer, so the act stays.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ],
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "77",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "77": "77"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: Discogs's scope wins for one person",
+  "note": "M1 is a writer in both, on one track in Discogs and four in MusicBrainz: Discogs's one track wins.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "11111111-0000-4000-8000-111111111111",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0,
+       1,
+       2,
+       3
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: an act in MusicBrainz's namespace",
+  "note": "The act is M2, named in the MusicBrainz part's acts and joined in the Discogs part. MusicBrainz names M1 on Harbour Lights only, so M2 gives up that title and keeps the other three.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "22222222-0000-4000-8000-222222222222",
+     []
+    ],
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": [
+    "22222222-0000-4000-8000-222222222222"
+   ]
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     [
+      "northernline",
+      "paperkite",
+      "slowtide"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "22222222-0000-4000-8000-222222222222": "22222222-0000-4000-8000-222222222222"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "writers: MusicBrainz's writers stop the fill",
+  "note": "No compatible edition; MusicBrainz names a writer, so the fill (which would give 10) never runs.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline",
+     "paperkite|remix"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: the best list, the first on a tie",
+  "note": "Both lists match all four titles; the first (the longer) is taken, so the second list's release credit is not used, and the remix's producer has no track here.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ],
+    [
+     "33333333-0000-4000-8000-333333333333",
+     "Name 2",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ],
+     [
+      "paperkite|remix",
+      4
+     ]
+    ],
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       4
+      ]
+     ]
+    ],
+    "l": [
+     [
+      2,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [
+    [
+     1,
+     {
+      "m": [
+       [
+        2
+       ]
+      ]
+     }
+    ]
+   ],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "l": [
+    [
+     "33333333-0000-4000-8000-333333333333",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "33333333-0000-4000-8000-333333333333": "Name 2"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: release credit and recording credit",
+  "note": "M1 is credited on a recording and on the release: album-wide.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [
+    [
+     0,
+     {
+      "p": [
+       [
+        0
+       ]
+      ]
+     }
+    ]
+   ],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: a recording's own credits only",
+  "note": "M2's credit is on unit 5, a recording of another list; only unit 1's producer shows.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       5
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: no title matched",
+  "note": "No list matches any title: no MusicBrainz credits, not even its release credits.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline",
+     "paperkite|remix"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "somethingelse",
+      0
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [
+    [
+     0,
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     }
+    ]
+   ],
+   "a": []
+  },
+  "titles": [
+   "Nowhere",
+   "Elsewhere"
+  ],
+  "expected": {},
+  "names": {},
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: one title each matches by place",
+  "note": "A one-track list and a one-track copy have the same length, so their titles match by place, whatever they say.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "somethingelse",
+      0
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Nowhere"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "nowhere"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz alone",
+  "note": "No Discogs part: studio classes from MusicBrainz; mastering is never taken from it.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "M": [
+     [
+      1,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights",
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "nothing at all",
+  "note": "No documents: nothing.",
+  "discogs": null,
+  "musicbrainz": null,
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {},
+  "names": {},
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: tied lists, one order",
+  "note": "Both lists match all four titles, so the first is taken, and with it M1's recording.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ],
+    [
+     [
+      "harbourlights",
+      10
+     ],
+     [
+      "paperkite",
+      11
+     ],
+     [
+      "slowtide",
+      12
+     ],
+     [
+      "northernline",
+      13
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       11
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: tied lists, the other order",
+  "note": "The same two lists swapped: now M2's recording is the one taken. List order is significant.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      10
+     ],
+     [
+      "paperkite",
+      11
+     ],
+     [
+      "slowtide",
+      12
+     ],
+     [
+      "northernline",
+      13
+     ]
+    ],
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       11
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "22222222-0000-4000-8000-222222222222",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "22222222-0000-4000-8000-222222222222": "Name 1"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "MusicBrainz: two recordings of one title",
+  "note": "One title twice in a list, on two recordings: units are looked up in the whole list, so both players count.",
+  "discogs": null,
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "paperkite",
+      8
+     ],
+     [
+      "paperkite",
+      9
+     ]
+    ]
+   ],
+   "c": {
+    "l": [
+     [
+      0,
+      [
+       8
+      ]
+     ],
+     [
+      1,
+      [
+       9
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Paper Kite"
+  ],
+  "expected": {
+   "l": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ],
+    [
+     "22222222-0000-4000-8000-222222222222",
+     [
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "22222222-0000-4000-8000-222222222222": "Name 1"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "printed names: MusicBrainz's first",
+  "note": "Person 1 is in both parts: the MusicBrainz name is printed even though the person's only credit is Discogs's. Non-studio codes in either MusicBrainz table are ignored.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "1",
+     "One",
+     [
+      "I"
+     ]
+    ],
+    [
+     "2",
+     "Two",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "paperkite"
+    ]
+   ],
+   "s": [
+    {
+     "a": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "1",
+     "First",
+     []
+    ],
+    [
+     "3",
+     "Three",
+     []
+    ],
+    [
+     "4",
+     "Four",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "paperkite",
+      8
+     ],
+     [
+      "paperkite",
+      9
+     ]
+    ]
+   ],
+   "c": {
+    "l": [
+     [
+      1,
+      [
+       8
+      ]
+     ],
+     [
+      2,
+      [
+       9
+      ]
+     ]
+    ],
+    "M": [
+     [
+      1,
+      [
+       8
+      ]
+     ]
+    ]
+   },
+   "r": [
+    [
+     0,
+     {
+      "b": [
+       [
+        2
+       ]
+      ]
+     }
+    ]
+   ],
+   "a": []
+  },
+  "titles": [
+   "Paper Kite"
+  ],
+  "expected": {
+   "l": [
+    [
+     "3",
+     [
+      "paperkite"
+     ]
+    ],
+    [
+     "4",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "a": [
+    [
+     "1",
+     null
+    ],
+    [
+     "2",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "1": "First",
+   "2": "Two",
+   "3": "Three",
+   "4": "Four"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "titles with no names",
+  "note": "Two untitled files normalise to one empty title, which an untitled one-track edition matches.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     ""
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": null,
+  "titles": [
+   null,
+   null
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     [
+      ""
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": []
+ },
+ {
+  "name": "special-purpose: a placeholder writer doesn't remove the act",
+  "note": "MusicBrainz's only writer is [traditional], which names nobody: the act 77 stays, beside 10 and [traditional].",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0,
+       1,
+       2,
+       3
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "77",
+     null
+    ],
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     [
+      "harbourlights",
+      "northernline",
+      "paperkite",
+      "slowtide"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "77": "77",
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": "Name 0"
+  },
+  "marks": {
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": [
+    "special"
+   ]
+  },
+  "rejected": []
+ },
+ {
+  "name": "special-purpose: the act gives up only a named writer's titles",
+  "note": "MusicBrainz names M1 on two titles and [traditional] on the other two. It names someone, so the act 77 gives up M1's titles, and keeps the two only [traditional] is on.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ],
+    [
+     "77",
+     "77",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [
+    "77"
+   ]
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     "Name 0",
+     []
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 1",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       2,
+       3
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "northernline",
+      "slowtide"
+     ]
+    ],
+    [
+     "77",
+     [
+      "harbourlights",
+      "paperkite"
+     ]
+    ],
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     [
+      "harbourlights",
+      "paperkite"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 1",
+   "77": "77",
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": "Name 0"
+  },
+  "marks": {
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": [
+    "special"
+   ]
+  },
+  "rejected": []
+ },
+ {
+  "name": "special-purpose: a placeholder writer doesn't stop the fill",
+  "note": "No compatible edition. MusicBrainz's writers are only [traditional], so the writers name nobody and the fill runs: 10 is named by both editions and joins [traditional].",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline",
+     "paperkite|remix"
+    ]
+   ],
+   "s": [
+    {
+     "w": [
+      [
+       0,
+       null
+      ]
+     ]
+    },
+    {
+     "w": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "w": [
+    [
+     "10",
+     null
+    ],
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": "Name 0"
+  },
+  "marks": {
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": [
+    "special"
+   ]
+  },
+  "rejected": []
+ },
+ {
+  "name": "special-purpose: Discogs's placeholder doesn't stop MusicBrainz",
+  "note": "The compatible edition's only player is [unknown] (a Discogs artist linked to it). That names nobody, the fill needs two editions, so MusicBrainz's player comes last and joins [unknown].",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "125ec42a-7229-4250-afc5-e057484327fe",
+     "125Ec42A-7229-4250-Afc5-E057484327Fe",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "l": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "l": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "l": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ],
+    [
+     "125ec42a-7229-4250-afc5-e057484327fe",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0",
+   "125ec42a-7229-4250-afc5-e057484327fe": "125Ec42A-7229-4250-Afc5-E057484327Fe"
+  },
+  "marks": {
+   "125ec42a-7229-4250-afc5-e057484327fe": [
+    "special"
+   ]
+  },
+  "rejected": []
+ },
+ {
+  "name": "marks: one printed name, two people",
+  "note": "Two Discogs artists printed 'Example Quay' (Discogs's 'Example Quay (6)' and 'Example Quay (33)', suffixes cut) are both in the result, in different classes: both are marked 'same name'. [traditional] is marked 'special'.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "33",
+     "Example Quay",
+     []
+    ],
+    [
+     "6",
+     "Example Quay",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       1,
+       null
+      ]
+     ],
+     "m": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "6",
+     null
+    ]
+   ],
+   "w": [
+    [
+     "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+     [
+      "harbourlights"
+     ]
+    ]
+   ],
+   "m": [
+    [
+     "33",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "33": "Example Quay",
+   "6": "Example Quay",
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": "Name 0"
+  },
+  "marks": {
+   "33": [
+    "same name"
+   ],
+   "6": [
+    "same name"
+   ],
+   "9be7f096-97ec-4615-8957-8d40b5dcbc41": [
+    "special"
+   ]
+  },
+  "rejected": []
+ },
+ {
+  "name": "rejected: a person row of two elements",
+  "note": "A person row is [key, name, [spellings]]: the Discogs part is rejected, and MusicBrainz's producer is used.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "Ten"
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": [
+   "discogs"
+  ]
+ },
+ {
+  "name": "rejected: an album-wide entry of one element",
+  "note": "Album-wide is [person, null]: the Discogs part is rejected.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": [
+   "discogs"
+  ]
+ },
+ {
+  "name": "rejected: no norm_version",
+  "note": "Every part must carry both versions.",
+  "discogs": {
+   "format_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": [
+   "discogs"
+  ]
+ },
+ {
+  "name": "rejected: an unsupported norm_version",
+  "note": "norm_version 2 isn't supported: the part is discarded, the other used.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 2,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "paperkite"
+     ]
+    ]
+   ],
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": [
+   "discogs"
+  ]
+ },
+ {
+  "name": "rejected: an unsupported format_version",
+  "note": "The MusicBrainz part is discarded, so its writer is lost and the Discogs producer stands alone.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 2,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     null
+    ]
+   ]
+  },
+  "names": {
+   "10": "10"
+  },
+  "marks": {},
+  "rejected": [
+   "musicbrainz"
+  ]
+ },
+ {
+  "name": "rejected: both parts",
+  "note": "Nothing is left.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "Ten"
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": []
+  },
+  "musicbrainz": {
+   "format_version": 2,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": []
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {},
+  "names": {},
+  "marks": {},
+  "rejected": [
+   "discogs",
+   "musicbrainz"
+  ]
+ },
+ {
+  "name": "unknown fields and classes ignored",
+  "note": "A field the format doesn't list, and a class code it doesn't know, are ignored once their shape and references check out.",
+  "discogs": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "10",
+     "10",
+     []
+    ]
+   ],
+   "t": [
+    [
+     "harbourlights",
+     "paperkite",
+     "slowtide",
+     "northernline"
+    ]
+   ],
+   "s": [
+    {
+     "p": [
+      [
+       0,
+       null
+      ]
+     ],
+     "z": [
+      [
+       0,
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   ],
+   "e": [
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a": [],
+   "x-note": "ignored"
+  },
+  "musicbrainz": {
+   "format_version": 1,
+   "norm_version": 1,
+   "p": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     "Name 0",
+     []
+    ]
+   ],
+   "l": [
+    [
+     [
+      "harbourlights",
+      0
+     ],
+     [
+      "paperkite",
+      1
+     ],
+     [
+      "slowtide",
+      2
+     ],
+     [
+      "northernline",
+      3
+     ]
+    ]
+   ],
+   "c": {
+    "p": [
+     [
+      0,
+      [
+       1
+      ]
+     ]
+    ],
+    "w": [
+     [
+      0,
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   "r": [],
+   "a": [],
+   "extra": [
+    1,
+    2
+   ]
+  },
+  "titles": [
+   "Harbour Lights",
+   "Paper Kite",
+   "Slow Tide",
+   "Northern Line"
+  ],
+  "expected": {
+   "p": [
+    [
+     "10",
+     null
+    ]
+   ],
+   "w": [
+    [
+     "11111111-0000-4000-8000-111111111111",
+     [
+      "harbourlights"
+     ]
+    ]
+   ]
+  },
+  "names": {
+   "10": "10",
+   "11111111-0000-4000-8000-111111111111": "Name 0"
+  },
+  "marks": {},
+  "rejected": []
+ }
+]

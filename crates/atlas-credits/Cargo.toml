@@ -1,0 +1,24 @@
+[package]
+name = "atlas-credits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+icu_casemap.workspace = true
+icu_casemap_data.workspace = true
+icu_normalizer.workspace = true
+icu_normalizer_data.workspace = true
+icu_properties.workspace = true
+icu_properties_data.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zerofrom.workspace = true
+
+[dev-dependencies]
+base64.workspace = true

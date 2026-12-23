@@ -1,0 +1,213 @@
+[
+ [
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  [
+   "harborlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  {
+   "paperkite": "paperkite",
+   "slowtide": "slowtide",
+   "northernline": "northernline",
+   "harborlights": "harbourlights"
+  },
+  true
+ ],
+ [
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  [
+   "intro",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  {
+   "paperkite": "paperkite",
+   "slowtide": "slowtide",
+   "northernline": "northernline",
+   "intro": "harbourlights"
+  },
+  true
+ ],
+ [
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  [
+   "harbourlights",
+   "paperkite|live",
+   "slowtide",
+   "northernline"
+  ],
+  {
+   "harbourlights": "harbourlights",
+   "slowtide": "slowtide",
+   "northernline": "northernline"
+  },
+  false
+ ],
+ [
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  [
+   "northernline",
+   "slowtide",
+   "paperkite",
+   "harbourlights"
+  ],
+  {
+   "northernline": "northernline",
+   "slowtide": "slowtide",
+   "paperkite": "paperkite",
+   "harbourlights": "harbourlights"
+  },
+  true
+ ],
+ [
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline"
+  ],
+  [
+   "harbourlights",
+   "paperkite",
+   "slowtide",
+   "northernline",
+   "paperkite|remix"
+  ],
+  {
+   "harbourlights": "harbourlights",
+   "paperkite": "paperkite",
+   "slowtide": "slowtide",
+   "northernline": "northernline"
+  },
+  false
+ ],
+ [
+  [
+   "paperkites",
+   "paperkits"
+  ],
+  [
+   "paperkite"
+  ],
+  {
+   "paperkite": "paperkites"
+  },
+  false
+ ],
+ [
+  [
+   "songa",
+   "songb"
+  ],
+  [
+   "songb",
+   "songc"
+  ],
+  {
+   "songb": "songb",
+   "songc": "songa"
+  },
+  true
+ ],
+ [
+  [
+   "songb",
+   "songa"
+  ],
+  [
+   "songc"
+  ],
+  {
+   "songc": "songb"
+  },
+  false
+ ],
+ [
+  [
+   "songa",
+   "songb"
+  ],
+  [
+   "songc"
+  ],
+  {
+   "songc": "songb"
+  },
+  false
+ ],
+ [
+  [
+   "paperkites",
+   "other",
+   "third"
+  ],
+  [
+   "paperkit",
+   "paperkite"
+  ],
+  {
+   "paperkit": "paperkites"
+  },
+  false
+ ],
+ [
+  [
+   "paperkites",
+   "other",
+   "third"
+  ],
+  [
+   "paperkite",
+   "paperkit"
+  ],
+  {
+   "paperkite": "paperkites"
+  },
+  false
+ ],
+ [
+  [
+   "kite|clubmix"
+  ],
+  [
+   "kite|clubmix"
+  ],
+  {
+   "kite|clubmix": "kite|clubmix"
+  },
+  true
+ ],
+ [
+  [
+   "kite|clubmix"
+  ],
+  [
+   "kite|radiomix"
+  ],
+  {},
+  false
+ ]
+]
