@@ -327,7 +327,7 @@ V1 separates hard reader safety ceilings from compiler logical emission caps so 
 
 Layer 1 has nothing but `CC0 1.0` / public-domain facts. MusicBrainz's part of it comes from the core dump, `mbdump.tar.bz2`, and from the CD stubs. The derived dump, `mbdump-derived.tar.bz2`, is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), and the compiler reads none of its tables. A test holds it to that. In two fields of `albums` it shows:
 
-- `g` has the genres of Discogs, from the album's master or from the one edition that the album is, and `s` the styles. Albums tied only to releases without a master have neither, although Discogs has both for those releases. MusicBrainz's genres are tags of its users, which are in the derived dump, so an album without a Discogs entry has none.
+- `g` has the genres of Discogs, from the album's master or from the one edition that the album is, and `s` the styles. Albums tied only to releases without a master have neither, although Discogs has genres for all of those releases and styles for most. MusicBrainz's genres are tags of its users, which are in the derived dump, so an album without a Discogs entry has none.
 - `y`, the year an album of MusicBrainz first came out, is the earliest year among the dates of its releases, cancelled ones aside. `people` repeats it. A candidate in `id/title` has the earliest year that MusicBrainz or Discogs gives for the album.
 
 For artist portraits:
