@@ -263,11 +263,31 @@ fn classify_kind_lower(low: &str) -> RoleKind {
         "instrument builder",
         "script by",
         "adapted by",
+        "administrator",
+        "merchandis",
+        "abridged by",
+        "animation",
+        "cinematograph",
+        "collected by",
+        "commissioned by",
+        "footage",
+        "gaffer",
+        "librarian",
+        "scenograph",
     ];
-    if matches!(low, "model" | "misc" | "other" | "band")
-        || contains_any(low, OTHER_1)
-        || contains_post_production(low)
-    {
+    const OTHER_1_WHOLE: &[&str] = &[
+        "model",
+        "misc",
+        "other",
+        "band",
+        "advisor",
+        "assemblage",
+        "equipment",
+        "grip",
+        "tuner",
+        "vj",
+    ];
+    if OTHER_1_WHOLE.contains(&low) || contains_any(low, OTHER_1) || contains_post_production(low) {
         return RoleKind::Other;
     }
 
@@ -312,8 +332,11 @@ fn classify_kind_lower(low: &str) -> RoleKind {
         "packaging",
         "collage",
         "image",
+        "calligraph",
+        "lithograph",
+        "screen printing",
     ];
-    if contains_any(low, DESIGN_4) {
+    if low == "art" || contains_any(low, DESIGN_4) {
         return RoleKind::Design;
     }
 
@@ -424,6 +447,8 @@ fn matches_pressing_lower(low: &str) -> bool {
         "research",
         "pressing",
         "direct metal",
+        "curated by",
+        "proofread",
     ];
     contains_any(low, PRESSING)
         || contains_whole_word(low, "cut")
@@ -447,11 +472,29 @@ fn matches_business_lower(low: &str) -> bool {
         "administrat",
         "crew",
         "technician",
+        "merchandis",
+        "commissioned by",
+        "librarian",
     ];
     const ANR: &[&str] = &["a&r", "a &r", "a& r", "a & r"];
-    contains_any(low, BUSINESS)
+    matches!(low, "advisor" | "equipment" | "tuner")
+        || contains_any(low, BUSINESS)
         || ANR.iter().any(|pat| contains_word_end(low, pat))
         || contains_whole_word(low, "tech")
+}
+
+/// Whether an editor's detail says that they edited a book, and says nothing of sound.
+fn is_of_a_book(detail_low: &str) -> bool {
+    const BOOK: &[&str] = &["book", "book editor", "book edited by"];
+    const SOUND: &[&str] = &[
+        "audio",
+        "music",
+        "sound",
+        "digital",
+        "protools",
+        "pro tools",
+    ];
+    BOOK.iter().any(|end| ends_with_word_start(detail_low, end)) && !contains_any(detail_low, SOUND)
 }
 
 /// §13.5 classify a Discogs `(role, detail)` pair into a `RoleClass` (or `None`).
@@ -495,6 +538,8 @@ pub fn classify_discogs_role(role: &str, detail: &str) -> Option<RoleClass> {
                 Some(RoleClass::Mastering)
             } else if contains_word_start(&both_low, "mix") || both_low.contains("remix") {
                 Some(RoleClass::Mixing)
+            } else if matches!(eff_role, "editor" | "edited by") && is_of_a_book(&detail_low) {
+                Some(RoleClass::Pressing)
             } else {
                 Some(RoleClass::Recording)
             }

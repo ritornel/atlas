@@ -3346,6 +3346,349 @@
   "bytes": "{\"a\":[\"00000008-0000-4000-8000-000000000008\",\"6\"],\"e\":[[0,0,1],[0,1,1]],\"format_version\":1,\"norm_version\":1,\"p\":[[\"101\",\"Bob Example\",[]],[\"2\",\"Quayman\",[\"K. Quayman\"]],[\"300\",\"Choir Leader\",[]],[\"301\",\"Wind Player\",[]],[\"302\",\"Tape Person\",[]],[\"304\",\"Metal Person\",[]],[\"305\",\"Plating Person\",[]],[\"306\",\"Real Mastering\",[]],[\"309\",\"Studio Producer\",[]],[\"33\",\"Example Quay\",[]],[\"6\",\"Example Quay\",[]],[\"9be7f096-97ec-4615-8957-8d40b5dcbc41\",\"Example Folk Credit\",[]]],\"s\":[{\"l\":[[2,null],[3,[0]]],\"m\":[[9,null]],\"p\":[[10,null]],\"r\":[[1,null],[4,null]],\"w\":[[0,[1]],[11,[0]]],\"x\":[[5,null],[6,null]]},{\"M\":[[7,null]],\"p\":[[8,null]],\"r\":[[1,null]]}],\"t\":[[\"songone\",\"songtwo\"]]}"
  },
  {
+  "name": "a sleeve credit can't crowd out the band",
+  "note": "Three of five editions credit only who assembled the sleeve, which has no class. They are left out, so the singer is on both of the editions that count.",
+  "tables": {
+   "discogs-release": [
+    {
+     "id": "91",
+     "master_id": "909",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    },
+    {
+     "id": "92",
+     "master_id": "909",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    },
+    {
+     "id": "93",
+     "master_id": "909",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    },
+    {
+     "id": "94",
+     "master_id": "909",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    },
+    {
+     "id": "95",
+     "master_id": "909",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    }
+   ],
+   "discogs-track": [
+    {
+     "release_id": "91",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "91",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "91",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "91",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    },
+    {
+     "release_id": "92",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "92",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "92",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "92",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    },
+    {
+     "release_id": "93",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "93",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "93",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "93",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    },
+    {
+     "release_id": "94",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "94",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "94",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "94",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    },
+    {
+     "release_id": "95",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "95",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "95",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "95",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    }
+   ],
+   "discogs-credit": [
+    {
+     "release_id": "91",
+     "track_pos": "",
+     "artist_id": "901",
+     "artist_name": "Sleeve Maker",
+     "role": "Assemblage",
+     "credited_as": ""
+    },
+    {
+     "release_id": "92",
+     "track_pos": "",
+     "artist_id": "901",
+     "artist_name": "Sleeve Maker",
+     "role": "Assemblage",
+     "credited_as": ""
+    },
+    {
+     "release_id": "93",
+     "track_pos": "",
+     "artist_id": "901",
+     "artist_name": "Sleeve Maker",
+     "role": "Assemblage",
+     "credited_as": ""
+    },
+    {
+     "release_id": "94",
+     "track_pos": "A1",
+     "artist_id": "902",
+     "artist_name": "Singer",
+     "role": "Vocals",
+     "credited_as": ""
+    },
+    {
+     "release_id": "95",
+     "track_pos": "A1",
+     "artist_id": "902",
+     "artist_name": "Singer",
+     "role": "Vocals",
+     "credited_as": ""
+    }
+   ]
+  },
+  "wikidata": [],
+  "which": {
+   "discogs": {
+    "master": "909"
+   }
+  },
+  "bytes": "{\"a\":[\"1\"],\"e\":[[0,0,2]],\"format_version\":1,\"norm_version\":1,\"p\":[[\"902\",\"Singer\",[]]],\"s\":[{\"l\":[[0,[0]]]}],\"t\":[[\"harbourlights\",\"paperkite\",\"slowtide\",\"northernline\"]]}"
+ },
+ {
+  "name": "mixed roles on different tracks",
+  "note": "One person sells the shirts, for the whole album, and plays on one track. Each class keeps its own scope.",
+  "tables": {
+   "discogs-release": [
+    {
+     "id": "96",
+     "master_id": "910",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    },
+    {
+     "id": "97",
+     "master_id": "910",
+     "title": "Invented",
+     "artist_ids": "1",
+     "artist_names": "Act 1"
+    }
+   ],
+   "discogs-track": [
+    {
+     "release_id": "96",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "96",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "96",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "96",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    },
+    {
+     "release_id": "97",
+     "seq": "1",
+     "position": "A1",
+     "title": "Harbour Lights"
+    },
+    {
+     "release_id": "97",
+     "seq": "2",
+     "position": "A2",
+     "title": "Paper Kite"
+    },
+    {
+     "release_id": "97",
+     "seq": "3",
+     "position": "B1",
+     "title": "Slow Tide"
+    },
+    {
+     "release_id": "97",
+     "seq": "4",
+     "position": "B2",
+     "title": "Northern Line"
+    }
+   ],
+   "discogs-credit": [
+    {
+     "release_id": "96",
+     "track_pos": "",
+     "artist_id": "903",
+     "artist_name": "Player And Seller",
+     "role": "Merchandising",
+     "credited_as": ""
+    },
+    {
+     "release_id": "96",
+     "track_pos": "B2",
+     "artist_id": "903",
+     "artist_name": "Player And Seller",
+     "role": "Guitar",
+     "credited_as": ""
+    },
+    {
+     "release_id": "96",
+     "track_pos": "",
+     "artist_id": "904",
+     "artist_name": "Drummer",
+     "role": "Drums",
+     "credited_as": ""
+    },
+    {
+     "release_id": "97",
+     "track_pos": "",
+     "artist_id": "903",
+     "artist_name": "Player And Seller",
+     "role": "Merchandising",
+     "credited_as": ""
+    },
+    {
+     "release_id": "97",
+     "track_pos": "B2",
+     "artist_id": "903",
+     "artist_name": "Player And Seller",
+     "role": "Guitar",
+     "credited_as": ""
+    },
+    {
+     "release_id": "97",
+     "track_pos": "",
+     "artist_id": "904",
+     "artist_name": "Drummer",
+     "role": "Drums",
+     "credited_as": ""
+    }
+   ]
+  },
+  "wikidata": [],
+  "which": {
+   "discogs": {
+    "master": "910"
+   }
+  },
+  "bytes": "{\"a\":[\"1\"],\"e\":[[0,0,2]],\"format_version\":1,\"norm_version\":1,\"p\":[[\"903\",\"Player And Seller\",[]],[\"904\",\"Drummer\",[]]],\"s\":[{\"b\":[[0,null]],\"l\":[[0,[3]],[1,null]]}],\"t\":[[\"harbourlights\",\"paperkite\",\"slowtide\",\"northernline\"]]}"
+ },
+ {
   "name": "two releases with one ID",
   "note": "The build fails.",
   "tables": {
