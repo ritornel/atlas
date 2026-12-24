@@ -13,6 +13,7 @@ use atlas_reader::{
     render_person_card, retrieve_candidates, retrieve_candidates_with_hidden_rg,
 };
 use clap::{Args, Parser, Subcommand};
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Parser)]
@@ -274,14 +275,16 @@ fn cmd_verify(args: VerifyArgs) -> Result<(), String> {
             None => (0..meta.n_shards).collect(),
             Some(k) => deterministic_sample_sids(meta.n_shards, k, ns.as_u16()),
         };
-        for sid in sids {
-            let st = archive
-                .verify_shard(*ns, sid)
-                .map_err(|e| format!("{} shard {:05x}: {e}", ns.path(), sid))?;
-            shards_checked += 1;
-            records_checked += st.record_count;
-            overflows_checked += st.overflow_count;
-        }
+        shards_checked += sids.len();
+        let (records, overflows) = sids
+            .into_par_iter()
+            .map(|sid| match archive.verify_shard(*ns, sid) {
+                Ok(st) => Ok((st.record_count, st.overflow_count)),
+                Err(e) => Err(format!("{} shard {sid:05x}: {e}", ns.path())),
+            })
+            .try_reduce(|| (0, 0), |a, b| Ok((a.0 + b.0, a.1 + b.1)))?;
+        records_checked += records;
+        overflows_checked += overflows;
     }
 
     let stats = archive.stats();

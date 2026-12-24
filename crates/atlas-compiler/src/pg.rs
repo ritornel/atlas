@@ -4,6 +4,10 @@ use std::thread;
 
 use crate::error::CompilerError;
 
+/// Settings of one session, which leave PostgreSQL no join but a hash join.
+const HASH_JOINS_ONLY: &str =
+    "SET enable_nestloop = off; SET enable_mergejoin = off; SET work_mem = '1GB'";
+
 /// Streaming PostgreSQL client backed by the `psql` CLI subprocess using
 /// `COPY (<sql>) TO STDOUT (FORMAT text)`.
 #[derive(Debug, Clone)]
@@ -87,8 +91,31 @@ impl PgClient {
 
     /// Execute `COPY (<query>) TO STDOUT (FORMAT text)` via `psql` and stream
     /// every decoded row to `on_row`.
-    pub fn stream_copy<F>(
+    pub fn stream_copy<F>(&self, hint: &str, query: &str, on_row: F) -> Result<u64, CompilerError>
+    where
+        F: FnMut(&PgRow) -> Result<(), CompilerError>,
+    {
+        self.stream_copy_with(&[], hint, query, on_row)
+    }
+
+    /// [`Self::stream_copy`] for a query that looks up a row of `mb.recording` for each of its
+    /// own. PostgreSQL would go through an index, which reads that table in random order and
+    /// takes many times as long as hashing it whole.
+    pub fn stream_copy_hashed<F>(
         &self,
+        hint: &str,
+        query: &str,
+        on_row: F,
+    ) -> Result<u64, CompilerError>
+    where
+        F: FnMut(&PgRow) -> Result<(), CompilerError>,
+    {
+        self.stream_copy_with(&["-c", HASH_JOINS_ONLY], hint, query, on_row)
+    }
+
+    fn stream_copy_with<F>(
+        &self,
+        before: &[&str],
         hint: &str,
         query: &str,
         mut on_row: F,
@@ -98,16 +125,9 @@ impl PgClient {
     {
         let copy_cmd = format!("COPY ({query}) TO STDOUT (FORMAT text)");
         let mut child = Command::new(&self.psql_cmd)
-            .args([
-                "-X",
-                "-q",
-                "-v",
-                "ON_ERROR_STOP=1",
-                "-P",
-                "pager=off",
-                "-c",
-                &copy_cmd,
-            ])
+            .args(["-X", "-q", "-v", "ON_ERROR_STOP=1", "-P", "pager=off"])
+            .args(before)
+            .args(["-c", &copy_cmd])
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
