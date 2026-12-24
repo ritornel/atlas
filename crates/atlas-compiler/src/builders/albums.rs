@@ -116,6 +116,9 @@ struct AlbumAcc {
     urls_by_kind: BTreeMap<String, (BTreeSet<String>, BTreeSet<String>)>,
     genres: BTreeSet<String>,
     styles: BTreeSet<String>,
+    /// Those of `dc_linked_lone_rids`, for an album without a master.
+    release_genres: BTreeSet<String>,
+    release_styles: BTreeSet<String>,
     st_co: BTreeSet<(String, String, Option<u32>)>,
     places: BTreeSet<(String, String, Option<String>)>,
     series: BTreeSet<(String, String)>,
@@ -1606,8 +1609,7 @@ fn route_parsed_discogs_release(
         }
 
         if mark_lone_linked {
-            buf.clear();
-            put_u32(&mut *buf, rid);
+            put_linked_release(buf, rid, &rel.genres, &rel.styles);
             sink.push(key, TAG_DC_LONE_LINKED_REL, buf)?;
         }
 
@@ -1662,7 +1664,7 @@ fn route_edition(
     for gid in lookups.edition_rg_gids(rel.release_id) {
         let key = format!("m:{}", format_uuid_bytes(&gid));
         link_log.write(&key, LinkUse::Release, rel.release_id)?;
-        put_edition(buf, rel.release_id, &rel.genres, &rel.styles);
+        put_linked_release(buf, rel.release_id, &rel.genres, &rel.styles);
         sink.push(&key, TAG_DC_LONE_LINKED_REL, buf)?;
         push_dc_part_rows(&key, rel, sink, buf)?;
         push_studios(&key, rel, sink, buf)?;
@@ -1671,7 +1673,7 @@ fn route_edition(
 }
 
 /// A linked release with the genres and styles that an album otherwise has from the master.
-fn put_edition(buf: &mut Vec<u8>, rid: u32, genres: &[String], styles: &[String]) {
+fn put_linked_release(buf: &mut Vec<u8>, rid: u32, genres: &[String], styles: &[String]) {
     buf.clear();
     put_u32(&mut *buf, rid);
     for names in [genres, styles] {
@@ -1873,12 +1875,8 @@ fn stream_discogs_releases_from_pg(
                     }
                     sink.push(key, TAG_DC_STANDALONE_HDR, buf)?;
                 }
-                if editions.contains(key) {
-                    put_edition(buf, rid, &genres, &styles);
-                    sink.push(key, TAG_DC_LONE_LINKED_REL, buf)?;
-                } else if is_lone_linked {
-                    buf.clear();
-                    put_u32(&mut *buf, rid);
+                if is_lone_linked || editions.contains(key) {
+                    put_linked_release(buf, rid, &genres, &styles);
                     sink.push(key, TAG_DC_LONE_LINKED_REL, buf)?;
                 }
                 buf.clear();
@@ -2404,7 +2402,7 @@ fn apply_album_frag(acc: &mut AlbumAcc, tag: u8, mut cur: &[u8]) {
                 && rid > 0
             {
                 acc.dc_linked_lone_rids.insert(rid);
-                for names in [&mut acc.genres, &mut acc.styles] {
+                for names in [&mut acc.release_genres, &mut acc.release_styles] {
                     let count = get_u32(&mut cur).unwrap_or(0);
                     names.extend((0..count).filter_map(|_| get_str(&mut cur).map(str::to_owned)));
                 }
@@ -2448,6 +2446,12 @@ fn finalize_album_acc(
         acc.dc_linked_lone_rids
             .extend(acc.dc_set_rids.keys().filter_map(|r| r.parse::<u32>().ok()));
         (dc_p, dc_p_base, _) = build_dc_part_for_acc(&acc, lookups, compute_base)?;
+    }
+
+    // As with the credits, a master goes before the releases.
+    if acc.dc_m.is_none() {
+        acc.genres.append(&mut acc.release_genres);
+        acc.styles.append(&mut acc.release_styles);
     }
 
     acc.ac
