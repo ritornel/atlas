@@ -13,7 +13,7 @@ An atlas is a folder of small compressed files, some 11 GB for everything. A pro
 | [`crates/atlas-format`](crates/atlas-format) | The format: namespaces, records, limits, shards and their proofs, the manifest, signed documents. It does no network or file access and is what a program that reads atlases needs |
 | [`crates/atlas-credits`](crates/atlas-credits) | Builds an album's credits from the source tables, and checks them |
 | [`crates/atlas-compiler`](crates/atlas-compiler) | Builds a whole atlas from the dumps of a month |
-| [`crates/atlas-reader`](crates/atlas-reader) | Opens a local atlas: verifies it, shows a record, compares two builds, measures how well albums are found |
+| [`crates/atlas-reader`](crates/atlas-reader) | Opens a local atlas: verifies it, shows a record, compares two builds, measures how well albums are found. As a library, with `default-features = false`, it does without the command line and its dependencies |
 | [`curation`](curation) | What readers decided about links between MusicBrainz and Discogs, and the tools for reading and measuring them |
 | [`conformance`](conformance) | Invented fixtures for the credits specification |
 | [`docs`](docs) | The specifications and the runbook |

@@ -21,6 +21,8 @@ description = "Check formatting, clippy, licences and the shell scripts"
 run = [
     "cargo fmt --all --check",
     "cargo clippy --locked --workspace --all-targets -- -D warnings",
+    # As a program that reads an atlas builds it, without the command line.
+    "cargo clippy --locked -p atlas-reader --no-default-features --all-targets -- -D warnings",
     "cargo deny --locked --workspace check bans licenses sources",
     "shellcheck scripts/*.sh",
 ]
@@ -29,6 +31,7 @@ run = [
 description = "Run the Rust and Python tests"
 run = [
     "cargo test --locked --workspace",
+    "cargo test --locked -p atlas-reader --no-default-features",
     "python -m unittest discover -s curation/code-links",
     "python -m unittest discover -s scripts",
     "uv run --no-project --with-requirements curation/measure/measure.py python -m unittest discover -s curation/measure",
