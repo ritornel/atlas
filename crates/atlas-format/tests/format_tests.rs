@@ -37,8 +37,8 @@ use atlas_format::registry::{
     NamespaceId, blob_rel_path, shard_gen_rel_path, shard_id, shard_rel_path,
 };
 use atlas_format::sentinels::{
-    DISCOGS_NO_ARTIST, DISCOGS_UNKNOWN_ARTIST, DISCOGS_VARIOUS, MB_DATA, MB_TRADITIONAL,
-    MB_VARIOUS_ARTISTS, is_special_purpose_discogs_artist, is_special_purpose_mb_artist,
+    DISCOGS_NO_ARTIST, DISCOGS_UNKNOWN_ARTIST, DISCOGS_VARIOUS, SPECIAL_PURPOSE_MB_ARTISTS,
+    is_special_purpose_discogs_artist, is_special_purpose_mb_artist,
 };
 use atlas_format::shard::{
     OverflowStub, RecordKind, ShardRecord, encode_overflow_stub, encode_sorted_records,
@@ -744,6 +744,42 @@ fn normalizers_match_frozen_spec() {
     ));
 }
 
+/// The table in the specification has the artists that the code knows, and no others.
+#[test]
+fn special_purpose_artists_are_those_of_the_specification() {
+    let spec = include_str!("../../../docs/HUB-SPEC.md");
+    let table = spec
+        .split_once("**Special-purpose artists** are")
+        .and_then(|(_, rest)| rest.split_once("A key is a special-purpose artist"))
+        .map_or("", |(table, _)| table);
+    let mut listed: Vec<&str> = table
+        .lines()
+        .filter_map(|line| line.strip_prefix("| `")?.split('`').next())
+        .collect();
+    let mut known = SPECIAL_PURPOSE_MB_ARTISTS.to_vec();
+    listed.sort_unstable();
+    known.sort_unstable();
+    assert_eq!(listed.len(), 12);
+    assert_eq!(known, listed);
+    for artist in listed {
+        for key in [
+            artist.to_owned(),
+            format!("a:{artist}"),
+            format!("ma:{artist}"),
+        ] {
+            assert!(is_special_purpose_mb_artist(&key), "{key}");
+        }
+    }
+    assert!(!is_special_purpose_mb_artist(
+        "11111111-2222-3333-4444-555555555555"
+    ));
+
+    for artist in [DISCOGS_VARIOUS, DISCOGS_UNKNOWN_ARTIST, DISCOGS_NO_ARTIST] {
+        assert!(is_special_purpose_discogs_artist(artist));
+    }
+    assert!(!is_special_purpose_discogs_artist(99999));
+}
+
 #[test]
 fn manifest_duplicate_keys_canonical_ns_and_signed_control_json() {
     // Duplicate key rejected recursively
@@ -884,18 +920,7 @@ fn manifest_duplicate_keys_canonical_ns_and_signed_control_json() {
         verify_signed_root(&serde_json::to_vec(&rot_env).unwrap(), Some(&root_v1)).unwrap();
     assert_eq!(verified_v2, root_v2);
 
-    // Sentinels & CorpusCensus headroom gate
-    assert!(is_special_purpose_mb_artist(MB_VARIOUS_ARTISTS));
-    assert!(is_special_purpose_mb_artist(&format!("a:{MB_TRADITIONAL}")));
-    assert!(is_special_purpose_mb_artist(&format!("ma:{MB_DATA}")));
-    assert!(!is_special_purpose_mb_artist(
-        "11111111-2222-3333-4444-555555555555"
-    ));
-    assert!(is_special_purpose_discogs_artist(DISCOGS_VARIOUS));
-    assert!(is_special_purpose_discogs_artist(DISCOGS_UNKNOWN_ARTIST));
-    assert!(is_special_purpose_discogs_artist(DISCOGS_NO_ARTIST));
-    assert!(!is_special_purpose_discogs_artist(99999));
-
+    // CorpusCensus headroom gate
     let mut census = CorpusCensus {
         max_key_bytes_untruncated: 773,
         max_title_candidates_untruncated: 5_644,

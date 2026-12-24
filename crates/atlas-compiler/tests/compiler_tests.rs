@@ -75,6 +75,7 @@ use atlas_format::records::{
     RedirectRecord, TitleRecord, validate_namespace_record,
 };
 use atlas_format::registry::NamespaceId;
+use atlas_format::sentinels::MB_THEATRE;
 use atlas_format::shard::{RecordKind, parse_overflow_stub, parse_shard_records};
 use atlas_reader::OfflineArchive;
 use bzip2::write::BzEncoder;
@@ -1659,7 +1660,7 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
             ),
             (
                 "SELECT id, gid::text FROM mb.artist",
-                &format!("10\t{artist_uuid}\n11\t{prod_uuid}\n"),
+                &format!("10\t{artist_uuid}\n11\t{prod_uuid}\n12\t{MB_THEATRE}\n"),
             ),
             ("SELECT id, release_group FROM mb.release", "100\t1\n"),
             (
@@ -1688,7 +1689,10 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
             ),
             (
                 "FROM mb.l_artist_release lar",
-                &format!("100\t500\t141\t{prod_uuid}\tMb Producer\t\n"),
+                &format!(
+                    "100\t500\t141\t{prod_uuid}\tMb Producer\t\n\
+                     100\t501\t141\t{MB_THEATRE}\t[theatre]\t\n"
+                ),
             ),
             (
                 "FROM discogs.master m",
@@ -1699,7 +1703,8 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
                 "FROM mb.artist",
                 &format!(
                     "10\t{artist_uuid}\tMain Act\tMain Act\t1\t1\t0\t0\t0\t0\t0\t0\tf\n\
-                     11\t{prod_uuid}\tMb Producer\tProducer, Mb\t1\t1\t0\t0\t0\t0\t0\t0\tf\n"
+                     11\t{prod_uuid}\tMb Producer\tProducer, Mb\t1\t1\t0\t0\t0\t0\t0\t0\tf\n\
+                     12\t{MB_THEATRE}\t[theatre]\t[theatre]\t1\t1\t0\t0\t0\t0\t0\t0\tf\n"
                 ),
             ),
             ("FROM discogs.artist", "90\tDiscogs Engineer (2)\n"),
@@ -1865,6 +1870,17 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
         assert_eq!(p.mc[0]["r"], "p");
         assert!(p.mc[0].get("lt").is_none());
     }
+
+    // The album credits a placeholder artist too, whose record does not list it.
+    let album =
+        archive.get_json::<AlbumRecord>(NamespaceId::Albums, format!("m:{rg_uuid}").as_bytes());
+    let credited = album.ok().flatten().and_then(|a| a.mb_p);
+    assert!(credited.is_some_and(|part| part.p.iter().any(|p| p.0 == MB_THEATRE)));
+    let theatre = archive
+        .get_json::<PersonRecord>(NamespaceId::People, format!("a:{MB_THEATRE}").as_bytes())
+        .ok()
+        .flatten();
+    assert!(theatre.is_some_and(|p| p.special_purpose && p.mc.is_empty()));
 
     // One credited edition puts the engineer on the page for all three MusicBrainz albums,
     // and not for the two records that only Discogs has.
@@ -5338,9 +5354,10 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
     let tmp = tempfile::tempdir().ok();
     assert!(tmp.is_some());
     let Some(tmp) = tmp else { return };
-    // Albums 1 and 3 are in the box, and 3 has an entry of its own too. Album 2 is two
-    // volumes, one of them without a master. Album 4 is one edition of 3's entry, 7 is one
-    // of the box, and 6 of an entry that is gone. Album 5 is a release without a master.
+    // Albums 1 and 3 are in the box, and 3 has an entry of its own and a release without a
+    // master too. Album 2 is two volumes, one of them without a master. Album 4 is one
+    // edition of 3's entry, 7 is one of the box, and 6 of an entry that is gone. Album 5 is
+    // two releases without a master.
     let w = World {
         mb: vec![
             (11, 1, "One", "Dawn/Noon"),
@@ -5362,9 +5379,11 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
             (701, 0, "Five", "Reef"),
             (702, 0, "Six", "Quay"),
             (703, 0, "Three", "Piston/Valve"),
+            (704, 0, "Three", "Piston/Valve"),
+            (705, 0, "Five", "Reef"),
         ],
         // 703 opens album 4, which has nothing from it: an edition is all that album has.
-        pairs: vec![(14, 703, "url")],
+        pairs: vec![(14, 703, "url"), (13, 704, "url"), (15, 705, "url")],
         album_urls: vec![(3, 60)],
     };
     let credits = |rid: u32| match rid {
@@ -5545,8 +5564,8 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         .map(|line| line.replace('\t', " "))
         .collect();
     let expected = [
-        "1 s 1001", "2 v 801", "2 v 802", "3 e 60", "3 m 60", "3 s 1001", "4 a 703", "4 r 602",
-        "5 r 701", "6 r 702", "7 r 1001",
+        "1 s 1001", "2 v 801", "2 v 802", "3 e 60", "3 m 60", "3 r 704", "3 s 1001", "4 a 703",
+        "4 r 602", "5 r 701", "5 r 705", "6 r 702", "7 r 1001",
     ];
     assert_eq!(Vec::from_iter(&lines), expected);
     let Ok(built) = built else { return };
@@ -5598,20 +5617,10 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         [by("Other Record", Some(vec![0, 1]))]
     );
     assert_eq!(credited(&album(3), "r"), [by("Own", Some(vec![0, 1]))]);
-    // An album that is one edition of it has the credits of that one alone, and its genres.
+    // An album that is one edition of it has the credits of that one alone.
     assert_eq!(credited(&album(3), "m"), [by("Mixer", None)]);
     assert_eq!(credited(&album(4), "m"), [by("Mixer", None)]);
     assert_eq!(credited(&album(4), "r"), []);
-    let genres = |rg: i32| {
-        let album = archive.get_json::<AlbumRecord>(NamespaceId::Albums, album(rg).as_bytes());
-        album.ok().flatten().map(|a| (a.g, a.s))
-    };
-    let own = (vec!["G602".to_owned()], vec!["S602".to_owned()]);
-    assert_eq!(genres(4), Some(own));
-    assert_eq!(genres(3), Some((vec!["Rock".to_owned()], vec![])));
-    assert_eq!(genres(5), Some((vec![], vec![])));
-    let own = (vec!["G702".to_owned()], vec!["S702".to_owned()]);
-    assert_eq!(genres(6), Some(own));
     // The box is still an entry of its own, whole.
     assert_eq!(credited("dm:100", "p").len(), 4);
 
@@ -5622,7 +5631,7 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         studios.into_iter().map(|s| s.n).collect()
     };
     assert_eq!(rooms(4), ["Room 602"]);
-    assert_eq!(rooms(3), ["Room 601", "Room 602"]);
+    assert_eq!(rooms(3), ["Room 601", "Room 602", "Room 704"]);
 
     // The same without the XML. A barcode and an address lead to the album that a release
     // is, and those of the master to the one that has it whole.
@@ -5681,14 +5690,26 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         let people: Vec<String> = people.into_iter().map(|p| p.1).collect();
         (people, record.g, record.s, record.tr.len())
     };
-    let one = |rid: u32| (vec![format!("G{rid}")], vec![format!("S{rid}")]);
+    let names = |of: &str, rids: &[u32]| -> Vec<String> {
+        rids.iter().map(|rid| format!("{of}{rid}")).collect()
+    };
     for archive in [&archive, &from_pg] {
-        let (genres, styles) = one(602);
-        let mixer = vec!["Mixer".to_owned()];
-        assert_eq!(read(archive, &album(4)), (mixer, genres, styles, 0));
-        let (genres, styles) = one(702);
-        let reader = vec!["Not Read".to_owned()];
-        assert_eq!(read(archive, &album(6)), (reader, genres, styles, 0));
+        // The genres are those of the releases that the credits are from, or of the master.
+        for (rg, who, rids) in [
+            (4, "Mixer", &[602][..]),
+            (5, "Not Read", &[701, 705]),
+            (6, "Not Read", &[702]),
+        ] {
+            let expected = (vec![who.to_owned()], names("G", rids), names("S", rids), 0);
+            assert_eq!(read(archive, &album(rg)), expected);
+        }
+        let (_, genres, styles, _) = read(archive, &album(3));
+        assert_eq!((genres, styles), (vec!["Rock".to_owned()], vec![]));
+        // A set or a volume gives an album credits and nothing else.
+        for rg in [1, 2] {
+            let (_, genres, styles, _) = read(archive, &album(rg));
+            assert_eq!((genres, styles), (vec![], vec![]));
+        }
         // The box shows the tracks of its main release, which are not the album's to show.
         assert_eq!(read(archive, &album(7)).3, 0);
         assert_eq!(read(archive, "dm:100").3, 4);

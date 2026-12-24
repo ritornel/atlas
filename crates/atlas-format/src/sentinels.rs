@@ -15,8 +15,18 @@ pub const MB_ANONYMOUS: &str = "f731ccc4-e22a-43af-a747-64213329e088";
 pub const MB_TRADITIONAL: &str = "9be7f096-97ec-4615-8957-8d40b5dcbc41";
 /// MusicBrainz `[data]`.
 pub const MB_DATA: &str = "33cf029c-63b0-41a0-9855-be2a3665fb3b";
+/// MusicBrainz `MusicBrainz Test Artist`.
+pub const MB_TEST_ARTIST: &str = "7e84f845-ac16-41fe-9ff8-df12eb32af55";
+/// MusicBrainz `[Disney]`.
+pub const MB_DISNEY: &str = "66ea0139-149f-4a0c-8fbf-5ea9ec4a6e49";
+/// MusicBrainz `[theatre]`.
+pub const MB_THEATRE: &str = "a0ef7e1d-44ff-4039-9435-7d5fefdeecc9";
+/// MusicBrainz `[church chimes]`.
+pub const MB_CHURCH_CHIMES: &str = "90068d37-bae7-4292-be4a-704c145bd616";
+/// MusicBrainz `[language instruction]`.
+pub const MB_LANGUAGE_INSTRUCTION: &str = "80a8851f-444c-4539-892b-ad2a49292aa9";
 
-/// All special-purpose MusicBrainz artist MBIDs.
+/// All special-purpose MusicBrainz artist MBIDs: the table in `docs/HUB-SPEC.md`, section 8.
 pub const SPECIAL_PURPOSE_MB_ARTISTS: &[&str] = &[
     MB_VARIOUS_ARTISTS,
     MB_UNKNOWN,
@@ -25,6 +35,11 @@ pub const SPECIAL_PURPOSE_MB_ARTISTS: &[&str] = &[
     MB_ANONYMOUS,
     MB_TRADITIONAL,
     MB_DATA,
+    MB_TEST_ARTIST,
+    MB_DISNEY,
+    MB_THEATRE,
+    MB_CHURCH_CHIMES,
+    MB_LANGUAGE_INSTRUCTION,
 ];
 
 /// Discogs `Various`.
