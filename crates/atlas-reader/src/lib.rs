@@ -5,6 +5,7 @@
 //! Static Metadata Atlas v1 snapshots.
 
 pub mod archive;
+#[cfg(feature = "cli")]
 pub mod compare;
 pub mod error;
 pub mod fs_safe;
@@ -12,6 +13,7 @@ pub mod identify;
 pub mod render;
 
 pub use archive::{ArchiveStats, OfflineArchive, ShardVerifyStats};
+#[cfg(feature = "cli")]
 pub use compare::{NamespaceDiff, compare_archives, list_links};
 pub use error::ReaderError;
 pub use identify::{

@@ -21,6 +21,8 @@ description = "Check formatting, clippy, licences and the shell scripts"
 run = [
     "cargo fmt --all --check",
     "cargo clippy --locked --workspace --all-targets -- -D warnings",
+    # As a program that reads an atlas builds it, without the command line.
+    "cargo clippy --locked -p atlas-reader --no-default-features -- -D warnings",
     "cargo deny --locked --workspace check bans licenses sources",
     "shellcheck scripts/*.sh",
 ]

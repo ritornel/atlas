@@ -8,13 +8,28 @@ publish.workspace = true
 [lints]
 workspace = true
 
+# The command line, with the comparison of two builds, which only it needs. A program that
+# uses the library turns the default off.
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:rayon"]
+
+[[bin]]
+name = "atlas-reader"
+required-features = ["cli"]
+
+# These test the command line as well.
+[[test]]
+name = "reader_tests"
+required-features = ["cli"]
+
 [dependencies]
 atlas-credits.workspace = true
 atlas-format.workspace = true
 blake3.workspace = true
-clap.workspace = true
+clap = { workspace = true, optional = true }
 hex.workspace = true
-rayon.workspace = true
+rayon = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
