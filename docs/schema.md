@@ -79,7 +79,7 @@ Sizes are bytes on disk at `zstd -19`, with headers, proofs and overflow blobs.
 
 | `ns_id` | `ns_path` | Layer / licence | Shards (`depth`) | Proof / shard | Size | Key (`key_bytes`) |
 |---:|---|---|---:|---:|---:|---|
-| `0x0001` | `albums` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 6.842 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
+| `0x0001` | `albums` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 6.868 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
 | `0x0002` | *(reserved/retired)* | L1 (`CC0`) | — | — | *(retired, `album_extra`; a reader rejects it)* | — |
 | `0x0003` | `people` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 2.005 GB, 7.94M people | `a:<uuid>` / `da:<u32>` |
 | `0x0004` | `id/discid` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.094 GB, 1.23M disc IDs | Raw 20-byte SHA-1 TOC hash |
@@ -96,7 +96,7 @@ Sizes are bytes on disk at `zstd -19`, with headers, proofs and overflow blobs.
 | `0x0020` | `layer3/wiki` | L3 (`CC BY-SA 4.0`) | 4,096 (`12`) | 384 B | `0.070 GB` *(estimate; not built)* | `q:<wikidata_qid_u32>` |
 | `0x0021..0x002F` | *(reserved L3)* | L3 | — | — | — | Reserved for share-alike overlays |
 
-Layer 1 is **10.40 GB** in 319,488 shards with 54,250,061 records, and layers 1 and 2 together **10.65 GB** in 324,096 shards with 61,726,277.
+Layer 1 is **10.42 GB** in 319,488 shards with 54,250,061 records, and layers 1 and 2 together **10.68 GB** in 324,096 shards with 61,726,277.
 
 ---
 
