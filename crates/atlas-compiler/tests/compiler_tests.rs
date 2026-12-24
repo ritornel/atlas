@@ -5705,9 +5705,11 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         }
         let (_, genres, styles, _) = read(archive, &album(3));
         assert_eq!((genres, styles), (vec!["Rock".to_owned()], vec![]));
-        // A set gives an album credits and nothing else.
-        let (_, genres, styles, _) = read(archive, &album(1));
-        assert_eq!((genres, styles), (vec![], vec![]));
+        // A set or a volume gives an album credits and nothing else.
+        for rg in [1, 2] {
+            let (_, genres, styles, _) = read(archive, &album(rg));
+            assert_eq!((genres, styles), (vec![], vec![]));
+        }
         // The box shows the tracks of its main release, which are not the album's to show.
         assert_eq!(read(archive, &album(7)).3, 0);
         assert_eq!(read(archive, "dm:100").3, 4);
