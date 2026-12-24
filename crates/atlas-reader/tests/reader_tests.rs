@@ -3,7 +3,6 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::process::Command;
 
 use atlas_format::AtlasFormatError;
 use atlas_format::caps::MAX_CREDITS_EMIT;
@@ -1173,6 +1172,7 @@ fn offline_archive_refuses_unsafe_uris_traversal_tamper_symlinks_and_fifos() {
     #[cfg(unix)]
     {
         use std::os::unix::fs::symlink;
+        use std::process::Command;
 
         // 1) Symlinked shard file refused
         let dir2 = build_fixture_archive();
@@ -1339,6 +1339,8 @@ fn reader_and_verify_shard_reject_recursive_stubs_tampered_overflow_and_bad_dur_
 #[cfg(feature = "cli")]
 #[test]
 fn cli_verify_inspect_and_bench_pristine_smoke() {
+    use std::process::Command;
+
     fn write_json(path: &std::path::Path, val: &serde_json::Value) {
         fs::write(path, serde_json::to_vec_pretty(val).unwrap()).unwrap();
     }

@@ -31,6 +31,7 @@ run = [
 description = "Run the Rust and Python tests"
 run = [
     "cargo test --locked --workspace",
+    "cargo test --locked -p atlas-reader --no-default-features",
     "python -m unittest discover -s curation/code-links",
     "python -m unittest discover -s scripts",
     "uv run --no-project --with-requirements curation/measure/measure.py python -m unittest discover -s curation/measure",
