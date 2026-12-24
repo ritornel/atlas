@@ -349,7 +349,7 @@ The credit goes on the union of the lines all its readable elements name. An ele
 
 **Case.** Every match against a Discogs role text is in ASCII case only: the text is lower-cased A–Z to a–z, nothing else changes, and the patterns (all lower case) are then matched without flags. Word boundaries (`\b`) are section 4's. So `PRODUCER` is a producer, while `Maſtered By` (with a long s) matches no pattern. This is for Discogs only: MusicBrainz's type names and attribute tokens are compared verbatim (below), so `mix-DJ` is matched as written.
 
-**The kind of a role.** Lower-case the role (ASCII), and take the first of these whose regular expression matches anywhere in it. These are written in the syntax common to Python's `re` and Rust's `regex`; `\b` is a word boundary as in section 4.
+**The kind of a role.** Lower-case the role (ASCII), and take the first of these whose regular expression matches anywhere in it. These are written in the syntax common to Python's `re` and Rust's `regex`; `\b` is a word boundary as in section 4, and `$` matches only at the very end of the text (Python's also matches before a final line break).
 
 1. other: `copyright|publish|attribution|sleeve notes|reissue|public relations|publicity|lighting|camera|^model$|cgi|copyist|concept by|booklet editor|score editor|screenwriter|handwriting|set design|^misc$|^other$|^band$|costume|director of photography|choreograph|luthier|instrument builder|script by|post.?production|adapted by|administrator|merchandis|^advisor$|abridged by|animation|cinematograph|collected by|commissioned by|^assemblage$|^equipment$|footage|gaffer|^grip$|librarian|scenograph|^tuner$|^vj$`
 2. player: `\brecorder$|concert ?master|chorus ?master|choir ?master|lyricon`
