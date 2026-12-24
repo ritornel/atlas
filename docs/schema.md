@@ -79,9 +79,9 @@ Sizes are bytes on disk at `zstd -19`, with headers, proofs and overflow blobs.
 
 | `ns_id` | `ns_path` | Layer / licence | Shards (`depth`) | Proof / shard | Size | Key (`key_bytes`) |
 |---:|---|---|---:|---:|---:|---|
-| `0x0001` | `albums` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 6.861 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
+| `0x0001` | `albums` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 6.842 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
 | `0x0002` | *(reserved/retired)* | L1 (`CC0`) | — | — | *(retired, `album_extra`; a reader rejects it)* | — |
-| `0x0003` | `people` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 1.739 GB, 7.19M people | `a:<uuid>` / `da:<u32>` |
+| `0x0003` | `people` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 2.005 GB, 7.94M people | `a:<uuid>` / `da:<u32>` |
 | `0x0004` | `id/discid` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.094 GB, 1.23M disc IDs | Raw 20-byte SHA-1 TOC hash |
 | `0x0005` | `id/cdstubs` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.017 GB, 269k stubs | Raw 20-byte SHA-1 TOC hash |
 | `0x0006` | `id/barcode` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.170 GB, 5.75M barcodes | Normalized ASCII digit string |
@@ -96,7 +96,7 @@ Sizes are bytes on disk at `zstd -19`, with headers, proofs and overflow blobs.
 | `0x0020` | `layer3/wiki` | L3 (`CC BY-SA 4.0`) | 4,096 (`12`) | 384 B | `0.070 GB` *(estimate; not built)* | `q:<wikidata_qid_u32>` |
 | `0x0021..0x002F` | *(reserved L3)* | L3 | — | — | — | Reserved for share-alike overlays |
 
-Layer 1 is **10.15 GB** in 319,488 shards with 53,505,426 records, and layers 1 and 2 together **10.41 GB** in 324,096 shards with 60,981,642.
+Layer 1 is **10.40 GB** in 319,488 shards with 54,250,061 records, and layers 1 and 2 together **10.65 GB** in 324,096 shards with 61,726,277.
 
 ---
 
@@ -297,7 +297,7 @@ V1 separates hard reader safety ceilings from compiler logical emission caps so 
 | `disc` / `medium_pos` / `track_count` | — | JSON `u32` |
 | `max_key_bytes_parse` | `881 B` | `2,048 B` |
 | `max_title_candidates_parse` | `5,405` | `16,384` |
-| `max_credits_parse` (`mb_p`/`dc_p`, `mc`, `dc`, `nv`) | `15,653` | `32,768` |
+| `max_credits_parse` (`mb_p`/`dc_p`, `mc`, `dc`, `nv`) | `16,090` | `32,768` |
 | `max_role_strings` (`mb_p.R`, `dc_p.R`) | `289` | `32,768` |
 | `max_tracks_parse` (`tr`, `mb_p.l`, `dc_p.t`) | `6,666` | `16,384` |
 | `max_dur_cell_entries_parse` | `3,444` | `16,384` |
@@ -327,7 +327,7 @@ V1 separates hard reader safety ceilings from compiler logical emission caps so 
 
 Layer 1 has nothing but `CC0 1.0` / public-domain facts. MusicBrainz's part of it comes from the core dump, `mbdump.tar.bz2`, and from the CD stubs. The derived dump, `mbdump-derived.tar.bz2`, is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), and the compiler reads none of its tables. A test holds it to that. In two fields of `albums` it shows:
 
-- `g` has the genres of Discogs. MusicBrainz's are tags of its users, and those are in the derived dump, so an album without a Discogs entry has no genres in layer 1.
+- `g` has the genres of Discogs, from the album's master or from the one edition that the album is, and `s` the styles. Albums tied only to releases without a master have neither, although Discogs has both for those releases. MusicBrainz's genres are tags of its users, which are in the derived dump, so an album without a Discogs entry has none.
 - `y`, the year an album of MusicBrainz first came out, is the earliest year among the dates of its releases, cancelled ones aside. `people` repeats it. A candidate in `id/title` has the earliest year that MusicBrainz or Discogs gives for the album.
 
 For artist portraits:
@@ -397,7 +397,7 @@ A build is a pure function of `(pinned upstream snapshots, verdicts, link overri
 
 ### 7.2 What changes in a month
 
-`bench-churn` on the Discogs dumps of November and December 2026, with everything else unchanged, gives a model of it: 1.5% of the albums with Discogs credits are new, gone or different, which touches 52% of the shards of `albums`. 2.4% of the people whom Discogs credits have a different list of albums, which touches 49% of the shards of `people`.
+`bench-churn` on the Discogs dumps of November and December 2026, with everything else unchanged, gives a model of it: 1.5% of the albums with Discogs credits are new, gone or different, which touches 53% of the shards of `albums`. 2.4% of the people whom Discogs credits have a different list of albums, which touches 49% of the shards of `people`.
 
 A client may therefore refresh different kinds of records at different times.
 

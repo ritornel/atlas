@@ -73,7 +73,7 @@ ATLAS_INPUTS=~/atlas/inputs-2026-12 ATLAS_OUT=~/atlas/2026-12 ATLAS_LINK_LOG=~/a
   scripts/build.sh 2026-12
 ```
 
-The script builds the compiler, compiles all namespaces, and verifies the result. The atlas needs an empty folder and the link log a new file: neither is ever overwritten. The head of `scripts/build.sh` lists its settings. It stops if the disk runs low. `atlas-compiler compile --help` has every option of the compiler.
+The script builds the compiler, compiles all namespaces, and verifies the result. The atlas needs an empty folder and the link log a new file: neither is ever overwritten. The head of `scripts/build.sh` lists its settings. It stops if the disk runs low, by what `df` counts as free. macOS may clear purgeable space only when some 14 GB are left, so set `ATLAS_MIN_FREE_GB` well below that there. `atlas-compiler compile --help` has every option of the compiler.
 
 The atlas is in `$ATLAS_OUT/v1`. Beside `manifest.json` and the namespaces, the folder of the generation has files that no reader fetches:
 

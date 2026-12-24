@@ -2,7 +2,7 @@
 
 A compiler, format and verifier for a static copy of public music metadata: albums, people, credits and IDs from MusicBrainz and Discogs, with Wikidata, Muziekweb and AcousticBrainz beside them.
 
-An atlas is a folder of small compressed files, some 10 GB for everything. A program finds an album in it by disc ID, barcode, track lengths or title, and reads the few files that have its record, checking each against the atlas's manifest. It needs no server and no database. [Ritornel](https://github.com/ritornel/ritornel), a music player for a collection you own, is what it is made for.
+An atlas is a folder of small compressed files, some 11 GB for everything. A program finds an album in it by disc ID, barcode, track lengths or title, and reads the few files that have its record, checking each against the atlas's manifest. It needs no server and no database. [Ritornel](https://github.com/ritornel/ritornel), a music player for a collection you own, is what it is made for.
 
 **Where it is.** An atlas can be built and read as a local folder. Nothing is published yet, the signing and serving over HTTPS that the format describes are not in use, and Ritornel does not read atlases yet.
 
