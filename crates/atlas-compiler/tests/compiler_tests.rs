@@ -75,6 +75,7 @@ use atlas_format::records::{
     RedirectRecord, TitleRecord, validate_namespace_record,
 };
 use atlas_format::registry::NamespaceId;
+use atlas_format::sentinels::MB_THEATRE;
 use atlas_format::shard::{RecordKind, parse_overflow_stub, parse_shard_records};
 use atlas_reader::OfflineArchive;
 use bzip2::write::BzEncoder;
@@ -1659,7 +1660,7 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
             ),
             (
                 "SELECT id, gid::text FROM mb.artist",
-                &format!("10\t{artist_uuid}\n11\t{prod_uuid}\n"),
+                &format!("10\t{artist_uuid}\n11\t{prod_uuid}\n12\t{MB_THEATRE}\n"),
             ),
             ("SELECT id, release_group FROM mb.release", "100\t1\n"),
             (
@@ -1688,7 +1689,10 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
             ),
             (
                 "FROM mb.l_artist_release lar",
-                &format!("100\t500\t141\t{prod_uuid}\tMb Producer\t\n"),
+                &format!(
+                    "100\t500\t141\t{prod_uuid}\tMb Producer\t\n\
+                     100\t501\t141\t{MB_THEATRE}\t[theatre]\t\n"
+                ),
             ),
             (
                 "FROM discogs.master m",
@@ -1699,7 +1703,8 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
                 "FROM mb.artist",
                 &format!(
                     "10\t{artist_uuid}\tMain Act\tMain Act\t1\t1\t0\t0\t0\t0\t0\t0\tf\n\
-                     11\t{prod_uuid}\tMb Producer\tProducer, Mb\t1\t1\t0\t0\t0\t0\t0\t0\tf\n"
+                     11\t{prod_uuid}\tMb Producer\tProducer, Mb\t1\t1\t0\t0\t0\t0\t0\t0\tf\n\
+                     12\t{MB_THEATRE}\t[theatre]\t[theatre]\t1\t1\t0\t0\t0\t0\t0\t0\tf\n"
                 ),
             ),
             ("FROM discogs.artist", "90\tDiscogs Engineer (2)\n"),
@@ -1865,6 +1870,17 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
         assert_eq!(p.mc[0]["r"], "p");
         assert!(p.mc[0].get("lt").is_none());
     }
+
+    // The album credits a placeholder artist too, whose record does not list it.
+    let album =
+        archive.get_json::<AlbumRecord>(NamespaceId::Albums, format!("m:{rg_uuid}").as_bytes());
+    let credited = album.ok().flatten().and_then(|a| a.mb_p);
+    assert!(credited.is_some_and(|part| part.p.iter().any(|p| p.0 == MB_THEATRE)));
+    let theatre = archive
+        .get_json::<PersonRecord>(NamespaceId::People, format!("a:{MB_THEATRE}").as_bytes())
+        .ok()
+        .flatten();
+    assert!(theatre.is_some_and(|p| p.special_purpose && p.mc.is_empty()));
 
     // One credited edition puts the engineer on the page for all three MusicBrainz albums,
     // and not for the two records that only Discogs has.
