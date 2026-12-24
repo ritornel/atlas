@@ -209,7 +209,8 @@ impl AtlasCreditsTelemetry {
 mod tests {
     use super::*;
 
-    /// Every field is written out, so that a new one does not compile until it is here.
+    /// The structs that only shards count in have all their fields written out, so that a new
+    /// one does not compile until it is here.
     #[test]
     fn a_shard_adds_all_that_it_counted() {
         let sizing = StratumSizing {

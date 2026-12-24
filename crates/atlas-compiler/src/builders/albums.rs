@@ -2409,12 +2409,8 @@ fn finalize_album_acc(
         .map(|(_, id, n)| ArtistCreditEntry { id, n })
         .collect();
 
-    // Tracks: deterministic sort by (disc, pos, title), capped at MAX_TRACKS_EMIT.
-    acc.tracks.sort_by(|a, b| {
-        a.0.cmp(&b.0)
-            .then_with(|| a.1.cmp(&b.1))
-            .then_with(|| a.2.cmp(&b.2))
-    });
+    // Tracks: by disc, position and all else, capped at MAX_TRACKS_EMIT.
+    acc.tracks.sort();
     let tr_trunc = acc.tracks.len() > MAX_TRACKS_EMIT;
     if tr_trunc {
         acc.tracks.truncate(MAX_TRACKS_EMIT);

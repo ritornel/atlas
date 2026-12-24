@@ -4,9 +4,9 @@ use std::thread;
 
 use crate::error::CompilerError;
 
-/// Settings of one session, which leave PostgreSQL no join but a hash join.
-const HASH_JOINS_ONLY: &str =
-    "SET enable_nestloop = off; SET enable_mergejoin = off; SET work_mem = '1GB'";
+/// Goes before a query, and holds for its session.
+const PREFER_HASH_JOINS: &str =
+    "SET enable_nestloop = off; SET enable_mergejoin = off; SET work_mem = '1GB'; ";
 
 /// Streaming PostgreSQL client backed by the `psql` CLI subprocess using
 /// `COPY (<sql>) TO STDOUT (FORMAT text)`.
@@ -95,7 +95,7 @@ impl PgClient {
     where
         F: FnMut(&PgRow) -> Result<(), CompilerError>,
     {
-        self.stream_copy_with(&[], hint, query, on_row)
+        self.stream_copy_with("", hint, query, on_row)
     }
 
     /// [`Self::stream_copy`] for a query that looks up a row of `mb.recording` for each of its
@@ -110,12 +110,12 @@ impl PgClient {
     where
         F: FnMut(&PgRow) -> Result<(), CompilerError>,
     {
-        self.stream_copy_with(&["-c", HASH_JOINS_ONLY], hint, query, on_row)
+        self.stream_copy_with(PREFER_HASH_JOINS, hint, query, on_row)
     }
 
     fn stream_copy_with<F>(
         &self,
-        before: &[&str],
+        settings: &str,
         hint: &str,
         query: &str,
         mut on_row: F,
@@ -123,11 +123,18 @@ impl PgClient {
     where
         F: FnMut(&PgRow) -> Result<(), CompilerError>,
     {
-        let copy_cmd = format!("COPY ({query}) TO STDOUT (FORMAT text)");
+        let copy_cmd = format!("{settings}COPY ({query}) TO STDOUT (FORMAT text)");
         let mut child = Command::new(&self.psql_cmd)
-            .args(["-X", "-q", "-v", "ON_ERROR_STOP=1", "-P", "pager=off"])
-            .args(before)
-            .args(["-c", &copy_cmd])
+            .args([
+                "-X",
+                "-q",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-P",
+                "pager=off",
+                "-c",
+                &copy_cmd,
+            ])
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())

@@ -32,7 +32,7 @@ Every request goes out with a generic `User-Agent`. Set `ATLAS_USER_AGENT` to sa
 
 ### The mirror
 
-The compiler reads most of MusicBrainz and part of Discogs from a PostgreSQL database, through `psql` and the usual variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE`, `PGSSLROOTCERT`). It only reads, one query at a time. This repository does not load that database. It has three schemas:
+The compiler reads most of MusicBrainz and part of Discogs from a PostgreSQL database, through `psql` and the usual variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE`, `PGSSLROOTCERT`). It only reads, one query at a time. Three of the queries set `work_mem` to 1 GB for themselves, to hash the recordings, and the server should have a few GB free for that. This repository does not load that database. It has three schemas:
 
 - **`mb`** has the tables of [MusicBrainz's schema](https://musicbrainz.org/doc/MusicBrainz_Database/Schema) under their own names and columns, from the core dump of the same month. The derived dump is not needed, and [must not be read](schema.md#61-layer-1-cc0-10-and-portraits). One table is made from the others, the track lengths of each disc in order, without data tracks and hidden tracks before the first:
 
