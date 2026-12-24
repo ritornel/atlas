@@ -1,0 +1,40 @@
+# Rust is pinned in rust-toolchain.toml. The setting below makes mise read it, and an entry
+# here would override it.
+[settings]
+idiomatic_version_file_enable_tools = ["rust"]
+
+[tools]
+# The curation and input scripts, and one Rust test that runs merge_answers.py.
+python = "3.15.3"
+# Runs curation/measure/measure.py with the DuckDB version it names.
+"aqua:astral-sh/uv" = "0.14.0"
+# Licences and RustSec advisories of the dependencies.
+"aqua:EmbarkStudios/cargo-deny" = "0.22.3"
+"aqua:koalaman/shellcheck" = "0.12.0"
+
+[tasks.check]
+description = "Run everything CI runs"
+run = [{ task = "lint" }, { task = "test" }]
+
+[tasks.lint]
+description = "Check formatting, clippy, licences and the shell scripts"
+run = [
+    "cargo fmt --all --check",
+    "cargo clippy --locked --workspace --all-targets -- -D warnings",
+    "cargo deny --locked --workspace check bans licenses sources",
+    "shellcheck scripts/*.sh",
+]
+
+[tasks.test]
+description = "Run the Rust and Python tests"
+run = [
+    "cargo test --locked --workspace",
+    "python -m unittest discover -s curation/code-links",
+    "python -m unittest discover -s scripts",
+    "uv run --no-project --with-requirements curation/measure/measure.py python -m unittest discover -s curation/measure",
+]
+
+# Not part of `check`: a new advisory is no fault of the change at hand.
+[tasks.advisories]
+description = "Check the dependencies for RustSec advisories"
+run = "cargo deny --locked --workspace check advisories"

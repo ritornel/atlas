@@ -1,0 +1,30 @@
+[package]
+name = "atlas-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+atlas-credits.workspace = true
+base64.workspace = true
+blake3.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+icu_casemap.workspace = true
+icu_casemap_data.workspace = true
+icu_normalizer.workspace = true
+icu_normalizer_data.workspace = true
+icu_properties.workspace = true
+icu_properties_data.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zerofrom.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+ed25519-dalek = { workspace = true, features = ["rand_core"] }

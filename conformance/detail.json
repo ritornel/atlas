@@ -1,0 +1,2713 @@
+{
+ "builder": [
+  {
+   "name": "a master of four editions, with roles and release IDs",
+   "note": "Each entry carries its roles; the release IDs behind each edition row are in `ei`, and edition 14, left out for having no classed credit, is in `en`.",
+   "tables": {
+    "discogs-release": [
+     {
+      "id": "11",
+      "master_id": "900",
+      "title": "Invented",
+      "artist_ids": "1|2",
+      "artist_names": "Act 1|Act 2"
+     },
+     {
+      "id": "12",
+      "master_id": "900",
+      "title": "Invented",
+      "artist_ids": "2",
+      "artist_names": "Act 2"
+     },
+     {
+      "id": "13",
+      "master_id": "900",
+      "title": "Invented",
+      "artist_ids": "2",
+      "artist_names": "Act 2"
+     },
+     {
+      "id": "14",
+      "master_id": "900",
+      "title": "Invented",
+      "artist_ids": "2",
+      "artist_names": "Act 2"
+     },
+     {
+      "id": "21",
+      "master_id": "901",
+      "title": "Invented",
+      "artist_ids": "3",
+      "artist_names": "Act 3"
+     },
+     {
+      "id": "31",
+      "master_id": "",
+      "title": "Invented",
+      "artist_ids": "4",
+      "artist_names": "Act 4"
+     },
+     {
+      "id": "32",
+      "master_id": "",
+      "title": "Invented",
+      "artist_ids": "4",
+      "artist_names": "Act 4"
+     }
+    ],
+    "discogs-track": [
+     {
+      "release_id": "11",
+      "seq": "0",
+      "position": "",
+      "title": "Side One"
+     },
+     {
+      "release_id": "11",
+      "seq": "1",
+      "position": "A1",
+      "title": "Harbour Lights"
+     },
+     {
+      "release_id": "11",
+      "seq": "2",
+      "position": "A2",
+      "title": "Paper Kite"
+     },
+     {
+      "release_id": "11",
+      "seq": "3",
+      "position": "B1",
+      "title": "Slow Tide"
+     },
+     {
+      "release_id": "11",
+      "seq": "4",
+      "position": "B2",
+      "title": "Northern Line"
+     },
+     {
+      "release_id": "12",
+      "seq": "1",
+      "position": "A1",
+      "title": "Harbour Lights"
+     },
+     {
+      "release_id": "12",
+      "seq": "2",
+      "position": "A2",
+      "title": "Paper Kite"
+     },
+     {
+      "release_id": "12",
+      "seq": "3",
+      "position": "B1",
+      "title": "Paper Kite"
+     },
+     {
+      "release_id": "12",
+      "seq": "4",
+      "position": "B2",
+      "title": "Slow Tide"
+     },
+     {
+      "release_id": "12",
+      "seq": "5",
+      "position": "B3",
+      "title": "Northern Line"
+     },
+     {
+      "release_id": "13",
+      "seq": "1",
+      "position": "1",
+      "title": "Harbour Lights"
+     },
+     {
+      "release_id": "13",
+      "seq": "2",
+      "position": "2",
+      "title": "Paper Kite"
+     },
+     {
+      "release_id": "13",
+      "seq": "3",
+      "position": "3",
+      "title": "Slow Tide"
+     },
+     {
+      "release_id": "13",
+      "seq": "4",
+      "position": "4",
+      "title": "Northern Line"
+     },
+     {
+      "release_id": "13",
+      "seq": "5",
+      "position": "5",
+      "title": "Paper Kite (Remix)"
+     },
+     {
+      "release_id": "14",
+      "seq": "1",
+      "position": "A1",
+      "title": "Harbour Lights"
+     },
+     {
+      "release_id": "14",
+      "seq": "2",
+      "position": "A2",
+      "title": "Paper Kite"
+     },
+     {
+      "release_id": "14",
+      "seq": "3",
+      "position": "B1",
+      "title": "Slow Tide"
+     },
+     {
+      "release_id": "14",
+      "seq": "4",
+      "position": "B2",
+      "title": "Northern Line"
+     },
+     {
+      "release_id": "21",
+      "seq": "1",
+      "position": "1",
+      "title": "Only Song"
+     },
+     {
+      "release_id": "21",
+      "seq": "2",
+      "position": "2",
+      "title": "Other Song"
+     },
+     {
+      "release_id": "31",
+      "seq": "1",
+      "position": "1",
+      "title": "Loose One"
+     },
+     {
+      "release_id": "32",
+      "seq": "1",
+      "position": "1",
+      "title": "Loose One"
+     },
+     {
+      "release_id": "32",
+      "seq": "2",
+      "position": "2",
+      "title": "Loose Two"
+     }
+    ],
+    "discogs-credit": [
+     {
+      "release_id": "11",
+      "track_pos": "",
+      "artist_id": "100",
+      "artist_name": "Ann Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "A1 to A2",
+      "artist_id": "101",
+      "artist_name": "Bob Example",
+      "role": "Written-By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "",
+      "artist_id": "102",
+      "artist_name": "Cy Example",
+      "role": "Thanks",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "C9",
+      "artist_id": "103",
+      "artist_name": "Dee Example",
+      "role": "Mixed By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "",
+      "artist_id": "",
+      "artist_name": "Eve Nameless",
+      "role": "Engineer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "A1",
+      "artist_id": "104",
+      "artist_name": "Fay Example",
+      "role": "Mixed By",
+      "credited_as": "F. Example"
+     },
+     {
+      "release_id": "11",
+      "track_pos": "#1",
+      "artist_id": "109",
+      "artist_name": "Jo Example",
+      "role": "Bass",
+      "credited_as": ""
+     },
+     {
+      "release_id": "11",
+      "track_pos": "A1 To B1",
+      "artist_id": "111",
+      "artist_name": "Kim Example",
+      "role": "Vocals",
+      "credited_as": "Kimmy"
+     },
+     {
+      "release_id": "11",
+      "track_pos": "",
+      "artist_id": "112",
+      "artist_name": "Al Zed",
+      "role": "Design",
+      "credited_as": ""
+     },
+     {
+      "release_id": "12",
+      "track_pos": "",
+      "artist_id": "100",
+      "artist_name": "Ann Example",
+      "role": "Producer",
+      "credited_as": "A. Example"
+     },
+     {
+      "release_id": "12",
+      "track_pos": "B1",
+      "artist_id": "101",
+      "artist_name": "Bob Example",
+      "role": "Written-By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "12",
+      "track_pos": "",
+      "artist_id": "105",
+      "artist_name": "Gus Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "12",
+      "track_pos": "",
+      "artist_id": "106",
+      "artist_name": "Gus Example (2)",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "12",
+      "track_pos": "A1",
+      "artist_id": "111",
+      "artist_name": "Kim Example",
+      "role": "Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "12",
+      "track_pos": "",
+      "artist_id": "112",
+      "artist_name": "Al Zed",
+      "role": "Design",
+      "credited_as": "Zed"
+     },
+     {
+      "release_id": "12",
+      "track_pos": "Side A",
+      "artist_id": "110",
+      "artist_name": "Mo Example",
+      "role": "Drums",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "",
+      "artist_id": "100",
+      "artist_name": "Ann Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "5",
+      "artist_id": "107",
+      "artist_name": "Hal Example",
+      "role": "Remix",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "#9, 2",
+      "artist_id": "108",
+      "artist_name": "Ivy Example",
+      "role": "Guitar",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "1",
+      "artist_id": "111",
+      "artist_name": "Kim Example",
+      "role": "Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "",
+      "artist_id": "",
+      "artist_name": "Eve Nameless",
+      "role": "Engineer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "14",
+      "track_pos": "",
+      "artist_id": "102",
+      "artist_name": "Cy Example",
+      "role": "Thanks",
+      "credited_as": ""
+     },
+     {
+      "release_id": "13",
+      "track_pos": "",
+      "artist_id": "113",
+      "artist_name": "Lee Example",
+      "role": "Management [Tour]",
+      "credited_as": ""
+     },
+     {
+      "release_id": "21",
+      "track_pos": "1",
+      "artist_id": "100",
+      "artist_name": "Ann Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "31",
+      "track_pos": "",
+      "artist_id": "120",
+      "artist_name": "Ned Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "32",
+      "track_pos": "",
+      "artist_id": "120",
+      "artist_name": "Ned Example",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "32",
+      "track_pos": "2",
+      "artist_id": "121",
+      "artist_name": "Oz Example",
+      "role": "Lyrics By",
+      "credited_as": ""
+     }
+    ],
+    "crosswalk-artist": [
+     {
+      "discogs_artist_id": "100",
+      "mb_artist_gid": "00000001-0000-4000-8000-000000000001",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "105",
+      "mb_artist_gid": "00000002-0000-4000-8000-000000000002",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "106",
+      "mb_artist_gid": "00000002-0000-4000-8000-000000000002",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "104",
+      "mb_artist_gid": "00000004-0000-4000-8000-000000000004",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "110",
+      "mb_artist_gid": "00000006-0000-4000-8000-000000000006",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "110",
+      "mb_artist_gid": "00000007-0000-4000-8000-000000000007",
+      "in_dump": "t"
+     }
+    ]
+   },
+   "wikidata": [
+    [
+     "00000003-0000-4000-8000-000000000003",
+     "101"
+    ],
+    [
+     "00000005-0000-4000-8000-000000000005",
+     "104"
+    ]
+   ],
+   "which": {
+    "discogs": {
+     "master": "900"
+    }
+   },
+   "bytes": "{\"R\":[\"Bass\",\"Design\",\"Drums\",\"Engineer\",\"Guitar\",\"Management\",\"Mixed By\",\"Producer\",\"Remix\",\"Vocals\",\"Written-By\"],\"a\":[\"1\",\"2\"],\"e\":[[0,0,1],[0,1,1],[1,2,1]],\"ei\":[[11],[12],[13]],\"en\":[14],\"format_version\":1,\"norm_version\":1,\"p\":[[\"00000001-0000-4000-8000-000000000001\",\"Ann Example\",[\"A. Example\"]],[\"00000002-0000-4000-8000-000000000002\",\"Gus Example\",[]],[\"00000003-0000-4000-8000-000000000003\",\"Bob Example\",[]],[\"00000004-0000-4000-8000-000000000004\",\"F. Example\",[]],[\"103\",\"Dee Example\",[]],[\"107\",\"Hal Example\",[]],[\"108\",\"Ivy Example\",[]],[\"109\",\"Jo Example\",[]],[\"110\",\"Mo Example\",[]],[\"111\",\"Kim Example\",[\"Kimmy\"]],[\"112\",\"Al Zed\",[\"Zed\"]],[\"113\",\"Lee Example\",[]],[\"evenameless\",\"Eve Nameless\",[]]],\"s\":[{\"a\":[[10,null]],\"l\":[[7,[-1]],[9,[0,1,2]]],\"m\":[[3,[0]],[4,null]],\"p\":[[0,null]],\"r\":[[12,null]],\"w\":[[2,[0,1]]]},{\"a\":[[10,null]],\"l\":[[8,[0,1]],[9,[0]]],\"p\":[[0,null],[1,null]],\"w\":[[2,[1]]]},{\"b\":[[11,null]],\"l\":[[6,[1]],[9,[0]]],\"m\":[[5,[4]]],\"p\":[[0,null]],\"r\":[[12,null]]}],\"sr\":[{\"a\":[[1]],\"l\":[[0],[9]],\"m\":[[6],[6]],\"p\":[[7]],\"r\":[[3]],\"w\":[[10]]},{\"a\":[[1]],\"l\":[[2],[9]],\"p\":[[7],[7]],\"w\":[[10]]},{\"b\":[[5]],\"l\":[[4],[9]],\"m\":[[8]],\"p\":[[7]],\"r\":[[3]]}],\"t\":[[\"harbourlights\",\"paperkite\",\"slowtide\",\"northernline\"],[\"harbourlights\",\"paperkite\",\"slowtide\",\"northernline\",\"paperkite|remix\"]]}"
+  },
+  {
+   "name": "position, spelling and role rules, with roles and release IDs",
+   "note": "Roles are the role before any bracket, as written: 'Producer [Post Production]' is 'Producer'.",
+   "tables": {
+    "discogs-release": [
+     {
+      "id": "61",
+      "master_id": "904",
+      "title": "Invented",
+      "artist_ids": "77",
+      "artist_names": "Act 77"
+     },
+     {
+      "id": "62",
+      "master_id": "904",
+      "title": "Invented",
+      "artist_ids": "77|6",
+      "artist_names": "Act 77|Act 6"
+     }
+    ],
+    "discogs-track": [
+     {
+      "release_id": "61",
+      "seq": "1",
+      "position": "1",
+      "title": "Song One"
+     },
+     {
+      "release_id": "61",
+      "seq": "2",
+      "position": "2",
+      "title": "Song Two"
+     },
+     {
+      "release_id": "62",
+      "seq": "1",
+      "position": "1",
+      "title": "Song One"
+     },
+     {
+      "release_id": "62",
+      "seq": "2",
+      "position": "2",
+      "title": "Song Two"
+     }
+    ],
+    "discogs-credit": [
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "6",
+      "artist_name": "Example Quay (6)",
+      "role": "Producer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "33",
+      "artist_name": "Example Quay (33)",
+      "role": "Mixed By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "2",
+      "artist_name": "Quayman (2)",
+      "role": "Engineer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "62",
+      "track_pos": "",
+      "artist_id": "2",
+      "artist_name": "Quayman (2)",
+      "role": "Engineer",
+      "credited_as": "Quayman"
+     },
+     {
+      "release_id": "62",
+      "track_pos": "",
+      "artist_id": "2",
+      "artist_name": "Quayman (2)",
+      "role": "Recorded By",
+      "credited_as": "K. Quayman"
+     },
+     {
+      "release_id": "61",
+      "track_pos": "1",
+      "artist_id": "117",
+      "artist_name": "Example Folk Credit",
+      "role": "Written-By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "2",
+      "artist_id": "101",
+      "artist_name": "Bob Example (12)",
+      "role": "Written-By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "300",
+      "artist_name": "Choir Leader",
+      "role": "Chorus Master",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "1",
+      "artist_id": "301",
+      "artist_name": "Wind Player",
+      "role": "Lyricon",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "302",
+      "artist_name": "Tape Person",
+      "role": "Tape Op",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "303",
+      "artist_name": "Dress Person",
+      "role": "Costume Designer",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "304",
+      "artist_name": "Metal Person",
+      "role": "Direct Metal Mastering By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "305",
+      "artist_name": "Plating Person",
+      "role": "Plated By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "62",
+      "track_pos": "",
+      "artist_id": "306",
+      "artist_name": "Real Mastering",
+      "role": "Mastered By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "307",
+      "artist_name": "Script Person",
+      "role": "Script By",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "",
+      "artist_id": "308",
+      "artist_name": "Post Person",
+      "role": "Post Production",
+      "credited_as": ""
+     },
+     {
+      "release_id": "62",
+      "track_pos": "",
+      "artist_id": "309",
+      "artist_name": "Studio Producer",
+      "role": "Producer [Post Production]",
+      "credited_as": ""
+     },
+     {
+      "release_id": "61",
+      "track_pos": "1",
+      "artist_id": "310",
+      "artist_name": "Adapting Person",
+      "role": "Adapted By",
+      "credited_as": ""
+     }
+    ],
+    "crosswalk-artist": [
+     {
+      "discogs_artist_id": "77",
+      "mb_artist_gid": "00000008-0000-4000-8000-000000000008",
+      "in_dump": "t"
+     },
+     {
+      "discogs_artist_id": "117",
+      "mb_artist_gid": "9be7f096-97ec-4615-8957-8d40b5dcbc41",
+      "in_dump": "t"
+     }
+    ]
+   },
+   "wikidata": [],
+   "which": {
+    "discogs": {
+     "master": "904"
+    }
+   },
+   "bytes": "{\"R\":[\"Chorus Master\",\"Direct Metal Mastering By\",\"Engineer\",\"Lyricon\",\"Mastered By\",\"Mixed By\",\"Plated By\",\"Producer\",\"Recorded By\",\"Tape Op\",\"Written-By\"],\"a\":[\"00000008-0000-4000-8000-000000000008\",\"6\"],\"e\":[[0,0,1],[0,1,1]],\"ei\":[[61],[62]],\"en\":[],\"format_version\":1,\"norm_version\":1,\"p\":[[\"101\",\"Bob Example\",[]],[\"2\",\"Quayman\",[\"K. Quayman\"]],[\"300\",\"Choir Leader\",[]],[\"301\",\"Wind Player\",[]],[\"302\",\"Tape Person\",[]],[\"304\",\"Metal Person\",[]],[\"305\",\"Plating Person\",[]],[\"306\",\"Real Mastering\",[]],[\"309\",\"Studio Producer\",[]],[\"33\",\"Example Quay\",[]],[\"6\",\"Example Quay\",[]],[\"9be7f096-97ec-4615-8957-8d40b5dcbc41\",\"Example Folk Credit\",[]]],\"s\":[{\"l\":[[2,null],[3,[0]]],\"m\":[[9,null]],\"p\":[[10,null]],\"r\":[[1,null],[4,null]],\"w\":[[0,[1]],[11,[0]]],\"x\":[[5,null],[6,null]]},{\"M\":[[7,null]],\"p\":[[8,null]],\"r\":[[1,null]]}],\"sr\":[{\"l\":[[0],[3]],\"m\":[[5]],\"p\":[[7]],\"r\":[[2],[9]],\"w\":[[10],[10]],\"x\":[[1],[6]]},{\"M\":[[4]],\"p\":[[7]],\"r\":[[2,8]]}],\"t\":[[\"songone\",\"songtwo\"]]}"
+  },
+  {
+   "name": "a release group, with roles",
+   "note": "Roles are the type and its attributes; the executive mix credit is business and not stored.",
+   "tables": {
+    "mb-group": [
+     {
+      "id": "500",
+      "gid": "group-500",
+      "artist_credit": "600"
+     }
+    ],
+    "mb-release": [
+     {
+      "id": "701",
+      "gid": "rel-701",
+      "release_group": "500",
+      "status": "1",
+      "artist_credit": "600"
+     },
+     {
+      "id": "702",
+      "gid": "rel-702",
+      "release_group": "500",
+      "status": "1",
+      "artist_credit": "600"
+     },
+     {
+      "id": "703",
+      "gid": "rel-703",
+      "release_group": "500",
+      "status": "1",
+      "artist_credit": "600"
+     },
+     {
+      "id": "704",
+      "gid": "rel-704",
+      "release_group": "500",
+      "status": "1",
+      "artist_credit": "600"
+     }
+    ],
+    "mb-credit-name": [
+     {
+      "artist_credit": "600",
+      "position": "0",
+      "gid": "00000008-0000-4000-8000-000000000008",
+      "name": "Invented Act",
+      "join_phrase": ""
+     }
+    ],
+    "mb-track": [
+     {
+      "release": "701",
+      "medium": "1",
+      "position": "1",
+      "name": "Harbour Lights",
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "track": ""
+     },
+     {
+      "release": "701",
+      "medium": "1",
+      "position": "2",
+      "name": "Paper Kite",
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "track": ""
+     },
+     {
+      "release": "702",
+      "medium": "1",
+      "position": "1",
+      "name": "Harbour Lights",
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "track": ""
+     },
+     {
+      "release": "702",
+      "medium": "1",
+      "position": "2",
+      "name": "Paper Kite",
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "track": ""
+     },
+     {
+      "release": "703",
+      "medium": "1",
+      "position": "1",
+      "name": "Harbour Lights",
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "track": ""
+     },
+     {
+      "release": "703",
+      "medium": "1",
+      "position": "2",
+      "name": "Paper Kite (2011 Remaster)",
+      "recording": "b0000000-0000-4000-8000-000000000003",
+      "track": ""
+     },
+     {
+      "release": "704",
+      "medium": "1",
+      "position": "1",
+      "name": "Paper Kite",
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "track": ""
+     },
+     {
+      "release": "704",
+      "medium": "2",
+      "position": "1",
+      "name": "Paper Kite",
+      "recording": "90000000-0000-4000-8000-000000000004",
+      "track": ""
+     },
+     {
+      "release": "704",
+      "medium": "2",
+      "position": "2",
+      "name": "Slow Tide",
+      "recording": "f0000000-0000-4000-8000-000000000005",
+      "track": "track-b"
+     },
+     {
+      "release": "704",
+      "medium": "2",
+      "position": "2",
+      "name": "Northern Line",
+      "recording": "e0000000-0000-4000-8000-000000000006",
+      "track": "track-a"
+     }
+    ],
+    "mb-release-rel": [
+     {
+      "release": "701",
+      "type": "producer",
+      "attributes": "",
+      "artist": "0000000b-0000-4000-8000-00000000000b",
+      "name": "Third Producer",
+      "credit": ""
+     },
+     {
+      "release": "701",
+      "type": "mastering",
+      "attributes": "",
+      "artist": "00000009-0000-4000-8000-000000000009",
+      "name": "Person One",
+      "credit": ""
+     },
+     {
+      "release": "702",
+      "type": "mastering",
+      "attributes": "",
+      "artist": "00000009-0000-4000-8000-000000000009",
+      "name": "Person One",
+      "credit": ""
+     }
+    ],
+    "mb-recording-rel": [
+     {
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "type": "producer",
+      "attributes": "",
+      "artist": "00000009-0000-4000-8000-000000000009",
+      "name": "Person One",
+      "credit": "P. One"
+     },
+     {
+      "recording": "b0000000-0000-4000-8000-000000000003",
+      "type": "producer",
+      "attributes": "",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": ""
+     },
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "engineer",
+      "attributes": "",
+      "artist": "0000000c-0000-4000-8000-00000000000c",
+      "name": "Engineer One",
+      "credit": ""
+     },
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "mix",
+      "attributes": "executive",
+      "artist": "0000000e-0000-4000-8000-00000000000e",
+      "name": "Mixer",
+      "credit": ""
+     },
+     {
+      "recording": "f0000000-0000-4000-8000-000000000005",
+      "type": "instrument",
+      "attributes": "",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": "2nd Producer"
+     }
+    ],
+    "mb-performance": [
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "work": "901"
+     }
+    ],
+    "mb-work-rel": [
+     {
+      "work": "901",
+      "type": "composer",
+      "attributes": "",
+      "artist": "0000000d-0000-4000-8000-00000000000d",
+      "name": "Writer One",
+      "credit": ""
+     }
+    ]
+   },
+   "wikidata": [],
+   "which": {
+    "musicbrainz": {
+     "group": "group-500"
+    }
+   },
+   "bytes": "{\"R\":[\"composer\",\"engineer\",\"instrument\",\"producer\"],\"a\":[\"00000008-0000-4000-8000-000000000008\"],\"c\":{\"l\":[[1,[5]]],\"p\":[[0,[1]],[1,[2]]],\"r\":[[3,[3]]],\"w\":[[4,[3]]]},\"cr\":{\"l\":[[2]],\"p\":[[3],[3]],\"r\":[[1]],\"w\":[[0]]},\"format_version\":1,\"l\":[[[\"harbourlights\",3],[\"paperkite\",1]],[[\"harbourlights\",3],[\"paperkite\",2]],[[\"paperkite\",1],[\"paperkite\",0],[\"northernline\",4],[\"slowtide\",5]]],\"norm_version\":1,\"p\":[[\"00000009-0000-4000-8000-000000000009\",\"Person One\",[\"P. One\"]],[\"0000000a-0000-4000-8000-00000000000a\",\"2nd Producer\",[\"Second Producer\"]],[\"0000000b-0000-4000-8000-00000000000b\",\"Third Producer\",[]],[\"0000000c-0000-4000-8000-00000000000c\",\"Engineer One\",[]],[\"0000000d-0000-4000-8000-00000000000d\",\"Writer One\",[]]],\"r\":[[0,{\"p\":[[2]]}]],\"rr\":[{\"p\":[[3]]}]}"
+  },
+  {
+   "name": "repeated release deltas",
+   "note": "Releases 70, 80 and 90 have one sheet: one row, its IDs written 70, 10, 10. Release 95 has no classed credit: `en` is [95]. One credit with two roles gives one entry with both.",
+   "tables": {
+    "discogs-release": [
+     {
+      "id": "70",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "80",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "90",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "95",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     }
+    ],
+    "discogs-track": [
+     {
+      "release_id": "70",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "70",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "80",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "80",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "90",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "90",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "95",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "95",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     }
+    ],
+    "discogs-credit": [
+     {
+      "release_id": "70",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "80",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "90",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "95",
+      "track_pos": "",
+      "artist_id": "401",
+      "artist_name": "Only Thanked",
+      "role": "Thanks",
+      "credited_as": ""
+     }
+    ],
+    "mb-group": [
+     {
+      "id": "504",
+      "gid": "group-504",
+      "artist_credit": "604"
+     }
+    ],
+    "mb-release": [
+     {
+      "id": "804",
+      "gid": "rel-804",
+      "release_group": "504",
+      "status": "1",
+      "artist_credit": "604"
+     }
+    ],
+    "mb-credit-name": [
+     {
+      "artist_credit": "604",
+      "position": "0",
+      "gid": "00000008-0000-4000-8000-000000000008",
+      "name": "Invented Act",
+      "join_phrase": ""
+     }
+    ],
+    "mb-track": [
+     {
+      "release": "804",
+      "medium": "1",
+      "position": "1",
+      "name": "One",
+      "recording": "c0000000-0000-4000-8000-000000000001"
+     },
+     {
+      "release": "804",
+      "medium": "1",
+      "position": "2",
+      "name": "Two",
+      "recording": "a0000000-0000-4000-8000-000000000002"
+     }
+    ],
+    "mb-recording-rel": [
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "instrument",
+      "attributes": "guitar|additional|guitar",
+      "artist": "00000009-0000-4000-8000-000000000009",
+      "name": "Person One",
+      "credit": ""
+     },
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "instrument",
+      "attributes": "||bass",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": ""
+     },
+     {
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "type": "instrument",
+      "attributes": "bass",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": ""
+     }
+    ]
+   },
+   "wikidata": [],
+   "which": {
+    "discogs": {
+     "master": "905"
+    }
+   },
+   "bytes": "{\"R\":[\"Bass\",\"Vocals\"],\"a\":[\"8\"],\"e\":[[0,0,3]],\"ei\":[[70,10,10]],\"en\":[95],\"format_version\":1,\"norm_version\":1,\"p\":[[\"400\",\"Same Player\",[]]],\"s\":[{\"l\":[[0,null]]}],\"sr\":[{\"l\":[[0,1]]}],\"t\":[[\"one\",\"two\"]]}"
+  },
+  {
+   "name": "attributes repeated and empty",
+   "note": "Attributes are sorted with repetitions kept and empty tokens left out: 'instrument: additional, guitar, guitar' and 'instrument: bass'. Second Producer's bass on two recordings is one entry with both units.",
+   "tables": {
+    "discogs-release": [
+     {
+      "id": "70",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "80",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "90",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     },
+     {
+      "id": "95",
+      "master_id": "905",
+      "title": "Invented",
+      "artist_ids": "8",
+      "artist_names": "Act 8"
+     }
+    ],
+    "discogs-track": [
+     {
+      "release_id": "70",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "70",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "80",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "80",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "90",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "90",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     },
+     {
+      "release_id": "95",
+      "seq": "1",
+      "position": "1",
+      "title": "One"
+     },
+     {
+      "release_id": "95",
+      "seq": "2",
+      "position": "2",
+      "title": "Two"
+     }
+    ],
+    "discogs-credit": [
+     {
+      "release_id": "70",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "80",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "90",
+      "track_pos": "",
+      "artist_id": "400",
+      "artist_name": "Same Player",
+      "role": "Bass, Vocals",
+      "credited_as": ""
+     },
+     {
+      "release_id": "95",
+      "track_pos": "",
+      "artist_id": "401",
+      "artist_name": "Only Thanked",
+      "role": "Thanks",
+      "credited_as": ""
+     }
+    ],
+    "mb-group": [
+     {
+      "id": "504",
+      "gid": "group-504",
+      "artist_credit": "604"
+     }
+    ],
+    "mb-release": [
+     {
+      "id": "804",
+      "gid": "rel-804",
+      "release_group": "504",
+      "status": "1",
+      "artist_credit": "604"
+     }
+    ],
+    "mb-credit-name": [
+     {
+      "artist_credit": "604",
+      "position": "0",
+      "gid": "00000008-0000-4000-8000-000000000008",
+      "name": "Invented Act",
+      "join_phrase": ""
+     }
+    ],
+    "mb-track": [
+     {
+      "release": "804",
+      "medium": "1",
+      "position": "1",
+      "name": "One",
+      "recording": "c0000000-0000-4000-8000-000000000001"
+     },
+     {
+      "release": "804",
+      "medium": "1",
+      "position": "2",
+      "name": "Two",
+      "recording": "a0000000-0000-4000-8000-000000000002"
+     }
+    ],
+    "mb-recording-rel": [
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "instrument",
+      "attributes": "guitar|additional|guitar",
+      "artist": "00000009-0000-4000-8000-000000000009",
+      "name": "Person One",
+      "credit": ""
+     },
+     {
+      "recording": "c0000000-0000-4000-8000-000000000001",
+      "type": "instrument",
+      "attributes": "||bass",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": ""
+     },
+     {
+      "recording": "a0000000-0000-4000-8000-000000000002",
+      "type": "instrument",
+      "attributes": "bass",
+      "artist": "0000000a-0000-4000-8000-00000000000a",
+      "name": "Second Producer",
+      "credit": ""
+     }
+    ]
+   },
+   "wikidata": [],
+   "which": {
+    "musicbrainz": {
+     "group": "group-504"
+    }
+   },
+   "bytes": "{\"R\":[\"instrument: additional, guitar, guitar\",\"instrument: bass\"],\"a\":[\"00000008-0000-4000-8000-000000000008\"],\"c\":{\"l\":[[0,[1]],[1,[0,1]]]},\"cr\":{\"l\":[[0],[1]]},\"format_version\":1,\"l\":[[[\"one\",1],[\"two\",0]]],\"norm_version\":1,\"p\":[[\"00000009-0000-4000-8000-000000000009\",\"Person One\",[]],[\"0000000a-0000-4000-8000-00000000000a\",\"Second Producer\",[]]],\"r\":[],\"rr\":[]}"
+  }
+ ],
+ "hub": [
+  {
+   "name": "roles: the roles on at least half of a person's editions",
+   "note": "Four compatible editions credit 10 as a player: two on bass album-wide, one on bass for Harbour Lights and Paper Kite and guitar for Slow Tide, one on guitar for Harbour Lights. Bass is on 3 of 4 and guitar on 2 of 4, which is half: both are shown. Each role's titles are limited to the person's scope in the result.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "10",
+      "Ten",
+      []
+     ],
+     [
+      "20",
+      "Twenty",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "l": [
+       [
+        0,
+        null
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         0,
+         1
+        ]
+       ],
+       [
+        0,
+        [
+         2
+        ]
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         0
+        ]
+       ]
+      ],
+      "p": [
+       [
+        1,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        1
+       ]
+      ],
+      "p": [
+       [
+        4
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "p": [
+     [
+      "20",
+      null
+     ]
+    ],
+    "l": [
+     [
+      "10",
+      [
+       "harbourlights",
+       "paperkite",
+       "slowtide"
+      ]
+     ]
+    ]
+   },
+   "detail": {
+    "p": [
+     [
+      "20",
+      [
+       [
+        "Producer",
+        null
+       ]
+      ]
+     ]
+    ],
+    "l": [
+     [
+      "10",
+      [
+       [
+        "Bass",
+        [
+         "harbourlights",
+         "paperkite",
+         "slowtide"
+        ]
+       ],
+       [
+        "Guitar",
+        [
+         "harbourlights",
+         "slowtide"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "roles: a person from MusicBrainz shows its relationship",
+   "note": "The player comes from MusicBrainz (no edition is compatible and the fill finds none), so its roles are its relationships on the chosen list: bass guitar on Paper Kite, lead vocals on Slow Tide.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "p": [
+     [
+      "10",
+      "10",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline",
+      "paperkite|remix"
+     ]
+    ],
+    "s": [
+     {
+      "p": [
+       [
+        0,
+        null
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": {
+    "format_version": 1,
+    "norm_version": 1,
+    "p": [
+     [
+      "11111111-0000-4000-8000-111111111111",
+      "Name 0",
+      []
+     ]
+    ],
+    "l": [
+     [
+      [
+       "harbourlights",
+       0
+      ],
+      [
+       "paperkite",
+       1
+      ],
+      [
+       "slowtide",
+       2
+      ],
+      [
+       "northernline",
+       3
+      ]
+     ]
+    ],
+    "c": {
+     "l": [
+      [
+       0,
+       [
+        1
+       ]
+      ],
+      [
+       0,
+       [
+        2
+       ]
+      ]
+     ]
+    },
+    "cr": {
+     "l": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "r": [],
+    "rr": [],
+    "a": [],
+    "R": [
+     "instrument: bass guitar",
+     "vocal: lead vocals"
+    ]
+   },
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "l": [
+     [
+      "11111111-0000-4000-8000-111111111111",
+      [
+       "paperkite",
+       "slowtide"
+      ]
+     ]
+    ]
+   },
+   "detail": {
+    "l": [
+     [
+      "11111111-0000-4000-8000-111111111111",
+      [
+       [
+        "instrument: bass guitar",
+        [
+         "paperkite"
+        ]
+       ],
+       [
+        "vocal: lead vocals",
+        [
+         "slowtide"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "roles: a person from the fill",
+   "note": "No compatible edition; the fill takes 10 from both. Bass is on both and guitar on one, which is half: both are shown, from every edition crediting 10.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "10",
+      "Ten",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline",
+      "paperkite|remix"
+     ]
+    ],
+    "s": [
+     {
+      "l": [
+       [
+        0,
+        null
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "l": [
+     [
+      "10",
+      null
+     ]
+    ]
+   },
+   "detail": {
+    "l": [
+     [
+      "10",
+      [
+       [
+        "Bass",
+        null
+       ],
+       [
+        "Guitar",
+        null
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "owned release: its own pressing credits",
+   "note": "Releases 1001 and 1006 have Cutter A's lacquer, 1003 Cutter B's. The vote shows Cutter A (2 of 3). Owning 1003 shows Cutter B, with the roles of its own sheet. Owning 2000, which the part lists as having no classed credit, keeps the vote and says no credits are on file. 9999 isn't in the part: the vote stands.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "30",
+      "Cutter A",
+      []
+     ],
+     [
+      "31",
+      "Cutter B",
+      []
+     ],
+     [
+      "32",
+      "Engineer",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "x": [
+       [
+        0,
+        null
+       ]
+      ],
+      "M": [
+       [
+        2,
+        null
+       ]
+      ]
+     },
+     {
+      "x": [
+       [
+        1,
+        null
+       ]
+      ],
+      "M": [
+       [
+        2,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "x": [
+       [
+        2
+       ]
+      ],
+      "M": [
+       [
+        3
+       ]
+      ]
+     },
+     {
+      "x": [
+       [
+        2
+       ]
+      ],
+      "M": [
+       [
+        3
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "a": [],
+    "ei": [
+     [
+      1001,
+      5
+     ],
+     [
+      1003
+     ]
+    ],
+    "en": [
+     2000
+    ]
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "M": [
+     [
+      "32",
+      null
+     ]
+    ],
+    "x": [
+     [
+      "30",
+      null
+     ]
+    ]
+   },
+   "detail": {
+    "M": [
+     [
+      "32",
+      [
+       [
+        "Mastered By",
+        null
+       ]
+      ]
+     ]
+    ],
+    "x": [
+     [
+      "30",
+      [
+       [
+        "Lacquer Cut By",
+        null
+       ]
+      ]
+     ]
+    ]
+   },
+   "owned": {
+    "1001": {
+     "status": "row",
+     "expected": {
+      "M": [
+       [
+        "32",
+        null
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        null
+       ]
+      ]
+     },
+     "detail": {
+      "M": [
+       [
+        "32",
+        [
+         [
+          "Mastered By",
+          null
+         ]
+        ]
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        [
+         [
+          "Lacquer Cut By",
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "marks": {}
+    },
+    "1003": {
+     "status": "row",
+     "expected": {
+      "M": [
+       [
+        "32",
+        null
+       ]
+      ],
+      "x": [
+       [
+        "31",
+        null
+       ]
+      ]
+     },
+     "detail": {
+      "M": [
+       [
+        "32",
+        [
+         [
+          "Mastered By",
+          null
+         ]
+        ]
+       ]
+      ],
+      "x": [
+       [
+        "31",
+        [
+         [
+          "Lacquer Cut By",
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "marks": {}
+    },
+    "2000": {
+     "status": "no credits on file",
+     "expected": {
+      "M": [
+       [
+        "32",
+        null
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        null
+       ]
+      ]
+     },
+     "detail": {
+      "M": [
+       [
+        "32",
+        [
+         [
+          "Mastered By",
+          null
+         ]
+        ]
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        [
+         [
+          "Lacquer Cut By",
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "marks": {}
+    },
+    "9999": {
+     "status": "unknown",
+     "expected": {
+      "M": [
+       [
+        "32",
+        null
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        null
+       ]
+      ]
+     },
+     "detail": {
+      "M": [
+       [
+        "32",
+        [
+         [
+          "Mastered By",
+          null
+         ]
+        ]
+       ]
+      ],
+      "x": [
+       [
+        "30",
+        [
+         [
+          "Lacquer Cut By",
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "marks": {}
+    }
+   }
+  },
+  {
+   "name": "roles: a role clipped to nothing is dropped",
+   "note": "10 is on Harbour Lights in all three editions, so that is their scope. Guitar is on 2 of 3, enough to show, but on Paper Kite and Slow Tide, outside the scope: it is dropped, and bass is shown on Harbour Lights.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "10",
+      "Ten",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "l": [
+       [
+        0,
+        [
+         0
+        ]
+       ],
+       [
+        0,
+        [
+         1
+        ]
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         0
+        ]
+       ],
+       [
+        0,
+        [
+         2
+        ]
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         0
+        ]
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "l": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "l": [
+     [
+      "10",
+      [
+       "harbourlights"
+      ]
+     ]
+    ]
+   },
+   "detail": {
+    "l": [
+     [
+      "10",
+      [
+       [
+        "Bass",
+        [
+         "harbourlights"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "roles: a person kept with no titles keeps their roles",
+   "note": "10 passes the person vote but no title the track vote, so is kept with no titles; their bass, on all three editions, is kept with no titles too.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "10",
+      "Ten",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "l": [
+       [
+        0,
+        [
+         0
+        ]
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         1
+        ]
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0,
+        [
+         2
+        ]
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     },
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "l": [
+     [
+      "10",
+      []
+     ]
+    ]
+   },
+   "detail": {
+    "l": [
+     [
+      "10",
+      [
+       [
+        "Bass",
+        []
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "validity: role strings no entry uses are accepted",
+   "note": "'Unused Role' is in R but no entry refers to it. A builder wouldn't write it; a hub accepts it and shows bass.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Unused Role"
+    ],
+    "p": [
+     [
+      "10",
+      "Ten",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "l": [
+       [
+        0,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "l": [
+       [
+        0
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "a": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "l": [
+     [
+      "10",
+      null
+     ]
+    ]
+   },
+   "detail": {
+    "l": [
+     [
+      "10",
+      [
+       [
+        "Bass",
+        null
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "validity: a malformed edition group beside sound roles",
+   "note": "A delta of 0 makes the edition group malformed: it is dropped, so owning 1003 changes nothing, while the role group is still read.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "30",
+      "Cutter A",
+      []
+     ],
+     [
+      "31",
+      "Cutter B",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "x": [
+       [
+        0,
+        null
+       ]
+      ]
+     },
+     {
+      "x": [
+       [
+        1,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "x": [
+       [
+        2
+       ]
+      ]
+     },
+     {
+      "x": [
+       [
+        2
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "a": [],
+    "ei": [
+     [
+      1001,
+      0
+     ],
+     [
+      1003
+     ]
+    ],
+    "en": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "x": [
+     [
+      "30",
+      null
+     ]
+    ]
+   },
+   "detail": {
+    "x": [
+     [
+      "30",
+      [
+       [
+        "Lacquer Cut By",
+        null
+       ]
+      ]
+     ]
+    ]
+   },
+   "owned": {
+    "1003": {
+     "status": "unknown",
+     "expected": {
+      "x": [
+       [
+        "30",
+        null
+       ]
+      ]
+     },
+     "detail": {
+      "x": [
+       [
+        "30",
+        [
+         [
+          "Lacquer Cut By",
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "marks": {}
+    }
+   }
+  },
+  {
+   "name": "validity: malformed roles beside a sound edition group",
+   "note": "An empty role list makes the role group malformed: it is dropped, so no roles are shown, while owning 1003 still shows its own sheet.",
+   "discogs": {
+    "format_version": 1,
+    "norm_version": 1,
+    "R": [
+     "Bass",
+     "Guitar",
+     "Lacquer Cut By",
+     "Mastered By",
+     "Producer"
+    ],
+    "p": [
+     [
+      "30",
+      "Cutter A",
+      []
+     ],
+     [
+      "31",
+      "Cutter B",
+      []
+     ]
+    ],
+    "t": [
+     [
+      "harbourlights",
+      "paperkite",
+      "slowtide",
+      "northernline"
+     ]
+    ],
+    "s": [
+     {
+      "x": [
+       [
+        0,
+        null
+       ]
+      ]
+     },
+     {
+      "x": [
+       [
+        1,
+        null
+       ]
+      ]
+     }
+    ],
+    "sr": [
+     {
+      "x": [
+       []
+      ]
+     },
+     {
+      "x": [
+       [
+        2
+       ]
+      ]
+     }
+    ],
+    "e": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ],
+    "a": [],
+    "ei": [
+     [
+      1001,
+      5
+     ],
+     [
+      1003
+     ]
+    ],
+    "en": []
+   },
+   "musicbrainz": null,
+   "titles": [
+    "Harbour Lights",
+    "Paper Kite",
+    "Slow Tide",
+    "Northern Line"
+   ],
+   "expected": {
+    "x": [
+     [
+      "30",
+      null
+     ]
+    ]
+   },
+   "detail": {},
+   "owned": {
+    "1003": {
+     "status": "row",
+     "expected": {
+      "x": [
+       [
+        "31",
+        null
+       ]
+      ]
+     },
+     "detail": {},
+     "marks": {}
+    }
+   }
+  }
+ ]
+}

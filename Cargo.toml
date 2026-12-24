@@ -1,0 +1,57 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/atlas-format",
+    "crates/atlas-credits",
+    "crates/atlas-reader",
+    "crates/atlas-compiler",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+atlas-credits = { path = "crates/atlas-credits" }
+atlas-format = { path = "crates/atlas-format" }
+atlas-reader = { path = "crates/atlas-reader" }
+base64 = "0.22.1"
+blake3 = "1.8.9"
+bzip2 = "0.5.2"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+ed25519-dalek = "3.0.0"
+flate2 = { version = "1.1.2", default-features = false, features = ["zlib-rs"] }
+hex = "0.4.3"
+icu_casemap = "=2.0.0"
+icu_casemap_data = "=2.0.0"
+icu_normalizer = "=2.0.0"
+icu_normalizer_data = "=2.0.0"
+icu_properties = "=2.0.0"
+icu_properties_data = "=2.0.0"
+parquet = { version = "60.2.0", default-features = false, features = ["snap", "zstd", "flate2-zlib-rs"] }
+quick-xml = "0.42"
+rayon = "1.10.0"
+regex = "1.13.2"
+rustix = { version = "1", features = ["fs"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tar = "0.4.44"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+zerofrom = { version = "0.1", features = ["alloc"] }
+zstd = { version = "0.14.5", default-features = false, features = ["zdict_builder"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"

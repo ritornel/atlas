@@ -1,0 +1,34 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "helpers:pinGitHubActionDigests"],
+
+  // Routine updates and lockfile maintenance share the Saturday window (UTC).
+  schedule: ["before 6am on saturday"],
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["before 6am on saturday"],
+  },
+  vulnerabilityAlerts: { enabled: true },
+  osvVulnerabilityAlerts: true,
+  rangeStrategy: "replace",
+
+  // The DuckDB version is in the head of the script that uses it.
+  pep723: { managerFilePatterns: ["/^curation/measure/measure\\.py$/"] },
+
+  packageRules: [
+    { matchManagers: ["github-actions"], groupName: "actions" },
+    // The format fixes Unicode 16.0.0 for its keys and titles. A release with newer data
+    // changes both, so it is a change of the format.
+    {
+      matchPackageNames: [
+        "icu_casemap",
+        "icu_casemap_data",
+        "icu_normalizer",
+        "icu_normalizer_data",
+        "icu_properties",
+        "icu_properties_data",
+      ],
+      enabled: false,
+    },
+  ],
+}
