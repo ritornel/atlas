@@ -24,6 +24,7 @@ How a hub shows that it conforms is up to it. `rejected` in each case says which
 ## For a builder
 
 - `bytes.json`: section 13.10, each `{note, value, base64}`: a JSON value and the exact bytes of its encoding.
+- `roles.json`: section 13.5, `[role, class code or null]` pairs: a Discogs role with its bracketed detail, and the class it has, or null for none.
 - `builder.json`: section 13, each `{name, note, tables, wikidata, which, bytes}`: source tables, Wikidata pairs, which part to build, and the exact text of its bytes (UTF-8, as a JSON string), or `null` where nothing contributes and there is no part. A case with `"error": true` and no `bytes` is one the build must refuse (section 13.1).
 
 **Source tables** (section 13.1) are an object mapping a table's name to a list of rows. Each row is an object whose values are all strings, with `""` for none; a column the table doesn't have reads as `""`. The tables and the columns a builder reads:

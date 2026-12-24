@@ -349,12 +349,12 @@ The credit goes on the union of the lines all its readable elements name. An ele
 
 **Case.** Every match against a Discogs role text is in ASCII case only: the text is lower-cased A–Z to a–z, nothing else changes, and the patterns (all lower case) are then matched without flags. Word boundaries (`\b`) are section 4's. So `PRODUCER` is a producer, while `Maſtered By` (with a long s) matches no pattern. This is for Discogs only: MusicBrainz's type names and attribute tokens are compared verbatim (below), so `mix-DJ` is matched as written.
 
-**The kind of a role.** Lower-case the role (ASCII), and take the first of these whose regular expression matches anywhere in it. These are written in the syntax common to Python's `re` and Rust's `regex`; `\b` is a word boundary as in section 4.
+**The kind of a role.** Lower-case the role (ASCII), and take the first of these whose regular expression matches anywhere in it. These are written in the syntax common to Python's `re` and Rust's `regex`; `\b` is a word boundary as in section 4, and `$` matches only at the very end of the text (Python's also matches before a final line break).
 
-1. other: `copyright|publish|attribution|sleeve notes|reissue|public relations|publicity|lighting|camera|^model$|cgi|copyist|concept by|booklet editor|score editor|screenwriter|handwriting|set design|^misc$|^other$|^band$|costume|director of photography|choreograph|luthier|instrument builder|script by|post.?production|adapted by`
+1. other: `copyright|publish|attribution|sleeve notes|reissue|public relations|publicity|lighting|camera|^model$|cgi|copyist|concept by|booklet editor|score editor|screenwriter|handwriting|set design|^misc$|^other$|^band$|costume|director of photography|choreograph|luthier|instrument builder|script by|post.?production|adapted by|administrator|merchandis|^advisor$|abridged by|animation|cinematograph|collected by|commissioned by|^assemblage$|^equipment$|footage|gaffer|^grip$|librarian|scenograph|^tuner$|^vj$`
 2. player: `\brecorder$|concert ?master|chorus ?master|choir ?master|lyricon`
 3. engineer: `sound design|tracking|overdub|tape op`
-4. design: `artwork|art direction|art by|design|photo|layout|illustrat|cover|paint|graphic|logo|letter|typograph|drawing|sleeve|package|packaging|collage|image`
+4. design: `artwork|art direction|art by|design|photo|layout|illustrat|cover|paint|graphic|logo|letter|typograph|drawing|sleeve|package|packaging|collage|image|^art$|calligraph|lithograph|screen printing`
 5. other: `a&r|a & r|manage|liner|booking|legal|coordinat|marketing|executive|supervis|translat|notes|film|video|direct|technician|tech\b|research|compil|contract|arrang|orchestrat|conductor|thanks|hair|stylist|wardrobe|make-?up|crew|author|creative|consult|representation|promotion|project|personnel|text`
 6. producer: `produc`
 7. engineer: `engineer|record|mix|master|lacquer|edit|sound|audio|balance|digital|transfer|assistant|protools|pro tools`
@@ -365,13 +365,13 @@ If none matches, the kind is player.
 
 **The class of a role,** given its role `R` and detail `D`, with `B` the text `R`, one space, `D` (formed once, from the original `R`; step 2 doesn't change it). "Matches" below means matches anywhere in the ASCII-lower-cased text.
 
-1. **A pressing's own** (`x`) if *pressing* matches `R` (when `R`'s kind is player, writer or design) or `B` (otherwise). *Pressing* is `lacquer|\bcut\b|re-?master|reissue|transfer|restor|compil|liner notes|sleeve notes|booklet editor|research|pressing|direct metal|\bplated\b`.
+1. **A pressing's own** (`x`) if *pressing* matches `R` (when `R`'s kind is player, writer or design) or `B` (otherwise). *Pressing* is `lacquer|\bcut\b|re-?master|reissue|transfer|restor|compil|liner notes|sleeve notes|booklet editor|research|pressing|direct metal|\bplated\b|curated by|proofread`.
 2. Otherwise, if `executive|photo|publicity` matches `D`, read on with `D` in place of `R`, and take the kind of the new `R`.
 3. **Producer kind:** business (`b`) if `assist|asst|coordinat` matches `B`, and producer (`p`) otherwise.
-4. **Engineer kind:** mastering (`M`) if `master` matches `B`; else mixing (`m`) if `\bmix|remix` matches `B`; else recording (`r`).
+4. **Engineer kind:** mastering (`M`) if `master` matches `B`; else mixing (`m`) if `\bmix|remix` matches `B`; else a pressing's own (`x`) if `R` is `editor` or `edited by` and nothing more, `\bbook( editor| edited by)?$` matches `D`, and `audio|music|sound|digital|pro ?tools` doesn't match `D`; else recording (`r`).
 5. **Other kind:**
    - player (`l`) if `arrang|orchestrat|conduct` matches `R`;
-   - else business (`b`) if *business* matches `R`, where *business* is `manage|booking|legal|a ?& ?r\b|artists and repertoire|marketing|coordinat|executive|product manager|publicity|public relations|promotion|representation|administrat|crew|technician|\btech\b`;
+   - else business (`b`) if *business* matches `R`, where *business* is `manage|booking|legal|a ?& ?r\b|artists and repertoire|marketing|coordinat|executive|product manager|publicity|public relations|promotion|representation|administrat|crew|technician|\btech\b|merchandis|^advisor$|commissioned by|^equipment$|librarian|^tuner$`;
    - else no class.
 6. **Design kind:** artwork (`a`). **Writer kind:** writer (`w`). **Player kind:** player (`l`). **Band kind:** no class.
 
@@ -396,6 +396,15 @@ Any other type has no class. (`chorus master` is a player here as on Discogs: no
 - `direct metal` and `\bplated\b` are a pressing's own: "Direct Metal Mastering By" would match `direct` and have no class, and "Plated By" would be a player.
 - `costume`, `director of photography`, `choreograph`, `luthier` and `instrument builder` have no class: "Costume Designer" and "Director Of Photography" would match artwork's `design` and `photo`, and the other three would be players.
 - `script by`, `adapted by` and `post.?production` have no class: "Script By" (a spoken-word or video script) and "Adapted By" (a writing role in Discogs's list) would be players, and "Post Production" would match `produc`. "Producer [Post Production]" is still a producer: kinds are read from the role, not its detail.
+
+**Work that isn't music.** A role that no pattern matches is a player, because instruments have too many names to list. The patterns therefore name the roles in Discogs's credits that aren't music at all, or those would fill the players' class and keep the band out. Each goes where the work most like it goes:
+
+- **Artwork:** calligraphy, lithography, screen printing and "Art".
+- **A pressing's own:** curators and proofreaders, beside compilers and booklet editors, and the editors of a book.
+- **Business:** administrators, merchandising, advisors, commissioners, equipment, music librarians and tuners, beside coordinators, crew and technicians.
+- **No class:** abridgers, animators, cinematographers, collectors, footage, gaffers, grips, scenographers and VJs, as camera operators, set designers and adapters have none. "Assemblage" has none either, because it names the making of a sleeve and that of a master tape.
+
+A pressing still comes first, so "Administrator [Reissue A&R Administration]" is a pressing's own. "Created By" stays a player: it names whoever made the music as often as not.
 
 Other doubtful patterns are left as they are (section 14).
 
@@ -494,6 +503,7 @@ These are known, and none is specified here.
   - "Text By", "Adapted By" and "Translated By" are writing roles in Discogs's own list, and have no class here, while MusicBrainz's `translator` is a writer. Whether to class them as writers is open.
   - "Music Director" and "Directed By" are often a conductor, and have no class.
   - "Sounds" and "Audio Generator" are recording, though they may be instruments. "Sound Designer" is recording.
+  - A role that no pattern matches is a player, so a new name for work that isn't music is one until section 13.5 lists it.
 - **Role qualifiers are left out.** Discogs's bracketed detail ("Guitar [Lead]", "Vocals [Backing]") is not part of a role (section 15.1). Counting "Guitar [Lead]" and "Guitar [Rhythm]" as two roles would split the votes for "Guitar". Qualifiers would be a separate vote beneath a surviving role.
 
 ### 14.1 Titles that collapse to one key

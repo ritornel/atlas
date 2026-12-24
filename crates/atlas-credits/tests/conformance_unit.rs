@@ -6,8 +6,8 @@ use atlas_credits::normalise::{clean_discogs_spelling, normalise_title, plain};
 use atlas_credits::people_dc::derive_people_dc;
 use atlas_credits::positions::{normalise_position, resolve_track_pos};
 use atlas_credits::roles::{
-    RoleClass, classify_discogs_role, classify_mb_relation, format_mb_role_string,
-    split_discogs_role_text, split_mb_attributes,
+    RoleClass, classify_mb_relation, format_mb_role_string, split_discogs_role_text,
+    split_mb_attributes,
 };
 use atlas_credits::{
     BuildError, BuildOptions, CrosswalkArtistRow, DiscogsCreditRow, DiscogsReleaseRow,
@@ -98,7 +98,7 @@ fn track_position_reader_section_13_4() {
 }
 
 #[test]
-fn role_classification_discogs_and_mb() {
+fn role_splitting_and_classification_of_mb() {
     assert_eq!(
         split_discogs_role_text("Producer, Engineer [Mix, Assistant], Bass"),
         vec![
@@ -107,58 +107,6 @@ fn role_classification_discogs_and_mb() {
             ("Bass", ""),
         ]
     );
-    // ASCII case only
-    assert_eq!(
-        classify_discogs_role("PRODUCER", ""),
-        Some(RoleClass::Producer)
-    );
-    assert_eq!(
-        classify_discogs_role("Ma\u{017F}tered By", ""),
-        Some(RoleClass::Player)
-    );
-    // Exceptions to the patterns
-    assert_eq!(
-        classify_discogs_role("Chorus Master", ""),
-        Some(RoleClass::Player)
-    );
-    assert_eq!(
-        classify_discogs_role("Choir Master", ""),
-        Some(RoleClass::Player)
-    );
-    assert_eq!(
-        classify_discogs_role("Lyricon", ""),
-        Some(RoleClass::Player)
-    );
-    assert_eq!(
-        classify_discogs_role("Tape Op", ""),
-        Some(RoleClass::Recording)
-    );
-    assert_eq!(
-        classify_discogs_role("Direct Metal Mastering By", ""),
-        Some(RoleClass::Pressing)
-    );
-    assert_eq!(
-        classify_discogs_role("Plated By", ""),
-        Some(RoleClass::Pressing)
-    );
-    assert_eq!(
-        classify_discogs_role("Mastered By", ""),
-        Some(RoleClass::Mastering)
-    );
-    assert_eq!(classify_discogs_role("Script By", ""), None);
-    assert_eq!(classify_discogs_role("Adapted By", ""), None);
-    assert_eq!(classify_discogs_role("Text By", ""), None);
-    assert_eq!(classify_discogs_role("Translated By", ""), None);
-    assert_eq!(classify_discogs_role("Post Production", ""), None);
-    assert_eq!(
-        classify_discogs_role("Producer", "Post Production"),
-        Some(RoleClass::Producer)
-    );
-    assert_eq!(classify_discogs_role("Costume Designer", ""), None);
-    assert_eq!(classify_discogs_role("Director Of Photography", ""), None);
-    assert_eq!(classify_discogs_role("Choreography", ""), None);
-    assert_eq!(classify_discogs_role("Luthier", ""), None);
-    assert_eq!(classify_discogs_role("Instrument Builder", ""), None);
 
     // MusicBrainz verbatim + executive + §15.2 role string
     assert_eq!(classify_mb_relation("mix-DJ", &[]), Some(RoleClass::Mixing));

@@ -1,12 +1,14 @@
 //! Runs the builder's side of the conformance fixtures in `conformance/`: normalisation,
-//! byte encoding, whole parts and parts with the optional extensions. Every table is built
-//! in the order given and reversed, since row order must not matter (`HUB-SPEC.md` §13.1).
+//! byte encoding, the classes of roles, whole parts and parts with the optional extensions.
+//! Every table is built in the order given and reversed, since row order must not matter
+//! (`HUB-SPEC.md` §13.1).
 //! `validity.json` is covered in `conformance_unit.rs`; the remaining files are for a hub.
 
 use std::error::Error;
 use std::path::Path;
 
 use atlas_credits::normalise::normalise_title;
+use atlas_credits::roles::{RoleClass, classify_discogs_role, split_discogs_role_text};
 use atlas_credits::{
     BuildOptions, DiscogsSelector, SourceTables, WikidataPair, build_discogs_part, build_mb_part,
     encode_compact_json,
@@ -40,6 +42,20 @@ fn values_encode_to_the_exact_bytes() -> Result<(), Box<dyn Error>> {
     for case in &cases {
         let expected = base64::engine::general_purpose::STANDARD.decode(&case.base64)?;
         assert_eq!(encode_compact_json(&case.value)?, expected, "{}", case.note);
+    }
+    Ok(())
+}
+
+#[test]
+fn discogs_roles_have_the_classes_the_spec_gives() -> Result<(), Box<dyn Error>> {
+    let cases: Vec<(String, Option<String>)> = fixture("roles.json")?;
+    assert!(!cases.is_empty());
+    for (text, expected) in &cases {
+        let classes: Vec<_> = split_discogs_role_text(text)
+            .into_iter()
+            .map(|(role, detail)| classify_discogs_role(role, detail).map(RoleClass::code))
+            .collect();
+        assert_eq!(classes, [expected.as_deref()], "{text}");
     }
     Ok(())
 }
