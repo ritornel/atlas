@@ -18,11 +18,6 @@ cli = ["dep:clap", "dep:rayon"]
 name = "atlas-reader"
 required-features = ["cli"]
 
-# These test the command line as well.
-[[test]]
-name = "reader_tests"
-required-features = ["cli"]
-
 [dependencies]
 atlas-credits.workspace = true
 atlas-format.workspace = true

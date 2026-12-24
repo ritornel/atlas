@@ -3,7 +3,6 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::Path;
 use std::process::Command;
 
 use atlas_format::AtlasFormatError;
@@ -24,8 +23,8 @@ use atlas_format::shard::{
 use atlas_reader::fs_safe::{parse_local_archive_uri, validate_rel_segments};
 use atlas_reader::{
     DiscIdInput, FolderQuery, IdentifyOptions, IdentifyStage, OfflineArchive, ReaderError,
-    Stage4AutoAttachPolicy, compare_archives, decide_from_retrieval, identify_folder, list_links,
-    render_album_card, render_person_card, retrieve_candidates, retrieve_candidates_with_hidden_rg,
+    Stage4AutoAttachPolicy, decide_from_retrieval, identify_folder, render_album_card,
+    render_person_card, retrieve_candidates, retrieve_candidates_with_hidden_rg,
 };
 use tempfile::TempDir;
 
@@ -821,8 +820,11 @@ fn a_person_card_says_that_a_list_was_cut() {
     );
 }
 
+#[cfg(feature = "cli")]
 #[test]
 fn two_builds_are_compared_and_the_links_of_one_listed() {
+    use atlas_reader::{compare_archives, list_links};
+
     let build = |changed: bool| {
         let mut b = MiniArchiveBuilder::new();
         let mut album = |key: &str, body: serde_json::Value| {
@@ -1334,8 +1336,13 @@ fn reader_and_verify_shard_reject_recursive_stubs_tampered_overflow_and_bad_dur_
     ));
 }
 
+#[cfg(feature = "cli")]
 #[test]
 fn cli_verify_inspect_and_bench_pristine_smoke() {
+    fn write_json(path: &std::path::Path, val: &serde_json::Value) {
+        fs::write(path, serde_json::to_vec_pretty(val).unwrap()).unwrap();
+    }
+
     let dir = build_fixture_archive();
     let bin = env!("CARGO_BIN_EXE_atlas-reader");
 
@@ -1660,10 +1667,6 @@ fn retrieve_candidates_ties_tc3_hidden_rg_and_stage4_tc_guard() {
     )
     .unwrap();
     assert!(unguarded.auto_attach);
-}
-
-fn write_json(path: &Path, val: &serde_json::Value) {
-    fs::write(path, serde_json::to_vec_pretty(val).unwrap()).unwrap();
 }
 
 #[test]
