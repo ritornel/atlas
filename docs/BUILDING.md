@@ -1,6 +1,6 @@
 # Building and checking an atlas
 
-An atlas covers one month: the dumps of that month go in, and a folder of files comes out. The build runs on one machine, holds no keys and publishes nothing. In December 2026 a full build took about an hour and a half, with a peak of 10 GB of memory. It used about 27 GB of disk: 11 GB for the atlas and the rest for temporary files, which it deletes.
+An atlas covers one month: the dumps of that month go in, and a folder of files comes out. The build runs on one machine, holds no keys and publishes nothing. In December 2026 a full build took a little under an hour on 18 cores, with a peak of 14 GB of memory. It used about 27 GB of disk: 11 GB for the atlas and the rest for temporary files, which it deletes.
 
 Rust comes from `rust-toolchain.toml`. The scripts need `psql`, `curl`, `python3` and `zstd`.
 
@@ -90,7 +90,7 @@ If a limit is too close, the build ends without a `manifest.json` ([the census g
 ## Checking
 
 ```bash
-atlas-reader verify ~/atlas/2026-12 --all          # every proof, blob and record; about seven minutes
+atlas-reader verify ~/atlas/2026-12 --all          # every proof, blob and record; about a minute
 atlas-reader verify ~/atlas/2026-12 --sample 256   # 256 shards of each namespace
 atlas-reader inspect ~/atlas/2026-12 --album "m:$RELEASE_GROUP"   # or --person "a:$ARTIST"
 ```
