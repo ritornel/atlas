@@ -5,8 +5,7 @@ use crate::manifest::{validate_blake3_hex, validate_generation_id};
 /// License isolation layer of a compiled-in namespace.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum AtlasLayer {
-    /// Layer 1: meant for CC0 1.0 facts. `docs/schema.md`, section 6.1, has the exceptions that
-    /// are still in it.
+    /// Layer 1: CC0 1.0 / public-domain facts only (`docs/schema.md`, section 6.1).
     Layer1Cc0,
     /// Layer 2: attribution-only / CC0 overlays (Muziekweb ODC-By 1.0, AcousticBrainz CC0).
     Layer2Overlay,

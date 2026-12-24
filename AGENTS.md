@@ -20,6 +20,7 @@ This repository compiles public music metadata into a static archive, the atlas,
 - **Link rules are measured, not guessed.** The steps in `link_steps.rs` and the keys in `link_keys.rs` are frozen as they were judged (`curation/missing-links/README.md`). A change to which links are made needs new cards read.
 - **`curation/code-links/verdicts.tsv` changes only through a reading,** by the steps in `curation/code-links/README.md`.
 - **Fixtures are invented.** No test, example or document has anything from somebody's own library or listening history. Tests use names such as "Harbour Songs" and "Example Band". The IDs of MusicBrainz's and Discogs's placeholder artists are the only real ones.
+- **Layer 1 is CC0.** The compiler reads no table of MusicBrainz's derived dump, which is under CC BY-NC-SA. A test looks for their names.
 - **The mirror is only read,** one query at a time.
 - **No keys.** Nothing here holds or reads a signing key, a token or a password. The database is found through the environment.
 

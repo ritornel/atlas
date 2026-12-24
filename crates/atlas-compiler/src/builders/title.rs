@@ -14,7 +14,9 @@ use atlas_format::registry::{NamespaceId, shard_id};
 use crate::builders::derived_links::DerivedLinksMap;
 use crate::census::{NamespaceStats, observe_title_census};
 use crate::error::CompilerError;
-use crate::helpers::{album_source_priority, read_exact_or_clean_eof, strip_discogs_disambig};
+use crate::helpers::{
+    MB_FIRST_YEARS, album_source_priority, read_exact_or_clean_eof, strip_discogs_disambig,
+};
 use crate::lookups::SharedLookups;
 use crate::pg::{PgClient, parse_pg_text_array, parse_pg_u32_array};
 use crate::shard_writer::{BlobStore, StreamingShardFinalizer, super_bucket_count};
@@ -139,33 +141,33 @@ pub fn build_title_with_shards(
     // 1. MusicBrainz release groups.
     pg.stream_copy(
         "id/title.mb_rg",
-        "WITH rel_tc AS ( \
-           SELECT release, sum(track_count)::int AS tc FROM mb.medium GROUP BY release \
-         ), \
-         rg_tc AS ( \
-           SELECT r.release_group AS rg_id, \
-                  array_agg(DISTINCT m.tc) FILTER (WHERE m.tc > 0) AS tcs \
-           FROM mb.release r \
-           LEFT JOIN rel_tc m ON m.release = r.id \
-           GROUP BY r.release_group \
-         ) \
-         SELECT rg.gid::text, ac.name, rg.name, \
-                COALESCE(t.tcs, '{}'), \
-                COALESCE(rgm.first_release_date_year, 0), \
-                COALESCE(rgm.release_count, 1) \
-         FROM mb.release_group rg \
-         JOIN mb.artist_credit ac ON ac.id = rg.artist_credit \
-         LEFT JOIN mb.release_group_meta rgm ON rgm.id = rg.id \
-         LEFT JOIN rg_tc t ON t.rg_id = rg.id",
+        &format!(
+            "WITH rel_tc AS ( \
+               SELECT release, sum(track_count)::int AS tc FROM mb.medium GROUP BY release \
+             ), \
+             rg_tc AS ( \
+               SELECT r.release_group AS rg_id, count(*)::int AS ed_cnt, \
+                      array_agg(DISTINCT m.tc) FILTER (WHERE m.tc > 0) AS tcs \
+               FROM mb.release r \
+               LEFT JOIN rel_tc m ON m.release = r.id \
+               GROUP BY r.release_group \
+             ) \
+             SELECT rg.gid::text, ac.name, rg.name, \
+                    COALESCE(t.tcs, '{{}}'), COALESCE(first.year, 0), COALESCE(t.ed_cnt, 0) \
+             FROM mb.release_group rg \
+             JOIN mb.artist_credit ac ON ac.id = rg.artist_credit \
+             LEFT JOIN rg_tc t ON t.rg_id = rg.id \
+             LEFT JOIN ({MB_FIRST_YEARS}) first ON first.rg_id = rg.id"
+        ),
         |row| {
             let gid = row.req_str(0, "title_mb")?.to_ascii_lowercase();
             let artist = row.str_or_empty(1);
             let title = row.str_or_empty(2);
             let tcs = parse_pg_u32_array(row.str_or_empty(3));
             let year = row.opt_i32(4).unwrap_or(0);
-            let rc = row.opt_u32(5).unwrap_or(1);
+            let ed_cnt = row.opt_u32(5).unwrap_or(0);
             let akey = format!("m:{gid}");
-            emit_album(&mut writers, artist, title, &akey, year, rc, &tcs)
+            emit_album(&mut writers, artist, title, &akey, year, ed_cnt, &tcs)
         },
     )?;
 

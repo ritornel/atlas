@@ -41,7 +41,7 @@ Everything in this repository is under the [MIT License](LICENSE), the TSV files
 
 An atlas has the licences of the data in it, by layer:
 
-- **Layer 1** is meant to be CC0 1.0, and **is not yet**: the genres and first-release years that come from MusicBrainz's derived dump are under CC BY-NC-SA 3.0 ([details](docs/schema.md#61-layer-1-cc0-10-and-portraits)). Do not pass on an atlas as CC0 while it has them.
+- **Layer 1**, the albums, people, credits and indexes, is CC0 1.0 throughout ([details](docs/schema.md#61-layer-1-cc0-10-and-portraits)).
 - **Layer 2** has AcousticBrainz, which is CC0 1.0, and Muziekweb, which is [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) and has to be named wherever its data is shown.
 
 This project is not affiliated with MusicBrainz, Discogs, Wikidata or Muziekweb.

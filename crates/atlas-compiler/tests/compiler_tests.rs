@@ -12,8 +12,8 @@ use atlas_compiler::builders::acousticbrainz::{
 };
 use atlas_compiler::builders::albums::{
     TAG_DC_DERIVED_LINK, TAG_DC_MASTER_META, TAG_DC_PART_CREDIT, TAG_DC_PART_RELEASE,
-    TAG_DC_PART_TRACK, TAG_MB_GENRE, TAG_MB_HEADER, TAG_MB_PART_ACN, TAG_MB_PART_REL,
-    TAG_MB_PART_REL_REL, TAG_MB_PART_TRACK, assemble_album_from_frags, build_albums_with_shards,
+    TAG_DC_PART_TRACK, TAG_MB_HEADER, TAG_MB_PART_ACN, TAG_MB_PART_REL, TAG_MB_PART_REL_REL,
+    TAG_MB_PART_TRACK, assemble_album_from_frags, build_albums_with_shards,
 };
 use atlas_compiler::builders::barcode::build_barcode_with_shards;
 use atlas_compiler::builders::credits_telemetry::{
@@ -590,14 +590,7 @@ fn test_album_finalize_parts_derived_link_census_and_single_master() {
     put_str(&mut mb_rel_rel, "");
     frags.push((TAG_MB_PART_REL_REL, mb_rel_rel));
 
-    // 2. Case-insensitive duplicate MB genres.
-    for g in ["Electronic", "electronic", "Ambient"] {
-        let mut b = Vec::new();
-        put_str(&mut b, g);
-        frags.push((TAG_MB_GENRE, b));
-    }
-
-    // 3. Canonical master meta (mid = 100) + secondary master meta (mid = 200, ignored).
+    // 2. Canonical master meta (mid = 100) + secondary master meta (mid = 200, ignored).
     let mut m100 = Vec::new();
     put_u8(&mut m100, 1);
     put_u32(&mut m100, 100);
@@ -605,7 +598,7 @@ fn test_album_finalize_parts_derived_link_census_and_single_master() {
     put_str(&mut m100, "Synthetic Consensus LP");
     put_i32(&mut m100, 1998);
     put_u32(&mut m100, 2);
-    put_str(&mut m100, "ELECTRONIC");
+    put_str(&mut m100, "Electronic");
     put_str(&mut m100, "Rock");
     put_u32(&mut m100, 0);
     put_u32(&mut m100, 0);
@@ -623,7 +616,7 @@ fn test_album_finalize_parts_derived_link_census_and_single_master() {
     put_u32(&mut m200, 0);
     frags.push((TAG_DC_MASTER_META, m200));
 
-    // 4. Discogs releases (two editions on master 100), tracks, and credits for `dc_p`.
+    // 3. Discogs releases (two editions on master 100), tracks, and credits for `dc_p`.
     for rid in [1001u32, 1002] {
         let mut r = Vec::new();
         put_u32(&mut r, rid);
@@ -665,9 +658,8 @@ fn test_album_finalize_parts_derived_link_census_and_single_master() {
     assert_eq!(album.dc_m, Some(100));
     assert!(album.dl.is_some());
 
-    // Case-insensitive genre dedup + secondary master genre excluded.
-    let lower_genres: Vec<String> = album.g.iter().map(|g| g.to_lowercase()).collect();
-    assert_eq!(lower_genres, vec!["ambient", "electronic", "rock"]);
+    // The genres of the secondary master are left out.
+    assert_eq!(album.g, ["Electronic", "Rock"]);
 
     // Both credit parts built and pass strict namespace validator!
     assert!(album.mb_p.is_some());
@@ -1675,7 +1667,7 @@ fn test_people_requires_albums_and_unified_albums_people_compilation() {
                 &format!("7\t{artist_uuid}\n"),
             ),
             (
-                "FROM mb.release_group rg LEFT JOIN mb.release_group_meta",
+                "FROM mb.release_group rg LEFT JOIN rep",
                 &format!(
                     "1\t{rg_uuid}\tUnified LP\t1\t7\t2020\t100\t{rel_uuid}\n\
                      2\t{shares_uuid}\tUnified LP Two\t1\t7\t2020\t\\N\t\\N\n\
@@ -3015,7 +3007,7 @@ fn test_crosswalk_mn_and_lone_release_routed_vs_emitted_telemetry() {
                 "101\t1\n301\t3\n",
             ),
             (
-                "FROM mb.release_group rg LEFT JOIN mb.release_group_meta",
+                "FROM mb.release_group rg LEFT JOIN rep",
                 &[(1, rg1), (2, rg2), (3, &rg3)]
                     .map(|(n, gid)| format!("{n}\t{gid}\tRG\t0\t0\t2020\t0\t\n"))
                     .concat(),
@@ -5436,7 +5428,7 @@ fn test_compiled_albums_have_the_credits_of_the_sets_that_were_read() {
         ("SELECT release_id, COALESCE(track_pos", &people),
         ("WHERE rg.id = ANY", &*lists),
         ("SELECT id, gid::text FROM mb.release_group", &gids),
-        ("LEFT JOIN mb.release_group_meta", &albums),
+        ("FROM mb.release_group rg LEFT JOIN rep", &albums),
         ("SELECT m.release, m.position", ""),
         ("FROM discogs.master m", &masters.concat()),
     ];
@@ -6636,4 +6628,65 @@ fn test_link_keys_drop_what_editions_add() {
         (keys.barcode("000123456"), keys.barcode("12345678905x")),
         (None, None)
     );
+}
+
+/// What MusicBrainz puts into `mbdump-derived`, which is under CC BY-NC-SA 3.0, by the list
+/// `DERIVED_TABLE_LIST` of its server.
+const NOT_CC0: &str = "annotation area_annotation area_tag artist_annotation artist_meta \
+    artist_tag event_annotation event_meta event_tag genre_annotation instrument_annotation \
+    instrument_tag label_annotation label_meta label_tag medium_index place_annotation place_meta \
+    place_tag recording_annotation recording_meta recording_tag release_annotation \
+    release_group_annotation release_group_meta release_group_tag release_meta release_tag \
+    series_annotation series_tag tag tag_relation work_annotation work_meta work_tag";
+
+/// The first name in `code` of a table that is not under CC0. `tag` and `annotation` are also
+/// ordinary words, so they count only as a table of `mb` or as a Parquet file.
+fn not_cc0(code: &str) -> Option<String> {
+    let code = code.to_lowercase().replace('"', "");
+    code.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_' || c == '.'))
+        .find_map(|name| {
+            let parts: Vec<&str> = name.split('.').collect();
+            let found = (0..parts.len()).find(|&n| {
+                let is_name = parts[n].contains('_')
+                    || (n > 0 && parts[n - 1] == "mb")
+                    || parts.get(n + 1) == Some(&"parquet");
+                is_name && NOT_CC0.split(' ').any(|table| table == parts[n])
+            });
+            found.map(|n| parts[n].to_owned())
+        })
+}
+
+#[test]
+fn test_nothing_reads_the_tables_of_musicbrainz_that_are_not_cc0() -> std::io::Result<()> {
+    for code in [
+        "FROM mb.tag t JOIN x",
+        "FROM mirror.mb.tag",
+        "FROM mb.\"tag\"",
+        "dir.join(\"tag.parquet\")",
+    ] {
+        assert_eq!(not_cc0(code).as_deref(), Some("tag"), "{code}");
+    }
+    for code in ["FROM MB.RELEASE_GROUP_META", "in cdtoc release_group_meta;"] {
+        assert_eq!(not_cc0(code).as_deref(), Some("release_group_meta"));
+    }
+    assert_eq!(not_cc0("let tag = mb.release; // annotation"), None);
+
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut left: Vec<PathBuf> = ["crates/atlas-compiler/src", "curation", "scripts"]
+        .map(|dir| root.join(dir))
+        .into();
+    while let Some(path) = left.pop() {
+        if path.is_dir() {
+            for entry in fs::read_dir(&path)? {
+                left.push(entry?.path());
+            }
+        } else if path
+            .extension()
+            .is_some_and(|e| ["rs", "py", "sh", "sql"].iter().any(|kind| e == *kind))
+        {
+            let code = fs::read_to_string(&path)?;
+            assert_eq!(not_cc0(&code), None, "{}", path.display());
+        }
+    }
+    Ok(())
 }

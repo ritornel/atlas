@@ -83,7 +83,7 @@ struct CompileArgs {
     #[arg(long)]
     code_link_verdicts: Option<PathBuf>,
 
-    /// Optional directory containing the 15 CC0 MusicBrainz Parquet tables.
+    /// Optional directory containing the 15 MusicBrainz Parquet tables.
     #[arg(long)]
     mb_parquet_dir: Option<PathBuf>,
 

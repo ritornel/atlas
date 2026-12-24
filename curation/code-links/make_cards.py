@@ -151,11 +151,15 @@ def load(psql, links):
                (SELECT string_agg(DISTINCT a.name, ' / ') FROM mb.artist_credit_name n JOIN mb.artist_alias a ON a.artist = n.artist
                 WHERE n.artist_credit = r.artist_credit AND n.artist <> 1 AND a.name <> n.name),
                coalesce((SELECT min(date_year) FROM mb.release_country c WHERE c.release = r.id),
-                        (SELECT min(date_year) FROM mb.release_unknown_country c WHERE c.release = r.id)), m.first_release_date_year,
+                        (SELECT min(date_year) FROM mb.release_unknown_country c WHERE c.release = r.id)),
+               least((SELECT min(date_year) FROM mb.release o JOIN mb.release_country c ON c.release = o.id
+                      WHERE o.release_group = rg.id AND o.status IS DISTINCT FROM 6),
+                     (SELECT min(date_year) FROM mb.release o JOIN mb.release_unknown_country c ON c.release = o.id
+                      WHERE o.release_group = rg.id AND o.status IS DISTINCT FROM 6)),
                rg.gid
         FROM mb.release r JOIN mb.artist_credit ac ON ac.id = r.artist_credit JOIN mb.release_group rg ON rg.id = r.release_group
         JOIN mb.artist_credit gc ON gc.id = rg.artist_credit LEFT JOIN mb.release_group_primary_type t ON t.id = rg.type
-        LEFT JOIN mb.release_group_meta m ON m.id = rg.id WHERE r.gid = {R}"""):
+        WHERE r.gid = {R}"""):
         data["mb"][g] = row
     for i, *row in fetch(psql, f"""
         SELECT d.id, d.title, array_to_string(d.artist_names, ', '), d.released, d.country, array_to_string(d.styles, ', '), m.title,

@@ -14,6 +14,17 @@ use crate::error::CompilerError;
 /// Maximum emitted outbound URL length (`MAX_URL_BYTES_PARSE / 2` for 2x headroom).
 pub const MAX_URL_BYTES_EMIT: usize = 1_024;
 
+/// The year each of MusicBrainz's albums first came out, as `rg_id` and `year`: the earliest
+/// date of its releases, without the cancelled ones (status 6). MusicBrainz works it out the
+/// same way, but does not publish the result under CC0.
+pub const MB_FIRST_YEARS: &str = "SELECT r.release_group AS rg_id, min(e.date_year) AS year \
+     FROM (SELECT release, date_year FROM mb.release_country \
+           UNION ALL \
+           SELECT release, date_year FROM mb.release_unknown_country) e \
+     JOIN mb.release r ON r.id = e.release \
+     WHERE r.status IS DISTINCT FROM 6 \
+     GROUP BY r.release_group";
+
 /// Returns `true` if `role_text` contains at least one role piece that
 /// classifies into a role class (`atlas_credits::roles`).
 pub fn role_text_has_classed_credit(role_text: &str) -> bool {

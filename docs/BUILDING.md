@@ -8,8 +8,7 @@ Rust comes from `rust-toolchain.toml`. The scripts need `psql`, `curl`, `python3
 
 | Source | What for | Licence | From |
 |---|---|---|---|
-| MusicBrainz core dump | Albums, people, IDs | CC0 | [The mirror](#the-mirror), and Parquet copies of 21 tables |
-| MusicBrainz derived dump | Genres and first-release years of albums ([more](schema.md#61-layer-1-cc0-10-and-portraits)) | CC BY-NC-SA 3.0 | The mirror |
+| MusicBrainz core dump, `mbdump.tar.bz2` | Albums, people, IDs | CC0 | [The mirror](#the-mirror), and Parquet copies of 21 tables |
 | Discogs monthly dump | Credits, masters, releases | CC0 | [data.discogs.com](https://data.discogs.com/), and the mirror |
 | Links between the two | Which album is which entry | CC0; the verdicts are under this repository's licence | The mirror, and `curation/code-links/verdicts.tsv` |
 | MusicBrainz CD stubs | Titles for unknown discs | CC0 | [MetaBrainz's full export](https://data.metabrainz.org/pub/musicbrainz/data/fullexport/) |
@@ -35,7 +34,7 @@ Every request goes out with a generic `User-Agent`. Set `ATLAS_USER_AGENT` to sa
 
 The compiler reads most of MusicBrainz and part of Discogs from a PostgreSQL database, through `psql` and the usual variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE`, `PGSSLROOTCERT`). It only reads, one query at a time. This repository does not load that database. It has three schemas:
 
-- **`mb`** has the tables of [MusicBrainz's schema](https://musicbrainz.org/doc/MusicBrainz_Database/Schema) under their own names and columns, from the same month's dump: the core, and of the derived one `release_group_meta`, `release_group_tag` and `tag`. One table is made from the others, the track lengths of each disc in order, without data tracks and hidden tracks before the first:
+- **`mb`** has the tables of [MusicBrainz's schema](https://musicbrainz.org/doc/MusicBrainz_Database/Schema) under their own names and columns, from the core dump of the same month. The derived dump is not needed, and [must not be read](schema.md#61-layer-1-cc0-10-and-portraits). One table is made from the others, the track lengths of each disc in order, without data tracks and hidden tracks before the first:
 
   ```sql
   CREATE TABLE mb.medium_sig AS

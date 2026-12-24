@@ -13,7 +13,7 @@ What an atlas holds: how records are packed into shards, the namespaces and thei
 - **One binary index: `id/dur_ds/`.** Track lengths are fixed-width little-endian. Discs of three tracks are in it as candidates only.
 - **Every candidate, and no decision.** An index returns all that compete at a stage, over the matcher's full tolerance, so that no rival stays hidden. Only the search for shifted pitch (section 4.5) can miss some.
 - **Links between MusicBrainz and Discogs carry their origin.** What the compiler worked out by itself says so in `dl`, and what readers decided goes before any rule.
-- **Upstream IDs only, and licences kept apart.** There are no IDs of the atlas's own. Layer 1 is for CC0 data ([with two exceptions still in it](#61-layer-1-cc0-10-and-portraits)), layer 2 for data that needs attribution at most, and layer 3 for CC BY-SA 4.0. Their bytes never mix.
+- **Upstream IDs only, and licences kept apart.** There are no IDs of the atlas's own. Layer 1 is for CC0 data alone, layer 2 for data that needs attribution at most, and layer 3 for CC BY-SA 4.0. Their bytes never mix.
 
 ---
 
@@ -79,14 +79,14 @@ Sizes are bytes on disk at `zstd -19`, with headers, proofs and overflow blobs.
 
 | `ns_id` | `ns_path` | Layer / licence | Shards (`depth`) | Proof / shard | Size | Key (`key_bytes`) |
 |---:|---|---|---:|---:|---:|---|
-| `0x0001` | `albums` *(dict)* | L1 (`CC0`, and `CC BY-NC-SA 3.0`: section 6.1) | 131,072 (`17`) | 544 B | 6.861 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
+| `0x0001` | `albums` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 6.861 GB, 11.50M albums | `m:<uuid>` / `dm:<u32>` / `dr:<u32>` |
 | `0x0002` | *(reserved/retired)* | L1 (`CC0`) | — | — | *(retired, `album_extra`; a reader rejects it)* | — |
-| `0x0003` | `people` *(dict)* | L1 (`CC0`, and `CC BY-NC-SA 3.0`: section 6.1) | 131,072 (`17`) | 544 B | 1.739 GB, 7.19M people | `a:<uuid>` / `da:<u32>` |
+| `0x0003` | `people` *(dict)* | L1 (`CC0`) | 131,072 (`17`) | 544 B | 1.739 GB, 7.19M people | `a:<uuid>` / `da:<u32>` |
 | `0x0004` | `id/discid` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.094 GB, 1.23M disc IDs | Raw 20-byte SHA-1 TOC hash |
 | `0x0005` | `id/cdstubs` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.017 GB, 269k stubs | Raw 20-byte SHA-1 TOC hash |
 | `0x0006` | `id/barcode` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.170 GB, 5.75M barcodes | Normalized ASCII digit string |
 | `0x0007` | `id/dur_ds` *(bin, `tc>=3`)* | L1 (`CC0`) | 8,192 (`13`) | 416 B | 0.227 GB, 872k cells | 10-byte binary cell `(tc: u16le, b0..b3: [u16le; 4])` |
-| `0x0008` | `id/title` | L1 (`CC0`, and `CC BY-NC-SA 3.0`: section 6.1) | 16,384 (`14`) | 448 B | 0.581 GB, 13.18M keys | `norm_unicode(artist) \|\| 0x1F \|\| norm_unicode(title)` |
+| `0x0008` | `id/title` | L1 (`CC0`) | 16,384 (`14`) | 448 B | 0.581 GB, 13.18M keys | `norm_unicode(artist) \|\| 0x1F \|\| norm_unicode(title)` |
 | `0x0009` | `redirects` | L1 (`CC0`) | 16,384 (`14`) | 448 B | 0.437 GB, 12.99M keys | `r:<uuid>` / `dr:<u32>` / `dm:<u32>` / `da:<u32>` |
 | `0x000A` | `gid_redirects` | L1 (`CC0`) | 4,096 (`12`) | 384 B | 0.022 GB, 522k retired IDs | `a:<old_uuid>` / `r:<old_uuid>` / `g:<old_uuid>` |
 | `0x000B..0x000F` | *(reserved L1)* | L1 (`CC0`) | — | — | — | Reserved (e.g. `redirects_rec` if recording MBIDs ship) |
@@ -325,12 +325,10 @@ V1 separates hard reader safety ceilings from compiler logical emission caps so 
 
 ### 6.1 Layer 1 (`CC0 1.0`) and portraits
 
-Layer 1 is meant to have nothing but `CC0 1.0` / public-domain facts. **Two fields of `albums` do not meet that yet.** They come from MusicBrainz's derived dump, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), and not from its CC0 core:
+Layer 1 has nothing but `CC0 1.0` / public-domain facts. MusicBrainz's part of it comes from the core dump, `mbdump.tar.bz2`, and from the CD stubs. The derived dump, `mbdump-derived.tar.bz2`, is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), and the compiler reads none of its tables. A test holds it to that. In two fields of `albums` it shows:
 
-- `g`, as far as it has genres that MusicBrainz's users tagged an album with. Genres from Discogs are CC0.
-- `y`, the year of an album's first release, which the entries of `id/title` and `people` repeat. The same year can be had from the release dates in the core.
-
-**Do not pass on an atlas as CC0 while it has them.**
+- `g` has the genres of Discogs. MusicBrainz's are tags of its users, and those are in the derived dump, so an album without a Discogs entry has no genres in layer 1.
+- `y`, the year an album of MusicBrainz first came out, is the earliest year among the dates of its releases, cancelled ones aside. `people` repeats it. A candidate in `id/title` has the earliest year that MusicBrainz or Discogs gives for the album.
 
 For artist portraits:
 - **No `CC BY-SA` wikitext in Layer 1:** `imageinfo` `extmetadata` fields (`Artist`, `Credit`, `UsageTerms`) derive from Wikimedia Commons wikitext (`CC BY-SA`), whereas Structured Data on Commons (`SDC`) statements and Wikidata `P18` filenames are `CC0`. Layer 1 `people` records store only the CC0 `P18` canonical filename / Commons file key. Human-readable `CC BY-SA` credit strings are never baked into Layer 1 bytes; clients fetch portrait attribution metadata on demand when fetching a portrait. Layer 3 Wikipedia article `tasl` attribution (Section 6.3) covers article prose only and **does not substitute for Wikimedia Commons portrait attribution**, which remains separately tracked per Commons file.

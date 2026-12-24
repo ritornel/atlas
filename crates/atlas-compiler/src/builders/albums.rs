@@ -36,7 +36,7 @@ use crate::frag_io::{
     read_bucket_frags,
 };
 use crate::helpers::{
-    UrlFilterCounts, classify_mb_rel_url_detailed, classify_mb_rg_url_detailed,
+    MB_FIRST_YEARS, UrlFilterCounts, classify_mb_rel_url_detailed, classify_mb_rg_url_detailed,
     is_eligible_standalone_release, parse_year_prefix, slugify_link_kind, strip_discogs_disambig,
     url_category_priority,
 };
@@ -56,7 +56,6 @@ use crate::shard_writer::{
 pub const TAG_MB_HEADER: u8 = 1;
 pub const TAG_MB_AC: u8 = 2;
 pub const TAG_MB_SEC_TYPE: u8 = 3;
-pub const TAG_MB_GENRE: u8 = 4;
 pub const TAG_TRACK: u8 = 5;
 pub const TAG_MB_URL: u8 = 7;
 pub const TAG_MB_PLACE: u8 = 8;
@@ -256,23 +255,24 @@ pub fn build_albums_with_shards(
     ac_artist_gids.sort_unstable();
     ac_artist_gids.dedup();
 
-    // 2. Stream MB release groups + meta + canonical representative release.
+    // 2. Stream MB release groups + first year + canonical representative release.
     let mut rep_rel_to_rg: HashMap<i32, i32> = HashMap::new();
     pg.stream_copy(
         "albums.mb_rgs",
-        "WITH rep AS ( \
-           SELECT DISTINCT ON (r.release_group) r.release_group AS rg_id, r.id AS rel_id, \
-                  r.gid::text AS rel_gid \
-           FROM mb.release r \
-           ORDER BY r.release_group, r.status NULLS LAST, r.id \
-         ) \
-         SELECT rg.id, rg.gid::text, rg.name, COALESCE(rg.type, 0), \
-                COALESCE(rg.artist_credit, 0), \
-                COALESCE(rgm.first_release_date_year, 0), \
-                COALESCE(rep.rel_id, 0), COALESCE(rep.rel_gid, '') \
-         FROM mb.release_group rg \
-         LEFT JOIN mb.release_group_meta rgm ON rgm.id = rg.id \
-         LEFT JOIN rep ON rep.rg_id = rg.id",
+        &format!(
+            "WITH rep AS ( \
+               SELECT DISTINCT ON (r.release_group) r.release_group AS rg_id, r.id AS rel_id, \
+                      r.gid::text AS rel_gid \
+               FROM mb.release r \
+               ORDER BY r.release_group, r.status NULLS LAST, r.id \
+             ) \
+             SELECT rg.id, rg.gid::text, rg.name, COALESCE(rg.type, 0), \
+                    COALESCE(rg.artist_credit, 0), COALESCE(first.year, 0), \
+                    COALESCE(rep.rel_id, 0), COALESCE(rep.rel_gid, '') \
+             FROM mb.release_group rg \
+             LEFT JOIN rep ON rep.rg_id = rg.id \
+             LEFT JOIN ({MB_FIRST_YEARS}) first ON first.rg_id = rg.id"
+        ),
         |row| {
             let rg_id = row.req_i32(0, "mb_rg")?;
             let rg_gid = row.req_str(1, "mb_rg")?.to_ascii_lowercase();
@@ -362,7 +362,7 @@ pub fn build_albums_with_shards(
         },
     )?;
 
-    // 5. MB secondary types & genre tags.
+    // 5. MB secondary types.
     pg.stream_copy(
         "albums.mb_sec_types",
         "SELECT rg.gid::text, j.secondary_type \
@@ -376,27 +376,6 @@ pub fn build_albums_with_shards(
                 buf.clear();
                 put_str(&mut buf, st_name);
                 sink.push(&key, TAG_MB_SEC_TYPE, &buf)?;
-            }
-            Ok(())
-        },
-    )?;
-
-    pg.stream_copy(
-        "albums.mb_genres",
-        "SELECT rg.gid::text, g.name \
-         FROM mb.release_group_tag rgt \
-         JOIN mb.release_group rg ON rg.id = rgt.release_group \
-         JOIN mb.tag t ON t.id = rgt.tag \
-         JOIN mb.genre g ON lower(g.name) = lower(t.name) \
-         WHERE rgt.count > 0",
-        |row| {
-            let rg_gid = row.req_str(0, "mb_genre")?.to_ascii_lowercase();
-            let gname = row.str_or_empty(1);
-            if !gname.is_empty() {
-                let key = format!("m:{rg_gid}");
-                buf.clear();
-                put_str(&mut buf, gname);
-                sink.push(&key, TAG_MB_GENRE, &buf)?;
             }
             Ok(())
         },
@@ -2045,11 +2024,6 @@ fn apply_album_frag(acc: &mut AlbumAcc, tag: u8, mut cur: &[u8]) {
                 acc.st.insert(st.to_owned());
             }
         }
-        TAG_MB_GENRE => {
-            if let Some(g) = get_str(&mut cur) {
-                acc.genres.insert(g.to_owned());
-            }
-        }
         TAG_TRACK => {
             let (Some(d), Some(p), Some(t), Some(ds_raw), Some(rec)) = (
                 get_u32(&mut cur),
@@ -2579,14 +2553,6 @@ fn finalize_album_acc(
     };
     let mb_x = (!mb_x_val.is_empty()).then_some(mb_x_val);
 
-    let mut seen_genres = HashSet::new();
-    let mut g = Vec::with_capacity(acc.genres.len());
-    for genre in acc.genres {
-        if seen_genres.insert(genre.to_lowercase()) {
-            g.push(genre);
-        }
-    }
-
     let truncated = tr_trunc || urls_trunc;
     let album = AlbumRecord {
         k: acc.kind,
@@ -2602,7 +2568,7 @@ fn finalize_album_acc(
         mb_p,
         dc_p,
         dl: acc.derived_link,
-        g,
+        g: acc.genres.into_iter().collect(),
         s: acc.styles.into_iter().collect(),
         st_co,
         urls,
