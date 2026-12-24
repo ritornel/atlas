@@ -38,7 +38,8 @@ use atlas_format::registry::{
 };
 use atlas_format::sentinels::{
     DISCOGS_NO_ARTIST, DISCOGS_UNKNOWN_ARTIST, DISCOGS_VARIOUS, MB_DATA, MB_TRADITIONAL,
-    MB_VARIOUS_ARTISTS, is_special_purpose_discogs_artist, is_special_purpose_mb_artist,
+    MB_VARIOUS_ARTISTS, SPECIAL_PURPOSE_MB_ARTISTS, is_special_purpose_discogs_artist,
+    is_special_purpose_mb_artist,
 };
 use atlas_format::shard::{
     OverflowStub, RecordKind, ShardRecord, encode_overflow_stub, encode_sorted_records,
@@ -891,6 +892,21 @@ fn manifest_duplicate_keys_canonical_ns_and_signed_control_json() {
     assert!(!is_special_purpose_mb_artist(
         "11111111-2222-3333-4444-555555555555"
     ));
+    // The table in the specification has these artists, and no others.
+    let spec = include_str!("../../../docs/HUB-SPEC.md");
+    let table = spec
+        .split_once("**Special-purpose artists** are")
+        .and_then(|(_, rest)| rest.split_once("A key is a special-purpose artist"))
+        .map_or("", |(table, _)| table);
+    let mut listed: Vec<&str> = table
+        .lines()
+        .filter_map(|line| line.strip_prefix("| `")?.split('`').next())
+        .collect();
+    let mut known = SPECIAL_PURPOSE_MB_ARTISTS.to_vec();
+    listed.sort_unstable();
+    known.sort_unstable();
+    assert_eq!(listed.len(), 12);
+    assert_eq!(known, listed);
     assert!(is_special_purpose_discogs_artist(DISCOGS_VARIOUS));
     assert!(is_special_purpose_discogs_artist(DISCOGS_UNKNOWN_ARTIST));
     assert!(is_special_purpose_discogs_artist(DISCOGS_NO_ARTIST));
