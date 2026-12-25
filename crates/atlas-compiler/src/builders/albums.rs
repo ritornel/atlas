@@ -145,7 +145,7 @@ struct AlbumAcc {
 
 /// Compile `albums` (`0x0001`, 131,072 shards, 64 disk super-buckets) with
 /// full `mb_p`/`dc_p` credit parts, derived links, M:N embedding,
-/// planet sizing telemetry, and co-produced inverted `people` fragments.
+/// credits telemetry, and co-produced inverted `people` fragments.
 #[allow(clippy::too_many_arguments)]
 pub fn build_albums(
     pg: &PgClient,

@@ -37,7 +37,7 @@ pub(crate) fn finish_frag_writers(
 }
 
 /// A fragment that is not in a bucket file yet: entity key, tag and payload.
-pub type Frag = (String, u8, Vec<u8>);
+pub(crate) type Frag = (String, u8, Vec<u8>);
 
 /// Disk-backed `B`-bucket sink for compact binary fragments keyed by entity key
 /// (`key -> shard_id(key, n_shards) / shards_per_bucket`).

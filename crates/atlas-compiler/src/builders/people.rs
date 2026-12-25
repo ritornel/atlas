@@ -46,7 +46,7 @@ const TAG_DC_NV: u8 = 11;
 const TAG_MC_ROLE: u8 = 12;
 
 /// Append an inverted discography (`dg`) entry to the people fragments.
-pub fn push_person_dg(
+pub(crate) fn push_person_dg(
     frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,
@@ -64,7 +64,7 @@ pub fn push_person_dg(
 
 /// Append an inverted MusicBrainz role-class credit (`mc`) entry to
 /// the people fragments (`{"id": album, "t": title, "y?": year, "r": class}`).
-pub fn push_person_mc_role(
+pub(crate) fn push_person_mc_role(
     frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,
@@ -81,7 +81,7 @@ pub fn push_person_mc_role(
 }
 
 /// Append an inverted Discogs studio credit (`dc`) entry to the people fragments.
-pub fn push_person_dc(
+pub(crate) fn push_person_dc(
     frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,

@@ -15,7 +15,7 @@ use crate::error::CompilerError;
 use crate::lookups::CrosswalkMnTelemetry;
 
 /// Five strata tracked in `atlas_credits_telemetry.json`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AlbumStratum {
     LinkedMb,
     DerivedLinkedMb,
@@ -176,7 +176,7 @@ impl AtlasCreditsTelemetry {
 
     /// Adds what was counted album by album in one shard. The rest, such as how many links
     /// there are, is known before the albums are built.
-    pub fn add_shard(&mut self, shard: &Self) {
+    pub(crate) fn add_shard(&mut self, shard: &Self) {
         for (name, sizing) in &shard.strata {
             self.strata.entry(name.clone()).or_default().add(sizing);
         }
@@ -209,56 +209,55 @@ impl AtlasCreditsTelemetry {
 mod tests {
     use super::*;
 
-    /// The structs that only shards count in have all their fields written out, so that a new
-    /// one does not compile until it is here.
-    #[test]
-    fn a_shard_adds_all_that_it_counted() {
+    /// What `n` shards count that are all alike. The structs that only shards count in have all
+    /// their fields written out, so that a new one does not compile until it is here.
+    fn counts_of(n: u64) -> AtlasCreditsTelemetry {
         let sizing = StratumSizing {
-            album_count: 1,
-            albums_with_mb_p: 2,
-            albums_with_dc_p: 3,
-            albums_with_both_parts: 4,
-            mb_p_raw_bytes_detail: 5,
-            dc_p_raw_bytes_detail: 6,
-            record_raw_bytes_detail: 7,
-            overflow_gt_48kb_count: 8,
+            album_count: n,
+            albums_with_mb_p: 2 * n,
+            albums_with_dc_p: 3 * n,
+            albums_with_both_parts: 4 * n,
+            mb_p_raw_bytes_detail: 5 * n,
+            dc_p_raw_bytes_detail: 6 * n,
+            record_raw_bytes_detail: 7 * n,
+            overflow_gt_48kb_count: 8 * n,
             max_mb_p_raw_bytes: 9,
             max_dc_p_raw_bytes: 10,
             max_record_raw_bytes: 11,
             max_overflow_pages: 12,
         };
-        let shard = AtlasCreditsTelemetry {
+        AtlasCreditsTelemetry {
             strata: BTreeMap::from([(AlbumStratum::LinkedMb.name().to_owned(), sizing)]),
             multi_rg_duplication: MultiRgDuplicationTelemetry {
-                multi_rg_extra_embeddings: 13,
-                duplicated_dc_p_raw_bytes: 14,
+                multi_rg_extra_embeddings: 13 * n,
+                duplicated_dc_p_raw_bytes: 14 * n,
             },
             people_dc_rule: PeopleDcRuleTelemetry {
-                entries_studio_only: 15,
-                entries_with_mastering_and_artwork: 16,
-                albums_emitting_studio_only: 17,
-                albums_emitting_with_mastering_and_artwork: 18,
+                entries_studio_only: 15 * n,
+                entries_with_mastering_and_artwork: 16 * n,
+                albums_emitting_studio_only: 17 * n,
+                albums_emitting_with_mastering_and_artwork: 18 * n,
             },
             derived_links: DerivedLinksSummary {
-                derived_albums_gaining_any_studio_class: 19,
-                net_new_studio_credit_classes_gained: BTreeMap::from([("p".to_owned(), 20)]),
+                derived_albums_gaining_any_studio_class: 19 * n,
+                net_new_studio_credit_classes_gained: BTreeMap::from([("p".to_owned(), 20 * n)]),
                 ..DerivedLinksSummary::default()
             },
             crosswalk_mn: CrosswalkMnTelemetry {
-                mn_emitted_rgs: 21,
-                lone_release_emitted_rgs: 22,
+                mn_emitted_rgs: 21 * n,
+                lone_release_emitted_rgs: 22 * n,
                 ..CrosswalkMnTelemetry::default()
             },
             ..AtlasCreditsTelemetry::default()
-        };
+        }
+    }
 
+    #[test]
+    fn a_shard_adds_all_that_it_counted() {
         let mut total = AtlasCreditsTelemetry::default();
-        total.add_shard(&shard);
-        assert_eq!(total, shard);
-
-        total.add_shard(&shard);
-        let sizing = &total.strata[AlbumStratum::LinkedMb.name()];
-        assert_eq!((sizing.album_count, sizing.max_overflow_pages), (2, 12));
-        assert_eq!(total.crosswalk_mn.mn_emitted_rgs, 42);
+        for n in 1..=2 {
+            total.add_shard(&counts_of(1));
+            assert_eq!(total, counts_of(n));
+        }
     }
 }

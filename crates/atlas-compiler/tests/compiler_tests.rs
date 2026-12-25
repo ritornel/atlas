@@ -13,7 +13,7 @@ use atlas_compiler::builders::acousticbrainz::{
 use atlas_compiler::builders::albums::{
     TAG_DC_DERIVED_LINK, TAG_DC_MASTER_META, TAG_DC_PART_CREDIT, TAG_DC_PART_RELEASE,
     TAG_DC_PART_TRACK, TAG_MB_HEADER, TAG_MB_PART_ACN, TAG_MB_PART_REL, TAG_MB_PART_REL_REL,
-    TAG_MB_PART_TRACK, assemble_album_from_frags, build_albums_with_shards,
+    TAG_MB_PART_TRACK, TAG_TRACK, assemble_album_from_frags, build_albums_with_shards,
 };
 use atlas_compiler::builders::barcode::build_barcode_with_shards;
 use atlas_compiler::builders::derived_links::{
@@ -2452,6 +2452,52 @@ fn test_canonical_decimal_validation_wikidata_xml_and_duplicate_rejection() {
         .is_err(),
         "duplicate track seq must return error"
     );
+}
+
+#[test]
+fn test_tracks_alike_in_place_and_title_do_not_keep_the_order_of_their_rows() {
+    let mut header = Vec::new();
+    put_i32(&mut header, 1);
+    put_i32(&mut header, 1);
+    put_str(&mut header, "Two Pressings");
+    put_i32(&mut header, 2020);
+    put_str(&mut header, "Album");
+    put_u32(&mut header, 0);
+    put_str(&mut header, "");
+
+    let track = |ds: u32, recording: &str| {
+        let mut row = Vec::new();
+        put_u32(&mut row, 1);
+        put_u32(&mut row, 1);
+        put_str(&mut row, "Opening Signal");
+        put_u32(&mut row, ds);
+        put_str(&mut row, recording);
+        row
+    };
+    let rows = [
+        track(1800, "aaaaaaaa-0000-0000-0000-000000000001"),
+        track(1800, "bbbbbbbb-0000-0000-0000-000000000002"),
+        track(2400, "aaaaaaaa-0000-0000-0000-000000000001"),
+    ];
+    let recordings_of = |order: [usize; 3]| {
+        let mut frags = vec![(TAG_MB_HEADER, header.as_slice())];
+        frags.extend(order.map(|i| (TAG_TRACK, rows[i].as_slice())));
+        let key = "m:00000000-0000-0000-0000-000000000001";
+        assemble_album_from_frags(key, &frags, &SharedLookups::default())
+            .map(|(album, _, _)| {
+                album
+                    .tr
+                    .into_iter()
+                    .map(|t| (t.ds, t.rec))
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
+    };
+
+    let sorted = recordings_of([0, 1, 2]);
+    assert_eq!(sorted.len(), 3);
+    assert_eq!(recordings_of([2, 1, 0]), sorted);
+    assert_eq!(recordings_of([1, 2, 0]), sorted);
 }
 
 #[test]
