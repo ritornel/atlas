@@ -16,8 +16,8 @@ use crate::census::{NamespaceStats, observe_person_census};
 use crate::discogs_xml::stream_discogs_artists_xml;
 use crate::error::CompilerError;
 use crate::frag_io::{
-    BucketFragSink, FragWriter, finish_frag_writers, frag_writer, get_i32, get_str, get_u8,
-    get_u32, put_i32, put_str, put_u8, put_u32, read_bucket_frags,
+    Frag, FragWriter, finish_frag_writers, frag_writer, get_i32, get_str, get_u8, get_u32, put_i32,
+    put_str, put_u8, put_u32, read_bucket_frags,
 };
 use crate::helpers::{
     UrlFilterCounts, classify_mb_artist_url_detailed, format_mb_date, mb_artist_type_name,
@@ -45,56 +45,56 @@ const TAG_DC_GRAPH: u8 = 10;
 const TAG_DC_NV: u8 = 11;
 const TAG_MC_ROLE: u8 = 12;
 
-/// Append an inverted discography (`dg`) entry into the people fragment sink.
-pub fn push_person_dg(
-    sink: &mut BucketFragSink,
+/// Append an inverted discography (`dg`) entry to the people fragments.
+pub(crate) fn push_person_dg(
+    frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,
     title: &str,
     year: i32,
     pt: &str,
-) -> Result<(), CompilerError> {
+) {
     let mut buf = Vec::with_capacity(album_key.len() + title.len() + pt.len() + 20);
     put_str(&mut buf, album_key);
     put_str(&mut buf, title);
     put_i32(&mut buf, year);
     put_str(&mut buf, pt);
-    sink.push(person_key, TAG_DG, &buf)
+    frags.push((person_key.to_owned(), TAG_DG, buf));
 }
 
-/// Append an inverted MusicBrainz role-class credit (`mc`) entry into
-/// the people fragment sink (`{"id": album, "t": title, "y?": year, "r": class}`).
-pub fn push_person_mc_role(
-    sink: &mut BucketFragSink,
+/// Append an inverted MusicBrainz role-class credit (`mc`) entry to
+/// the people fragments (`{"id": album, "t": title, "y?": year, "r": class}`).
+pub(crate) fn push_person_mc_role(
+    frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,
     title: &str,
     year: i32,
     role_code: &str,
-) -> Result<(), CompilerError> {
+) {
     let mut buf = Vec::with_capacity(album_key.len() + title.len() + role_code.len() + 20);
     put_str(&mut buf, album_key);
     put_str(&mut buf, title);
     put_i32(&mut buf, year);
     put_str(&mut buf, role_code);
-    sink.push(person_key, TAG_MC_ROLE, &buf)
+    frags.push((person_key.to_owned(), TAG_MC_ROLE, buf));
 }
 
-/// Append an inverted Discogs studio credit (`dc`) entry into the 64-bucket people sink.
-pub fn push_person_dc(
-    sink: &mut BucketFragSink,
+/// Append an inverted Discogs studio credit (`dc`) entry to the people fragments.
+pub(crate) fn push_person_dc(
+    frags: &mut Vec<Frag>,
     person_key: &str,
     album_key: &str,
     title: &str,
     year: i32,
     role: &str,
-) -> Result<(), CompilerError> {
+) {
     let mut buf = Vec::with_capacity(album_key.len() + title.len() + role.len() + 20);
     put_str(&mut buf, album_key);
     put_str(&mut buf, title);
     put_i32(&mut buf, year);
     put_str(&mut buf, role);
-    sink.push(person_key, TAG_DC, &buf)
+    frags.push((person_key.to_owned(), TAG_DC, buf));
 }
 
 /// Append-mode handle onto the `people_frags/` directory populated by `albums`.

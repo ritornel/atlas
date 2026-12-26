@@ -1,6 +1,6 @@
 # Building and checking an atlas
 
-An atlas covers one month: the dumps of that month go in, and a folder of files comes out. The build runs on one machine, holds no keys and publishes nothing. In December 2026 a full build took about an hour and a half, with a peak of 10 GB of memory. It used about 27 GB of disk: 11 GB for the atlas and the rest for temporary files, which it deletes.
+An atlas covers one month: the dumps of that month go in, and a folder of files comes out. The build runs on one machine, holds no keys and publishes nothing. In December 2026 a full build took a little under an hour on 18 cores, with a peak of 14 GB of memory. It used about 27 GB of disk: 11 GB for the atlas and the rest for temporary files, which it deletes.
 
 Rust comes from `rust-toolchain.toml`. The scripts need `psql`, `curl`, `python3` and `zstd`.
 
@@ -32,7 +32,7 @@ Every request goes out with a generic `User-Agent`. Set `ATLAS_USER_AGENT` to sa
 
 ### The mirror
 
-The compiler reads most of MusicBrainz and part of Discogs from a PostgreSQL database, through `psql` and the usual variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE`, `PGSSLROOTCERT`). It only reads, one query at a time. This repository does not load that database. It has three schemas:
+The compiler reads most of MusicBrainz and part of Discogs from a PostgreSQL database, through `psql` and the usual variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSLMODE`, `PGSSLROOTCERT`). It only reads, one query at a time. Three of the queries set `work_mem` to 1 GB for themselves, to hash the recordings, and the server should have a few GB free for that. This repository does not load that database. It has three schemas:
 
 - **`mb`** has the tables of [MusicBrainz's schema](https://musicbrainz.org/doc/MusicBrainz_Database/Schema) under their own names and columns, from the core dump of the same month. The derived dump is not needed, and [must not be read](schema.md#61-layer-1-cc0-10-and-portraits). One table is made from the others, the track lengths of each disc in order, without data tracks and hidden tracks before the first:
 
@@ -90,7 +90,7 @@ If a limit is too close, the build ends without a `manifest.json` ([the census g
 ## Checking
 
 ```bash
-atlas-reader verify ~/atlas/2026-12 --all          # every proof, blob and record; about seven minutes
+atlas-reader verify ~/atlas/2026-12 --all          # every proof, blob and record; about a minute
 atlas-reader verify ~/atlas/2026-12 --sample 256   # 256 shards of each namespace
 atlas-reader inspect ~/atlas/2026-12 --album "m:$RELEASE_GROUP"   # or --person "a:$ARTIST"
 ```

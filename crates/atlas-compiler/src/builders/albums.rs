@@ -21,18 +21,16 @@ use atlas_format::records::{
 };
 use atlas_format::registry::{NamespaceId, shard_id};
 use atlas_format::sentinels::{is_special_purpose_discogs_artist, is_special_purpose_mb_artist};
+use rayon::prelude::*;
 
-use crate::builders::credits_telemetry::{
-    AlbumStratum, AtlasCreditsTelemetry, ShardSampleBuffers, encode_separate_vs_shared_p_pair,
-    encode_two_cluster_fallback,
-};
+use crate::builders::credits_telemetry::{AlbumStratum, AtlasCreditsTelemetry};
 use crate::builders::derived_links::DerivedLinksMap;
 use crate::builders::people::{push_person_dc, push_person_dg, push_person_mc_role};
 use crate::census::{NamespaceStats, observe_album_census};
 use crate::discogs_xml::{ParsedDiscogsRelease, stream_discogs_releases_xml};
 use crate::error::CompilerError;
 use crate::frag_io::{
-    BucketFragSink, get_i32, get_str, get_u8, get_u32, put_i32, put_str, put_u8, put_u32,
+    BucketFragSink, Frag, get_i32, get_str, get_u8, get_u32, put_i32, put_str, put_u8, put_u32,
     read_bucket_frags,
 };
 use crate::helpers::{
@@ -147,7 +145,7 @@ struct AlbumAcc {
 
 /// Compile `albums` (`0x0001`, 131,072 shards, 64 disk super-buckets) with
 /// full `mb_p`/`dc_p` credit parts, derived links, M:N embedding,
-/// planet sizing telemetry, and co-produced inverted `people` fragments.
+/// credits telemetry, and co-produced inverted `people` fragments.
 #[allow(clippy::too_many_arguments)]
 pub fn build_albums(
     pg: &PgClient,
@@ -391,7 +389,7 @@ pub fn build_albums_with_shards(
     let mut rep_rec_id_to_gid: HashMap<i32, [u8; 16]> = HashMap::new();
     let track_parquet_recs = mb_parquet_dir.is_some();
 
-    pg.stream_copy(
+    pg.stream_copy_hashed(
         "albums.mb_all_tracks",
         "SELECT m.release, m.position, t.position, t.name, \
                 COALESCE(t.length, -1), t.recording, rec.gid::text, t.gid::text \
@@ -559,7 +557,7 @@ pub fn build_albums_with_shards(
     };
     let mut credited_dc_artists: HashSet<u32> = HashSet::new();
 
-    // Assemble each of the 64 album buckets sequentially in bounded RAM.
+    // One bucket after the other, to bound the memory, and the shards of each in parallel.
     for b in 0..n_buckets {
         let bucket_path = frag_dir.join(format!("b{b:03}.bin"));
         let base_sid = (b as u32) * shards_per_bucket;
@@ -577,160 +575,22 @@ pub fn build_albums_with_shards(
         })?;
         let _ = fs::remove_file(&bucket_path);
 
-        let mut bucket_census = CorpusCensus::default();
-        let mut shards_out: Vec<Vec<(Vec<u8>, Vec<u8>)>> =
-            Vec::with_capacity(shards_per_bucket as usize);
-
-        for (local_idx, shard_map) in by_shard.into_iter().enumerate() {
-            let sid = base_sid + local_idx as u32;
-            let sample_16 = sid.is_multiple_of(16);
-            let sample_32 = sid.is_multiple_of(32);
-            let mut sample_bufs = if sample_16 || sample_32 {
-                Some(ShardSampleBuffers::default())
-            } else {
-                None
-            };
-
-            let mut sorted_shard: Vec<(String, AlbumAcc)> = shard_map.into_iter().collect();
-            sorted_shard.sort_by(|a, b| a.0.cmp(&b.0));
-
-            let mut recs = Vec::with_capacity(sorted_shard.len());
-            for (key, acc) in sorted_shard {
-                if acc.kind.is_empty() {
-                    continue;
+        let finished: Vec<Result<FinishedShard, CompilerError>> = by_shard
+            .into_par_iter()
+            .map(|albums| finish_shard(albums, lookups, emit_people_frags))
+            .collect();
+        let mut shards_out = Vec::with_capacity(finished.len());
+        for shard in finished {
+            let shard = shard?;
+            telemetry.add_shard(&shard.counts);
+            albums_fin.merge_census(&shard.census);
+            credited_dc_artists.extend(shard.credited_dc_artists);
+            if let Some(ref mut psink) = people_sink {
+                for (key, tag, payload) in &shard.people_frags {
+                    psink.push(key, *tag, payload)?;
                 }
-                let is_extra_multi_rg = acc.is_extra_multi_rg_copy;
-                let fin_out = finalize_album_acc(&key, acc, lookups, sample_16)?;
-                let album = fin_out.album;
-
-                if album.k == "mb" && album.dc_p.is_some() {
-                    if let Some(mid) = album.dc_m
-                        && lookups
-                            .dc_master_to_rg_gids
-                            .get(&mid)
-                            .is_some_and(|v| v.len() > 1)
-                    {
-                        telemetry.crosswalk_mn.mn_emitted_rgs += 1;
-                    }
-                    if fin_out.used_lone_selector && album.dl.is_none() {
-                        telemetry.crosswalk_mn.lone_release_emitted_rgs += 1;
-                    }
-                }
-
-                if album.dl.is_some() {
-                    telemetry
-                        .derived_links
-                        .record_studio_gain(album.mb_p.as_ref(), album.dc_p.as_ref());
-                }
-
-                // Track `people.dc` rule counts + invert people fragments.
-                if let Some(ref dc_p) = album.dc_p {
-                    // A record that only Discogs has needs two editions, or most shards of
-                    // `people` would change every month.
-                    let in_mb = album.k == "mb";
-                    let with_ma = derive_people_dc(dc_p, true, in_mb);
-                    let studio = with_ma.iter().filter(|(_, c)| c.is_studio()).count();
-                    if studio > 0 {
-                        telemetry.people_dc_rule.albums_emitting_studio_only += 1;
-                        telemetry.people_dc_rule.entries_studio_only += studio as u64;
-                    }
-                    if !with_ma.is_empty() {
-                        telemetry
-                            .people_dc_rule
-                            .albums_emitting_with_mastering_and_artwork += 1;
-                        telemetry.people_dc_rule.entries_with_mastering_and_artwork +=
-                            with_ma.len() as u64;
-                    }
-                    if let Some(ref mut psink) = people_sink {
-                        emit_inverted_people_frags_dc(
-                            &key,
-                            &album,
-                            &with_ma,
-                            psink,
-                            &mut credited_dc_artists,
-                        )?;
-                    }
-                }
-                if let Some(ref mut psink) = people_sink {
-                    emit_inverted_people_frags_ac_and_mb(
-                        &key,
-                        &album,
-                        psink,
-                        &mut credited_dc_artists,
-                    )?;
-                }
-
-                observe_album_census(
-                    &mut bucket_census,
-                    &album,
-                    fin_out.tr_trunc,
-                    fin_out.urls_trunc,
-                );
-                let body =
-                    serde_json::to_vec(&album).map_err(|e| CompilerError::Json(e.to_string()))?;
-
-                let stratum = classify_stratum(&album);
-                telemetry.observe_album(stratum, &album, body.len(), is_extra_multi_rg)?;
-
-                if let Some(ref mut sbufs) = sample_bufs {
-                    if sample_16 {
-                        *sbufs.albums_by_stratum.entry(stratum).or_insert(0) += 1;
-                        sbufs
-                            .detail_by_stratum
-                            .entry(stratum)
-                            .or_default()
-                            .extend_from_slice(&body);
-
-                        let base_body = if let Some(ref base) = fin_out.base_album {
-                            serde_json::to_vec(base)
-                                .map_err(|e| CompilerError::Json(e.to_string()))?
-                        } else {
-                            body.clone()
-                        };
-                        sbufs
-                            .base_by_stratum
-                            .entry(stratum)
-                            .or_default()
-                            .extend_from_slice(&base_body);
-
-                        if let (Some(mb_p), Some(dc_p)) = (&album.mb_p, &album.dc_p) {
-                            let (sep, shr) = encode_separate_vs_shared_p_pair(mb_p, dc_p)?;
-                            sbufs.separate_p_buf.extend_from_slice(&sep);
-                            sbufs.shared_p_buf.extend_from_slice(&shr);
-                            sbufs.both_parts_count += 1;
-                        }
-
-                        if is_extra_multi_rg && let Some(ref dc_p) = album.dc_p {
-                            let dc_bytes = dc_p
-                                .to_compact_json()
-                                .map_err(|e| CompilerError::Json(e.to_string()))?;
-                            sbufs.dup_dc_p_buf.extend_from_slice(&dc_bytes);
-                        }
-                    }
-
-                    if sample_32
-                        && let Some(ref dc_p) = album.dc_p
-                        && album.dc_m.is_some()
-                    {
-                        let total_eds: u64 = dc_p.e.iter().map(|e| e.2).sum();
-                        if total_eds >= 2 {
-                            let pe_bytes = dc_p
-                                .to_compact_json()
-                                .map_err(|e| CompilerError::Json(e.to_string()))?;
-                            let tc_bytes = encode_two_cluster_fallback(dc_p)?;
-                            sbufs.per_edition_buf.extend_from_slice(&pe_bytes);
-                            sbufs.two_cluster_buf.extend_from_slice(&tc_bytes);
-                            sbufs.multi_edition_count += 1;
-                        }
-                    }
-                }
-
-                recs.push((key.into_bytes(), body));
             }
-            if let Some(sbufs) = sample_bufs {
-                sbufs.flush_into(&mut telemetry)?;
-            }
-            shards_out.push(recs);
+            shards_out.push(shard.recs);
         }
 
         if b == 0 {
@@ -738,14 +598,12 @@ pub fn build_albums_with_shards(
             let (dict, dict_meta) = train_namespace_dict(&samples, zstd_level, blob_store)?;
             albums_fin.set_dict(dict, dict_meta);
         }
-        albums_fin.merge_census(&bucket_census);
         albums_fin.process_bucket(b, shards_out, blob_store)?;
     }
     let _ = fs::remove_dir_all(&frag_dir);
 
     telemetry.crosswalk_mn.rgs_with_lone_release_selector =
         telemetry.crosswalk_mn.lone_release_emitted_rgs;
-    telemetry.finalize_all();
     let albums_res = albums_fin.finish(out_dir, gen_id, t0)?;
     let people_dir_out = match people_sink {
         Some(ps) => Some(ps.finish()?),
@@ -760,6 +618,97 @@ pub fn build_albums_with_shards(
         url_filter_counts,
         credits_telemetry: telemetry,
     })
+}
+
+/// What a worker makes of the albums of one shard. The shards are put together in their order,
+/// so that the output does not depend on the threads.
+#[derive(Default)]
+struct FinishedShard {
+    recs: Vec<(Vec<u8>, Vec<u8>)>,
+    people_frags: Vec<Frag>,
+    credited_dc_artists: HashSet<u32>,
+    census: CorpusCensus,
+    counts: AtlasCreditsTelemetry,
+}
+
+fn finish_shard(
+    albums: HashMap<String, AlbumAcc>,
+    lookups: &SharedLookups,
+    emit_people_frags: bool,
+) -> Result<FinishedShard, CompilerError> {
+    let mut albums: Vec<(String, AlbumAcc)> = albums.into_iter().collect();
+    albums.sort_by(|a, b| a.0.cmp(&b.0));
+
+    let mut out = FinishedShard::default();
+    out.recs.reserve(albums.len());
+    for (key, acc) in albums {
+        if acc.kind.is_empty() {
+            continue;
+        }
+        let is_extra_multi_rg = acc.is_extra_multi_rg_copy;
+        let fin_out = finalize_album_acc(&key, acc, lookups)?;
+        let album = fin_out.album;
+
+        if album.k == "mb" && album.dc_p.is_some() {
+            if let Some(mid) = album.dc_m
+                && lookups
+                    .dc_master_to_rg_gids
+                    .get(&mid)
+                    .is_some_and(|v| v.len() > 1)
+            {
+                out.counts.crosswalk_mn.mn_emitted_rgs += 1;
+            }
+            if fin_out.used_lone_selector && album.dl.is_none() {
+                out.counts.crosswalk_mn.lone_release_emitted_rgs += 1;
+            }
+        }
+
+        if album.dl.is_some() {
+            out.counts
+                .derived_links
+                .record_studio_gain(album.mb_p.as_ref(), album.dc_p.as_ref());
+        }
+
+        // Track `people.dc` rule counts + invert people fragments.
+        if let Some(ref dc_p) = album.dc_p {
+            // A record that only Discogs has needs two editions, or most shards of
+            // `people` would change every month.
+            let in_mb = album.k == "mb";
+            let with_ma = derive_people_dc(dc_p, true, in_mb);
+            let studio = with_ma.iter().filter(|(_, c)| c.is_studio()).count();
+            let rule = &mut out.counts.people_dc_rule;
+            if studio > 0 {
+                rule.albums_emitting_studio_only += 1;
+                rule.entries_studio_only += studio as u64;
+            }
+            if !with_ma.is_empty() {
+                rule.albums_emitting_with_mastering_and_artwork += 1;
+                rule.entries_with_mastering_and_artwork += with_ma.len() as u64;
+            }
+            if emit_people_frags {
+                emit_inverted_people_frags_dc(&key, &album, &with_ma, &mut out);
+            }
+        }
+        if emit_people_frags {
+            emit_inverted_people_frags_ac_and_mb(&key, &album, &mut out);
+        }
+
+        observe_album_census(
+            &mut out.census,
+            &album,
+            fin_out.tr_trunc,
+            fin_out.urls_trunc,
+        );
+        let body = serde_json::to_vec(&album).map_err(|e| CompilerError::Json(e.to_string()))?;
+        out.counts.observe_album(
+            classify_stratum(&album),
+            &album,
+            body.len(),
+            is_extra_multi_rg,
+        )?;
+        out.recs.push((key.into_bytes(), body));
+    }
+    Ok(out)
 }
 
 fn classify_stratum(album: &AlbumRecord) -> AlbumStratum {
@@ -884,7 +833,7 @@ fn stream_mb_part_relations(
     )?;
 
     // 2. `mb.l_artist_recording` -> `TAG_MB_PART_REC_REL` via `rec_to_rgs`.
-    pg.stream_copy(
+    pg.stream_copy_hashed(
         "albums.mb_part_rec_rels",
         "SELECT lar.entity1, rec.gid::text, l.id, l.link_type, a.gid::text, a.name, \
                 COALESCE(lar.entity0_credit, '') \
@@ -932,7 +881,7 @@ fn stream_mb_part_relations(
 
     // 3. `mb.l_recording_work` (`performance` only) -> `TAG_MB_PART_PERF` + `work_to_rgs`.
     let mut work_to_rgs: Vec<(i32, i32)> = Vec::new();
-    pg.stream_copy(
+    pg.stream_copy_hashed(
         "albums.mb_part_performances",
         "SELECT lrw.entity0, rec.gid::text, lrw.entity1 \
          FROM mb.l_recording_work lrw \
@@ -2419,7 +2368,6 @@ fn apply_album_frag(acc: &mut AlbumAcc, tag: u8, mut cur: &[u8]) {
 
 struct FinalizedAlbum {
     album: AlbumRecord,
-    base_album: Option<AlbumRecord>,
     tr_trunc: bool,
     urls_trunc: bool,
     used_lone_selector: bool,
@@ -2429,12 +2377,10 @@ fn finalize_album_acc(
     key: &str,
     mut acc: AlbumAcc,
     lookups: &SharedLookups,
-    compute_base: bool,
 ) -> Result<FinalizedAlbum, CompilerError> {
     // Build `MbPart` & `DiscogsPart` before moving fields out of `acc`.
-    let (mb_p, mb_p_base) = build_mb_part_for_acc(key, &acc, compute_base)?;
-    let (mut dc_p, mut dc_p_base, used_lone_selector) =
-        build_dc_part_for_acc(&acc, lookups, compute_base)?;
+    let mb_p = build_mb_part_for_acc(key, &acc)?;
+    let (mut dc_p, used_lone_selector) = build_dc_part_for_acc(&acc, lookups)?;
     if !acc.dc_set_rids.is_empty() {
         let filled = filled_classes(mb_p.as_ref(), dc_p.as_ref());
         keep_set_credits(&mut acc.dc_part_credits, &acc.dc_set_rids, &filled);
@@ -2445,7 +2391,7 @@ fn finalize_album_acc(
         }
         acc.dc_linked_lone_rids
             .extend(acc.dc_set_rids.keys().filter_map(|r| r.parse::<u32>().ok()));
-        (dc_p, dc_p_base, _) = build_dc_part_for_acc(&acc, lookups, compute_base)?;
+        (dc_p, _) = build_dc_part_for_acc(&acc, lookups)?;
     }
 
     // As with the credits, a master goes before the releases.
@@ -2463,12 +2409,8 @@ fn finalize_album_acc(
         .map(|(_, id, n)| ArtistCreditEntry { id, n })
         .collect();
 
-    // Tracks: deterministic sort by (disc, pos, title), capped at MAX_TRACKS_EMIT.
-    acc.tracks.sort_by(|a, b| {
-        a.0.cmp(&b.0)
-            .then_with(|| a.1.cmp(&b.1))
-            .then_with(|| a.2.cmp(&b.2))
-    });
+    // Tracks: by disc, position and all else, capped at MAX_TRACKS_EMIT.
+    acc.tracks.sort();
     let tr_trunc = acc.tracks.len() > MAX_TRACKS_EMIT;
     if tr_trunc {
         acc.tracks.truncate(MAX_TRACKS_EMIT);
@@ -2580,31 +2522,17 @@ fn finalize_album_acc(
         truncated,
     };
 
-    let base_album = if compute_base {
-        let mut base = album.clone();
-        base.mb_p = mb_p_base;
-        base.dc_p = dc_p_base;
-        Some(base)
-    } else {
-        None
-    };
-
     Ok(FinalizedAlbum {
         album,
-        base_album,
         tr_trunc,
         urls_trunc,
         used_lone_selector,
     })
 }
 
-fn build_mb_part_for_acc(
-    key: &str,
-    acc: &AlbumAcc,
-    also_base: bool,
-) -> Result<(Option<MbPart>, Option<MbPart>), CompilerError> {
+fn build_mb_part_for_acc(key: &str, acc: &AlbumAcc) -> Result<Option<MbPart>, CompilerError> {
     let Some(rg_gid) = key.strip_prefix("m:") else {
-        return Ok((None, None));
+        return Ok(None);
     };
     if acc.rg_id <= 0
         || acc.rg_ac_id <= 0
@@ -2613,7 +2541,7 @@ fn build_mb_part_for_acc(
             && acc.mb_recording_rels.is_empty()
             && acc.mb_work_rels.is_empty())
     {
-        return Ok((None, None));
+        return Ok(None);
     }
     let rg_id_s = acc.rg_id.to_string();
     let mb_release: Vec<MbReleaseRow> = acc
@@ -2651,24 +2579,16 @@ fn build_mb_part_for_acc(
         ..SourceTables::default()
     };
 
-    let detail = build_mb_part(&tables, rg_gid, &BuildOptions::detail_only())
-        .map_err(|e| CompilerError::InvalidArgs(format!("mb_part({key}): {e}")))?;
-    let base = if also_base && detail.is_some() {
-        build_mb_part(&tables, rg_gid, &BuildOptions::base())
-            .map_err(|e| CompilerError::InvalidArgs(format!("mb_part_base({key}): {e}")))?
-    } else {
-        None
-    };
-    Ok((detail, base))
+    build_mb_part(&tables, rg_gid, &BuildOptions::detail_only())
+        .map_err(|e| CompilerError::InvalidArgs(format!("mb_part({key}): {e}")))
 }
 
 fn build_dc_part_for_acc(
     acc: &AlbumAcc,
     lookups: &SharedLookups,
-    also_base: bool,
-) -> Result<(Option<DiscogsPart>, Option<DiscogsPart>, bool), CompilerError> {
+) -> Result<(Option<DiscogsPart>, bool), CompilerError> {
     if acc.dc_part_releases.is_empty() {
-        return Ok((None, None, false));
+        return Ok((None, false));
     }
     if acc.dc_part_credits.is_empty() {
         // Still reject duplicate release identities or track sequences even when
@@ -2691,7 +2611,7 @@ fn build_dc_part_for_acc(
                 )));
             }
         }
-        return Ok((None, None, false));
+        return Ok((None, false));
     }
 
     let (selector, used_lone_selector) = if let Some(mid) = acc.dc_m {
@@ -2709,7 +2629,7 @@ fn build_dc_part_for_acc(
             true,
         )
     } else {
-        return Ok((None, None, false));
+        return Ok((None, false));
     };
 
     let tables = SourceTables {
@@ -2719,7 +2639,7 @@ fn build_dc_part_for_acc(
         ..SourceTables::default()
     };
 
-    let detail = build_discogs_part_with_links(
+    let part = build_discogs_part_with_links(
         &tables,
         Arc::clone(&lookups.artist_id_links),
         &selector,
@@ -2727,20 +2647,8 @@ fn build_dc_part_for_acc(
     )
     .map_err(|e| CompilerError::InvalidArgs(format!("dc_part({selector:?}): {e}")))?;
 
-    let base = if also_base && detail.is_some() {
-        build_discogs_part_with_links(
-            &tables,
-            Arc::clone(&lookups.artist_id_links),
-            &selector,
-            &BuildOptions::base(),
-        )
-        .map_err(|e| CompilerError::InvalidArgs(format!("dc_part_base({selector:?}): {e}")))?
-    } else {
-        None
-    };
-
-    let emitted_lone = used_lone_selector && detail.is_some();
-    Ok((detail, base, emitted_lone))
+    let emitted_lone = used_lone_selector && part.is_some();
+    Ok((part, emitted_lone))
 }
 
 fn is_sentinel_person_key(key: &str) -> bool {
@@ -2766,9 +2674,8 @@ fn record_credited_dc_artist(key: &str, set: &mut HashSet<u32>) {
 fn emit_inverted_people_frags_ac_and_mb(
     album_key: &str,
     album: &AlbumRecord,
-    psink: &mut BucketFragSink,
-    credited_dc_artists: &mut HashSet<u32>,
-) -> Result<(), CompilerError> {
+    out: &mut FinishedShard,
+) {
     let year = album.y.unwrap_or(0);
     let pt = album.pt.as_deref().unwrap_or("");
     let mut seen_ac: HashSet<&str> = HashSet::new();
@@ -2777,9 +2684,9 @@ fn emit_inverted_people_frags_ac_and_mb(
         if !seen_ac.insert(ac.id.as_str()) {
             continue;
         }
-        record_credited_dc_artist(&ac.id, credited_dc_artists);
+        record_credited_dc_artist(&ac.id, &mut out.credited_dc_artists);
         if !is_sentinel_person_key(&ac.id) {
-            push_person_dg(psink, &ac.id, album_key, &album.t, year, pt)?;
+            push_person_dg(&mut out.people_frags, &ac.id, album_key, &album.t, year, pt);
         }
     }
 
@@ -2803,22 +2710,26 @@ fn emit_inverted_people_frags_ac_and_mb(
             {
                 let pkey = format!("a:{mb_gid}");
                 if !is_sentinel_person_key(&pkey) {
-                    push_person_mc_role(psink, &pkey, album_key, &album.t, year, code)?;
+                    push_person_mc_role(
+                        &mut out.people_frags,
+                        &pkey,
+                        album_key,
+                        &album.t,
+                        year,
+                        code,
+                    );
                 }
             }
         }
     }
-
-    Ok(())
 }
 
 fn emit_inverted_people_frags_dc(
     album_key: &str,
     album: &AlbumRecord,
     derived_entries: &[(String, atlas_credits::roles::RoleClass)],
-    psink: &mut BucketFragSink,
-    credited_dc_artists: &mut HashSet<u32>,
-) -> Result<(), CompilerError> {
+    out: &mut FinishedShard,
+) {
     let year = album.y.unwrap_or(0);
     for (person_key, class) in derived_entries {
         let pkey = if is_mbid(person_key) {
@@ -2826,16 +2737,22 @@ fn emit_inverted_people_frags_dc(
         } else if let Ok(dc_id) = person_key.parse::<u32>()
             && dc_id > 0
         {
-            credited_dc_artists.insert(dc_id);
+            out.credited_dc_artists.insert(dc_id);
             format!("da:{dc_id}")
         } else {
             continue;
         };
         if !is_sentinel_person_key(&pkey) {
-            push_person_dc(psink, &pkey, album_key, &album.t, year, class.code())?;
+            push_person_dc(
+                &mut out.people_frags,
+                &pkey,
+                album_key,
+                &album.t,
+                year,
+                class.code(),
+            );
         }
     }
-    Ok(())
 }
 
 /// Assemble an `AlbumRecord` directly from raw fragment payloads (exposed for tests).
@@ -2848,7 +2765,7 @@ pub fn assemble_album_from_frags(
     for &(tag, payload) in frags {
         apply_album_frag(&mut acc, tag, payload);
     }
-    let fin = finalize_album_acc(key, acc, lookups, false)?;
+    let fin = finalize_album_acc(key, acc, lookups)?;
     Ok((fin.album, fin.tr_trunc, fin.urls_trunc))
 }
 

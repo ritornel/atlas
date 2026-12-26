@@ -4,6 +4,10 @@ use std::thread;
 
 use crate::error::CompilerError;
 
+/// Goes before a query, and holds for its session.
+const PREFER_HASH_JOINS: &str =
+    "SET enable_nestloop = off; SET enable_mergejoin = off; SET work_mem = '1GB'; ";
+
 /// Streaming PostgreSQL client backed by the `psql` CLI subprocess using
 /// `COPY (<sql>) TO STDOUT (FORMAT text)`.
 #[derive(Debug, Clone)]
@@ -87,8 +91,31 @@ impl PgClient {
 
     /// Execute `COPY (<query>) TO STDOUT (FORMAT text)` via `psql` and stream
     /// every decoded row to `on_row`.
-    pub fn stream_copy<F>(
+    pub fn stream_copy<F>(&self, hint: &str, query: &str, on_row: F) -> Result<u64, CompilerError>
+    where
+        F: FnMut(&PgRow) -> Result<(), CompilerError>,
+    {
+        self.stream_copy_with("", hint, query, on_row)
+    }
+
+    /// [`Self::stream_copy`] for a query that looks up a row of `mb.recording` for each of its
+    /// own. PostgreSQL would go through an index, which reads that table in random order and
+    /// takes many times as long as hashing it whole.
+    pub fn stream_copy_hashed<F>(
         &self,
+        hint: &str,
+        query: &str,
+        on_row: F,
+    ) -> Result<u64, CompilerError>
+    where
+        F: FnMut(&PgRow) -> Result<(), CompilerError>,
+    {
+        self.stream_copy_with(PREFER_HASH_JOINS, hint, query, on_row)
+    }
+
+    fn stream_copy_with<F>(
+        &self,
+        settings: &str,
         hint: &str,
         query: &str,
         mut on_row: F,
@@ -96,7 +123,7 @@ impl PgClient {
     where
         F: FnMut(&PgRow) -> Result<(), CompilerError>,
     {
-        let copy_cmd = format!("COPY ({query}) TO STDOUT (FORMAT text)");
+        let copy_cmd = format!("{settings}COPY ({query}) TO STDOUT (FORMAT text)");
         let mut child = Command::new(&self.psql_cmd)
             .args([
                 "-X",

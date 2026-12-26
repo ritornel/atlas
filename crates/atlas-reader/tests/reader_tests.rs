@@ -1487,6 +1487,36 @@ fn cli_verify_inspect_and_bench_pristine_smoke() {
     assert_eq!(absent_rep["absent"]["known_folders"], 2);
 }
 
+#[cfg(feature = "cli")]
+#[test]
+fn cli_verify_fails_on_a_damaged_and_on_a_missing_shard() {
+    let sid = N_SHARDS - 1;
+    let shard = shard_rel_path(GEN_ID, NamespaceId::People, sid).unwrap();
+    let assert_verify_names_the_shard = |dir: &TempDir| {
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_atlas-reader"))
+            .args(["verify", &dir.path().display().to_string(), "--all"])
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert!(!out.status.success());
+        assert!(
+            stderr.contains(&format!("people shard {sid:05x}")),
+            "{stderr}"
+        );
+    };
+
+    let damaged = build_fixture_archive();
+    let path = damaged.path().join(&shard);
+    let mut raw = fs::read(&path).unwrap();
+    *raw.last_mut().unwrap() ^= 0x01;
+    fs::write(&path, raw).unwrap();
+    assert_verify_names_the_shard(&damaged);
+
+    let missing = build_fixture_archive();
+    fs::remove_file(missing.path().join(&shard)).unwrap();
+    assert_verify_names_the_shard(&missing);
+}
+
 #[test]
 fn retrieve_candidates_ties_tc3_hidden_rg_and_stage4_tc_guard() {
     let dir = build_fixture_archive();

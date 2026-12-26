@@ -13,12 +13,9 @@ use atlas_compiler::builders::acousticbrainz::{
 use atlas_compiler::builders::albums::{
     TAG_DC_DERIVED_LINK, TAG_DC_MASTER_META, TAG_DC_PART_CREDIT, TAG_DC_PART_RELEASE,
     TAG_DC_PART_TRACK, TAG_MB_HEADER, TAG_MB_PART_ACN, TAG_MB_PART_REL, TAG_MB_PART_REL_REL,
-    TAG_MB_PART_TRACK, assemble_album_from_frags, build_albums_with_shards,
+    TAG_MB_PART_TRACK, TAG_TRACK, assemble_album_from_frags, build_albums_with_shards,
 };
 use atlas_compiler::builders::barcode::build_barcode_with_shards;
-use atlas_compiler::builders::credits_telemetry::{
-    encode_separate_vs_shared_p_pair, encode_two_cluster_fallback,
-};
 use atlas_compiler::builders::derived_links::{
     DerivedCandidate, DerivedLinksMap, LinkOverrides, OverrideValidationContext,
     TIER_EXACT_TITLE_TRACKS, TIER_LINK_STEP, TIER_OVERRIDE_FORCE, compute_derived_links,
@@ -673,20 +670,6 @@ fn test_album_finalize_parts_derived_link_census_and_single_master() {
     observe_album_census(&mut c, &album, tr_t, urls_t);
     assert!(c.max_role_strings >= 2);
     assert!(c.max_credits_untruncated >= 4);
-
-    // Telemetry comparison helpers produce valid JSON for shared-p and 2-cluster fallback.
-    if let (Some(mb_p), Some(dc_p)) = (&album.mb_p, &album.dc_p) {
-        let pair = encode_separate_vs_shared_p_pair(mb_p, dc_p);
-        assert!(pair.is_ok());
-        if let Ok((sep, shr)) = pair {
-            assert!(!sep.is_empty() && !shr.is_empty());
-        }
-        let tc_json = encode_two_cluster_fallback(dc_p);
-        assert!(tc_json.is_ok());
-        if let Ok(bytes) = tc_json {
-            assert!(!bytes.is_empty());
-        }
-    }
 
     // Deprecated `album_extra` and standalone `people` rejected by namespace parser.
     assert!(parse_namespace_list("album_extra").is_err());
@@ -2472,6 +2455,52 @@ fn test_canonical_decimal_validation_wikidata_xml_and_duplicate_rejection() {
 }
 
 #[test]
+fn test_tracks_alike_in_place_and_title_do_not_keep_the_order_of_their_rows() {
+    let mut header = Vec::new();
+    put_i32(&mut header, 1);
+    put_i32(&mut header, 1);
+    put_str(&mut header, "Two Pressings");
+    put_i32(&mut header, 2020);
+    put_str(&mut header, "Album");
+    put_u32(&mut header, 0);
+    put_str(&mut header, "");
+
+    let track = |ds: u32, recording: &str| {
+        let mut row = Vec::new();
+        put_u32(&mut row, 1);
+        put_u32(&mut row, 1);
+        put_str(&mut row, "Opening Signal");
+        put_u32(&mut row, ds);
+        put_str(&mut row, recording);
+        row
+    };
+    let rows = [
+        track(1800, "aaaaaaaa-0000-0000-0000-000000000001"),
+        track(1800, "bbbbbbbb-0000-0000-0000-000000000002"),
+        track(2400, "aaaaaaaa-0000-0000-0000-000000000001"),
+    ];
+    let recordings_of = |order: [usize; 3]| {
+        let mut frags = vec![(TAG_MB_HEADER, header.as_slice())];
+        frags.extend(order.map(|i| (TAG_TRACK, rows[i].as_slice())));
+        let key = "m:00000000-0000-0000-0000-000000000001";
+        assemble_album_from_frags(key, &frags, &SharedLookups::default())
+            .map(|(album, _, _)| {
+                album
+                    .tr
+                    .into_iter()
+                    .map(|t| (t.ds, t.rec))
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
+    };
+
+    let sorted = recordings_of([0, 1, 2]);
+    assert_eq!(sorted.len(), 3);
+    assert_eq!(recordings_of([2, 1, 0]), sorted);
+    assert_eq!(recordings_of([1, 2, 0]), sorted);
+}
+
+#[test]
 fn test_ambiguous_discogs_artist_identity_agrees_across_redirects_people_and_credits() {
     let tmp = tempfile::tempdir().ok();
     assert!(tmp.is_some());
@@ -2913,67 +2942,6 @@ fn test_census_nested_track_lists_and_name_variations_thresholds() {
     assert_eq!(nv_trunc_c.truncated_name_variations, 1);
     assert_eq!(nv_trunc_c.max_name_variations_untruncated, 0);
     assert!(nv_trunc_c.check_headroom_gate().is_ok());
-}
-
-#[test]
-fn test_two_cluster_title_remapped_voting_and_split_role_collapse() {
-    // Cluster contains two track-list orderings over the same title set `{"a", "b"}`:
-    //   t[0] = ["a", "b"] (1 edition, cnt=1)
-    //   t[1] = ["b", "a"] (2 editions, cnt=2) -> canonical order is `t[1] = ["b", "a"]`!
-    // Edition on t[0] has TWO split-role entries for person 0 under class "l" (Player):
-    //   - role 1 on track 0 ("a")
-    //   - role 2 on tracks 0 & 1 ("a", "b")
-    //   Collapsed per edition => 1 vote for person 0 on titles {"a", "b"}.
-    // Edition on t[0] ALSO has TWO split-role entries for person 1 (`Some([0])`, `Some([1])`):
-    //   Collapsed per edition => 1/3 votes (< 50%), so person 1 MUST NOT be included!
-    // Two editions on t[1] have person 0 under class "l" on track 1 (which is title "a"!):
-    //   => 2 votes for person 0 on title {"a"}.
-    // Total across 3 editions:
-    //   - title "a" (index 1 in canonical t[1]=["b","a"]) gets 3/3 votes -> KEPT!
-    //   - title "b" (index 0 in canonical t[1]=["b","a"]) gets 1/3 votes -> DROPPED!
-    // Without title remapping and split-role collapse, raw indices would vote the wrong track!
-    let mut s0 = BTreeMap::new();
-    s0.insert(
-        "l".to_owned(),
-        vec![
-            (0usize, Some(vec![0i64])),
-            (0usize, Some(vec![0i64, 1i64])),
-            (1usize, Some(vec![0i64])),
-            (1usize, Some(vec![1i64])),
-        ],
-    );
-    let mut s1 = BTreeMap::new();
-    s1.insert("l".to_owned(), vec![(0usize, Some(vec![1i64]))]);
-
-    let dc_p = DiscogsPart {
-        r_roles: Some(vec!["Acoustic Guitar".into(), "Guitar".into()]),
-        a: vec!["10".into()],
-        e: vec![(0, 0, 1), (1, 1, 2)],
-        ei: None,
-        en: None,
-        format_version: FORMAT_VERSION,
-        norm_version: NORM_VERSION,
-        p: vec![
-            ("100".into(), "Alex".into(), Vec::new()),
-            ("101".into(), "Split Only Once".into(), Vec::new()),
-        ],
-        s: vec![s0, s1],
-        sr: None,
-        t: vec![vec!["a".into(), "b".into()], vec!["b".into(), "a".into()]],
-    };
-
-    let bytes = encode_two_cluster_fallback(&dc_p);
-    assert!(bytes.is_ok());
-    let Ok(bytes) = bytes else { return };
-    let val: serde_json::Value = serde_json::from_slice(&bytes).unwrap_or_default();
-
-    // Canonical cluster track list is t[1] = ["b", "a"].
-    assert_eq!(val["t"][0], json!(["b", "a"]));
-    // Cluster 0 consensus for class "l": person 0 scoped strictly to index 1 (title "a")!
-    assert_eq!(val["clusters"][0]["l"], json!([[0, [1]]]));
-    // Studio fallback track list is union `["a", "b"]`, where title "a" is at index 0!
-    assert_eq!(val["t"][1], json!(["a", "b"]));
-    assert_eq!(val["clusters"][1]["l"], json!([[0, [0]]]));
 }
 
 #[test]
